@@ -13,6 +13,9 @@ Propuestas iniciales, salvo el objetivo acordado de estimar el gasto.
 ## Duplicados y listas
 No fusionar variantes distintas. Un alias repetido no crea un producto nuevo. En un carrito, la misma referencia y grupo puede acumular cantidad; grupos diferentes mantienen líneas distintas. Ante texto importado ambiguo, no sumar automáticamente menciones repetidas sin confirmar.
 
+## Sincronización compartida
+Requisito acordado: ambos dispositivos leen y escriben en la misma lista persistente. Propuesta técnica: operaciones individuales (añadir, incrementar, editar, eliminar) en vez de reemplazar la lista completa; control de versión o serialización de escrituras y deduplicación de reintentos. Cambios confirmados no deben perderse si ambos añaden a la vez. Ante conflicto de edición o desconexión, informar y recuperar estado central; nunca prometer guardado antes de confirmación. La latencia objetivo se fijará en el diseño.
+
 ## Recogido
 Una casilla marcada indica estado de recogida, no una eliminación ni una segunda compra. Mantener el coste en el total general.
 

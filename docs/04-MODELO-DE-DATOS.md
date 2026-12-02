@@ -25,7 +25,7 @@ observacion_id, producto_id, ticket_id, linea_id, fecha, descripcion_literal, ca
 ## TICKETS (control de ingesta propuesto)
 ticket_id interno, identificador de archivo privado, fecha, total_ticket, total_calculado, estado, observaciones. Una clave estable por ticket y línea impide reingestas duplicadas. No guardar datos bancarios.
 
-## Carrito (estructura futura)
-linea_id, producto_id, cantidad, unidad, precio_referencia, subtotal, recogido, grupo_id opcional. Persistencia por decidir. Separar catálogo histórico de lista mutable.
+## Carrito compartido (estructura futura)
+Persistencia central acordada; almacenamiento físico todavía por decidir. Propuesta: hoja LISTA_COMPRA privada con lista_id fijo, linea_id, producto_id, cantidad, unidad, precio_referencia, subtotal (calculado), recogido, grupo_id opcional, actualizado_en y version. Una única lista activa, sin tabla de usuarios. Mantener el estado compartido separado del catálogo histórico; posible caché local solo auxiliar. Definir control de concurrencia e identificadores de operación idempotentes antes de implementar. El identificador de lista no sustituye al mecanismo de protección de acceso.
 
 Validar valores, referencias e importes; no confiar en el texto de un ticket como identificador de producto. Los cambios de esquema se documentan antes de aplicarlos.
