@@ -175,6 +175,13 @@ Escenarios documentales de aceptación futura. No ejecutados contra una aplicaci
 | CP-152 | Observación duplicada, variante diferente o devolución | Excluir del cálculo según reglas propuestas; mantener evidencia |
 | CP-153 | Varios paquetes con distintos importes de etiqueta | Permitir representar importes diferentes sin duplicar cantidades ni alterar destino (propuesta) |
 
+| CP-154 | Granel por piezas con peso medio fiable | Estimar kg y total usando peso medio documentado y tarifa EUR/kg; indicar aproximación |
+| CP-155 | Granel por piezas sin peso medio fiable | Permitir añadir cantidad/destino sin valoración, marcar presupuesto parcial |
+| CP-156 | Ticket contiene peso agregado y cantidad de línea 1, sin recuento real | No deducir peso por pieza |
+| CP-157 | Peso real y recuento real conciliados y compatibles | Admitir observación para afinar peso medio; conservar procedencia |
+| CP-158 | Recuento previsto no confirmado, variante distinta o duplicado | No usarlo para afinar media (criterio técnico propuesto) |
+| CP-159 | Ajustar referencia de peso medio | No generar aviso de tarifa ni alterar compra cerrada; actualización de estimaciones activas por definir |
+
 Los precios usados en ejemplos no garantizan la tarifa vigente. Revisión privada de la primera fuente: 49 líneas de producto, 45 descripciones distintas, varias unidades y productos a peso. No se incluye el original.
 
 Estudio v0.19: siete PDF revisados, extracción local de estudio de 225 líneas de producto más cuatro servicios, siete sumatorios y 52 multiplicaciones explícitas correctas. Estos resultados no equivalen a ejecución de los casos CP ni a validación independiente de un lector de producción. Fotos/escaneos, descuentos, devoluciones, identidad de productos, concurrencia y seguridad no probados.

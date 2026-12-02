@@ -63,3 +63,6 @@ Ejemplos aislados: KÉFIR conserva 1,10 por unidad y MANGO 2,90 EUR/kg en varias
 
 ## Paquetes de importe variable (v0.20)
 Aprobado: media de los últimos paquetes comprados de una misma referencia comparable como importe aproximado por paquete. No deducir tarifa/kg a partir de importes de línea sin peso. No generar aviso de cambio de tarifa solo por variación del importe de estos paquetes. Mantener observaciones reales y aplicar precio manual de etiqueta exclusivamente a compra activa. Propuesta: usar observaciones validadas, no duplicadas, con cantidad verificable; definir ventana, mínimo de muestras y actualización antes de implementar. Los tickets no prueban identidad/variante inequívoca ni peso individual.
+
+## Afinar pesos medios con compras reales (v0.21)
+El peso agregado explícito de granel no demuestra número de piezas. Solo usar un ticket para afinar peso medio cuando exista recuento real correspondiente, confirmado y conciliable con producto, formato, peso y alcance de la observación. No usar cantidades previstas ni el 1 de una línea de granel como recuento real. No exigir dato adicional obligatorio a los usuarios. En ausencia de recuento, conservar observación de peso y tarifa, sin inferir peso individual. Fuentes iniciales fiables y compatibles por consultar en fase autorizada; no se ha verificado ningún peso medio concreto.

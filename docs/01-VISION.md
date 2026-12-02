@@ -49,3 +49,6 @@ El responsable aportará tickets adicionales, no más listas antiguas, porque se
 
 ## Paquetes de peso variable (aprobado v0.20)
 Estimar su presupuesto a partir del importe medio de últimos paquetes comprados de la misma referencia; mostrar aproximación y permitir ajustar el importe provisional según etiqueta. No confundir variación de importe por peso con cambio de tarifa.
+
+## Peso aproximado por pieza (aprobado v0.21)
+Usar referencias fiables de peso medio para presupuestar piezas de granel; ajustar cuando haya pesos y recuentos reales compatibles. Permitir piezas sin valoración si falta dato fiable. No exigir pesaje individual ni registros adicionales obligatorios.

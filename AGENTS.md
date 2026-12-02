@@ -39,6 +39,9 @@ Las muestras de PDF digital permiten extracción determinista; no asumir que fot
 ## Paquetes variables (aprobado v0.20)
 Usar importe medio de últimos paquetes comprados de referencia confirmada y comparable como estimación por paquete. No equipararlo a precio fijo o EUR/kg; no inventar pesos. Admitir importe provisional de etiqueta para esa compra; no cambiar tarifa general ni histórico por importe manual. Diferencias de importes sin peso no generan alertas de tarifa. El criterio temporal, cantidad mínima, deduplicación, redondeo y tratamiento de múltiples etiquetas se concretarán antes de desarrollo. Sin observaciones fiables, mostrar precio pendiente; no inventar media.
 
+## Peso por pieza (aprobado v0.21)
+Usar pesos medios iniciales de fuentes fiables y compatibles con la variedad, documentando procedencia y carácter aproximado; ajustar con observaciones validadas que incluyan peso y número real de piezas correspondientes. No utilizar como recuento real la cantidad prevista de la lista ni la cantidad 1 impresa en una línea de granel. No exigir pesaje individual ni registro adicional obligatorio. Sin peso fiable, admitir piezas con importe pendiente. No modificar tarifas €/kg ni históricos cerrados al ajustar pesos. Criterio estadístico, mínimo, ventana y paso de kg pendientes.
+
 ## Datos
 - Transcribir literalmente las denominaciones de ticket en el catálogo privado y conservar la fuente y fecha allí.
 - No inventar precios, cantidades, pesos, formatos, identificadores de comercio ni equivalencias.

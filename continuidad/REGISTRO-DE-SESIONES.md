@@ -116,3 +116,8 @@ Registro acumulativo. Añadir una entrada por avance sustantivo, no borrar el hi
 - Aprobado D-062: estimar presupuesto de paquete variable con media de últimos paquetes adquiridos de misma referencia comparable, etiqueta de aproximación y ajuste provisional de etiqueta; no inferir tarifa/kg ni alertar por diferencias de importe sin peso.
 - Propuestas D-063: ventana, mínimo, cálculo ponderado, deduplicación, actualización, redondeo y representación de varios importes de etiqueta. No se ha iniciado catálogo operativo ni desarrollo.
 - Documentos, casos CP-148 a CP-153 y continuidad actualizados. Siguiente: peso medio por pieza, detalles pendientes y consolidación antes de cerrar fase documental.
+
+## 2026-12-02 — v0.21 — Peso medio por pieza
+- Aprobado D-064: pesos medios iniciales aproximados procedentes de fuentes fiables y afinado con peso real y recuento real correspondiente cuando consten. Sin pesaje individual ni datos adicionales obligatorios; permitir piezas sin valoración si falta referencia fiable.
+- Propuestas D-065: fuentes concretas por variedad, cálculo ponderado, deduplicación, mínimo, ventana, paso kg, redondeo y actualización. No inferir número de piezas de cantidad de línea o cantidad prevista. Peso ilustrativo anterior no es dato verificado.
+- Documentación, CP-154 a CP-159 y continuidad actualizadas. No implementación ni consulta de fuentes externas de peso. Siguiente: agrupar decisiones pendientes y consolidar esquema, arquitectura y privacidad antes de solicitar cierre documental.

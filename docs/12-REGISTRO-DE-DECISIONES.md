@@ -27,7 +27,7 @@ Fecha de arranque documental: 2026-12-02. Estados: APROBADA (expresada por respo
 
 | D-021 | APROBADA | El botón + añade al destino activo aunque el producto ya exista para el otro; crear o incrementar su asignación sin alterar la anterior. |
 | D-022 | PROPUESTA | Una sola fila visual por producto con desglose de destinos; botón − resta exclusivamente del destino activo. |
-| D-023 | PENDIENTE | Fuente/muestra de peso medio real, paso de incremento a granel y estrategia de paquetes de peso variable. |
+| D-023 | PENDIENTE | Fuentes concretas/muestras de peso medio, pasos de incremento a granel y detalles estadísticos. Estrategia de peso medio aprobada D-064; media de paquetes variables aprobada D-062. |
 
 | D-024 | APROBADA | Dos pantallas de una única compra: PENDIENTES y EN EL CARRO. Confirmar recogida retira el producto de pendientes y lo muestra en el carro, sin tachado ni pérdida de datos; sincronización y presupuesto general conservados si las cantidades/precios no cambian. Complementada por D-026. Sustituye D-010. |
 | D-025 | PROPUESTA | Importes estimados pendientes y en carro, contador, progreso, devolución por error, nuevas unidades pendientes sin alterar recogidas; confirmar tratamiento de cantidades restantes tras ajuste (ver D-027). |
@@ -84,5 +84,8 @@ Fecha de arranque documental: 2026-12-02. Estados: APROBADA (expresada por respo
 
 | D-062 | APROBADA | Usar importe medio de últimos paquetes comprados de referencia de peso variable comparable como estimación por paquete; mostrar aproximación, permitir ajuste provisional de etiqueta y no generar falsas alertas de tarifa por diferencias de importe sin peso. |
 | D-063 | PROPUESTA | Calcular media con observaciones validadas, deduplicadas y ponderadas por cantidad de paquetes verificable; definir ventana, mínimo, redondeo, actualización y múltiples importes manuales. Sin datos fiables, precio pendiente. |
+
+| D-064 | APROBADA | Usar pesos medios iniciales aproximados de fuentes fiables y afinarlos con peso real y número real de piezas correspondientes cuando consten. No exigir pesaje individual ni datos adicionales; permitir añadir piezas sin valoración si falta peso fiable. |
+| D-065 | PROPUESTA | Validar fuentes por referencia/variedad y documentar procedencia, fecha y muestra. Calcular peso medio ponderado por piezas reales, deduplicar observaciones y definir mínimo, ventana, redondeo, paso kg y actualización. No inferir recuento de un ticket de peso agregado ni usar cantidad prevista. |
 
 El registro se actualiza al recibir instrucciones explícitas; no interpretar el silencio como aprobación.

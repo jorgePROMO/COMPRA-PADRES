@@ -1,7 +1,7 @@
 # COMPRA-PADRES
 Aplicación familiar para gestionar la lista de la compra de Mercadona, con catálogo personalizado, equivalencias de productos y estimación del gasto.
 
-**Estado:** fase documental abierta (v0.20, 2026-12-02). No existe todavía una aplicación operativa.
+**Estado:** fase documental abierta (v0.21, 2026-12-02). No existe todavía una aplicación operativa.
 
 ## Objetivo
 Que los usuarios puedan escribir los nombres que utilizan habitualmente, elegir un producto, indicar su cantidad y conocer el importe aproximado antes y durante la compra.
@@ -51,6 +51,9 @@ Revisados siete PDF de texto extraíble, con representación visual disponible; 
 
 ## Paquetes de peso variable (aprobado v0.20)
 Estimar importe por paquete mediante media de los últimos paquetes comprados de una misma referencia identificada y comparable. Mostrar como aproximación, no tarifa fija ni EUR/kg. Permitir ajustar provisionalmente al importe de etiqueta durante la compra (D-054). Las diferencias de importe de paquetes sin peso no son alertas de variación de tarifa. Ventana de observaciones, mínimo de muestras, redondeo, actualización y captura de varios paquetes distintos por concretar. Ver D-062/D-063.
+
+## Peso medio por pieza (aprobado v0.21)
+Para productos a granel, permitir elegir kg o piezas. Inicializar pesos medios aproximados solo con fuentes fiables, documentadas y compatibles con la referencia y variedad; afinarlos cuando se disponga de peso total real y número real de piezas correspondientes, sin exigir pesaje individual ni entrada adicional obligatoria. Si no hay peso medio fiable, permitir añadir piezas y dejar importe pendiente. No inferir recuento de piezas de un peso agregado ni usar ejemplos ilustrativos como datos. Ver D-064/D-065.
 
 ## Retomar el proyecto en otra conversación
 Empezar siempre por [continuidad/ESTADO-ACTUAL.md](continuidad/ESTADO-ACTUAL.md), [continuidad/REGISTRO-DE-SESIONES.md](continuidad/REGISTRO-DE-SESIONES.md) y [continuidad/MENSAJE-REANUDACION.md](continuidad/MENSAJE-REANUDACION.md). El responsable puede copiar el mensaje de reanudación a un chat nuevo; el agente debe leer la rama main vigente, no asumir que conserva la conversación anterior. Actualizar continuidad con cada cambio sustantivo.

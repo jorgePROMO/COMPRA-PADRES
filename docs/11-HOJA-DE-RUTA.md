@@ -20,6 +20,7 @@
 - [x] Aprobar elección unificada de mantener o descartar diferencia al recoger menos o retirar del carro.
 - [x] Confirmar arranque con tickets sin más listas antiguas y entrada libre durante preparación de lista y compra.
 - [x] Aprobar estimación de paquetes de peso variable con importe medio de últimos paquetes adquiridos.
+- [x] Aprobar fuentes fiables de peso medio por pieza y afinado con peso/recuento real sin datos adicionales obligatorios.
 - [x] Crear protocolo de continuidad entre conversaciones; mantenerlo actualizado durante todas las fases.
 - [ ] Validar equivalencias y decisiones pendientes.
 - [ ] Aprobar requisitos, datos, privacidad y experiencia.

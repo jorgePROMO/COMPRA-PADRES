@@ -74,3 +74,6 @@ Si no se encuentra el producto en el buscador, permitir añadir su nombre tal co
 
 ## Paquetes de peso variable (v0.20)
 Mostrar cantidad de paquetes e importe medio estimado por paquete, con total aproximado. En desplegable, permitir ajuste provisional al importe de etiqueta de la compra. Si varios paquetes tienen importes distintos, propuesta: introducir cada importe o suma explícita sin asumir todos iguales, conservando destino. Si no existen observaciones fiables, mostrar precio pendiente y no bloquear compra. No presentar cambios de media como subidas/bajadas de tarifa. Diseño concreto de actualización y entrada múltiple pendiente.
+
+## Granel por piezas (v0.21)
+Mantener elección Por piezas / Por peso y mostrar tarifa EUR/kg. Por piezas, indicar cantidad y peso total aproximado basado en peso medio fiable; sin ese dato, permitir añadir e indicar importe pendiente. Por kg, usar peso introducido. No pedir obligatoriamente pesar cada pieza ni registrar datos adicionales. Cuando se disponga de peso real y recuento real compatibles, se podrá afinar la referencia. Propuesta visual de incremento 0,1 kg no aprobada específicamente; paso exacto pendiente. No utilizar el peso ilustrativo del prototipo como dato real.

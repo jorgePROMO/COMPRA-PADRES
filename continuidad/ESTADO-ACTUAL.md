@@ -1,4 +1,4 @@
-# Estado actual del proyecto — v0.20
+# Estado actual del proyecto — v0.21
 
 Última actualización: 2026-12-02. Rama de referencia: main.
 **Fase 1: DOCUMENTACIÓN ABIERTA.** No iniciar código, infraestructura, Google Sheets, Vercel ni procesamiento operativo sin autorización expresa.
@@ -35,6 +35,7 @@ Consultar los documentos específicos antes de modificarlos y verificar el estad
 - Recogida parcial unificada: al recoger menos de lo previsto o retirar del carro, elegir conservar diferencia pendiente o descartarla; mantener destinos/modalidades, recalcular y sincronizar.
 - Arranque con catálogo parcial de tickets; no hay más listas históricas disponibles. Entrada libre desde preparación de lista y durante compra, con cantidad/destino y precio opcional; ampliación progresiva mediante AVISOS.
 - Paquetes de peso variable: importe medio de últimos paquetes comprados como estimación aproximada, ajuste provisional de etiqueta permitido; no generar falsas alertas de tarifa ni inferir EUR/kg sin peso.
+- Peso medio por pieza: fuentes fiables iniciales, afinado con peso y número real de piezas correspondientes cuando consten; no exigir pesaje individual ni datos adicionales; permitir piezas sin importe si falta peso fiable.
 - Continuidad entre conversaciones: mantener esta carpeta al día con cada avance.
 
 ## Trabajo realizado
@@ -59,12 +60,13 @@ Consultar los documentos específicos antes de modificarlos y verificar el estad
 - En v0.17: recogida parcial unificada (commit 1d1a112).
 - En v0.18: catálogo progresivo y entrada libre desde preparación (commit 1fd28c5).
 - En v0.19: estudio de siete PDF y reglas propuestas (commit 86a6a5f); sin ingesta ni lector productivo.
-- En v0.20: importe medio de paquetes variables aprobado D-062; detalles de cálculo propuestos D-063. No implementación. Verificar main.
+- En v0.20: importe medio de paquetes variables aprobado (commit 64c09f7).
+- En v0.21: estrategia de peso medio por pieza aprobada D-064; fuentes concretas, cálculo y pasos pendientes D-065. No se han verificado pesos específicos ni iniciado implementación. Verificar main.
 
 ## Pendientes / propuestas no aprobadas
 - Estudio de siete tickets completado; validar especificación del lector, clasificación de formatos y equivalencias, casos no observados (OCR, descuentos, devoluciones) y muestras independientes cuando se implemente.
 - Definir detalles de conciliación de productos libres (alta desde AVISOS aprobada), precio pendiente y detalles de precedencia del precio provisional aprobado, excepciones de subida/vínculo posterior, reparto de diferencias y flujo de cierre; no inferir destinatarios del ticket.
-- Definir fuente de pesos medios por pieza y paso de incremento de granel; kg/piezas ya aprobado. Media de paquetes variables aprobada; ventana, mínimo, actualización y entrada de múltiples importes pendientes.
+- Validar fuentes concretas de pesos medios, muestras, cálculo estadístico y paso de incremento de granel; estrategia kg/piezas y fuentes fiables aprobada. Media de paquetes variables aprobada; ventana, mínimo, actualización y entrada de múltiples importes pendientes.
 - Definir detalles técnicos de cierre/nueva compra (elección de pendientes aprobada), detalle de transiciones mixtas de carro (edición y devolución aprobadas), detalle de operaciones mixtas y visualización exacta de importes y progreso; selector independiente por móvil, ubicación de subtotales, fila visual agrupada y botón − por destino activo son propuestas.
 - Definir alertas obsoletas, promociones, alta inicial, aceptación masiva, detalle de precios estimados en carro y momento de generar alerta respecto al vínculo de ticket.
 - Concretar ranking y presentación de habituales, ventana temporal y tratamiento de compras sin ticket o muestras iniciales.
@@ -72,7 +74,7 @@ Consultar los documentos específicos antes de modificarlos y verificar el estad
 - Cerrar requisitos, diseño y privacidad antes de aprobar cambio de fase. No hay app operativa ni pruebas de software ejecutadas.
 
 ## Próximo paso concreto
-Validar fuentes de peso medio por pieza a partir de límites observados y concretar ventana/actualización de media de paquetes variables (criterio general ya aprobado). Consolidar propuesta de esquema de catálogo y carga inicial de habituales, privacidad, arquitectura y excepciones; aprobar decisiones pendientes agrupadas y solicitar autorización de cierre antes de iniciar fase 2. No pedir más listas antiguas; no hay necesidad de más tickets para el estudio inicial, aunque nuevas variantes ayudarán en futuras pruebas independientes.
+Consolidar propuesta de esquema de catálogo y carga inicial de habituales, parámetros de medias de paquetes y piezas, precedencia de precios provisionales, excepciones de ticket, privacidad y arquitectura. Agrupar decisiones pendientes y presentar propuesta de cierre de fase documental; no iniciar fase 2 sin autorización explícita. No pedir más listas antiguas; no hay necesidad de más tickets para estudio inicial, aunque variantes ayudarán en pruebas independientes. No consultar fuentes externas de pesos ni registrar valores concretos como verificados hasta disponer de evidencia compatible.
 
 ## Bloqueos
 Ninguno de acceso a GitHub detectado al inicio de esta sesión; las propuestas técnicas aún no están verificadas. No se han creado hojas, servicios ni despliegues. Si falta un ticket o acceso privado, pedir solo ese dato; no reconstruirlo ni exponer enlaces privados.

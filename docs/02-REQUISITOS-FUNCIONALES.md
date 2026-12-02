@@ -86,4 +86,7 @@ Estado: borrador. R = requisito expresado; P = propuesta pendiente.
 | RF-65 | R | Para paquete de peso variable identificado, estimar importe por paquete con media de los últimos paquetes comprados de la misma referencia; mostrar aproximación y permitir precio provisional de etiqueta en compra actual. No inferir EUR/kg ni alertar por diferencias de importes sin base comparable. |
 | RF-66 | P | Definir ventana de muestras, mínimo, redondeo, deduplicación, actualización de media y representación de distintos importes manuales por paquete. |
 
+| RF-67 | R | Para granel por piezas, usar peso medio aproximado de fuente fiable documentada y afinar con peso real y recuento real de piezas correspondientes cuando estén disponibles. No exigir pesaje individual ni entrada adicional obligatoria; permitir añadir piezas sin importe estimado si falta referencia fiable. |
+| RF-68 | P | Definir fuentes específicas, validación de variedad/formato, cálculo ponderado, mínimo de observaciones, ventana, redondeo, actualización y pasos de kg; conservar trazabilidad y estimaciones cerradas. |
+
 No hay compra, pago ni pedido en línea. Las funciones P requieren validación.

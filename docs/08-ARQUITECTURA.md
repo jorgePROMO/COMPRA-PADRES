@@ -58,3 +58,6 @@ Los siete PDF de muestra contienen texto extraíble y un ensayo local de extracc
 
 ## Media de paquetes variables (v0.20)
 Propuesta: cálculo determinista a partir de observaciones privadas validadas por referencia y base comparable, con ventana definida y deduplicación; no IA. Diferenciar estimación por paquete de precio de tarifa aceptado. Guardar versión y procedencia para estimaciones reproducibles y snapshots cerrados. Actualización del cálculo y sincronización de compra activa pendientes de definir.
+
+## Peso medio documentado (v0.21)
+Propuesta: mantener peso medio nullable y trazable por referencia, separado de tarifa y peso observado. Calcular estimaciones deterministas sin IA, actualizar con observaciones validadas de peso y piezas reales, no exigir nuevas entradas a padres. No rellenar automáticamente a partir de peso agregado del ticket. Validar fuentes concretas y política estadística antes de desarrollo; preservar snapshots cerrados.
