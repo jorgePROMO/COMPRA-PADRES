@@ -1,0 +1,7 @@
+# Mensaje de reanudación
+
+Copia el texto siguiente en una conversación nueva de ChatGPT, con la conexión a GitHub disponible. No hace falta copiar la conversación anterior.
+
+> Quiero continuar el proyecto COMPRA-PADRES desde donde lo dejamos. El repositorio es https://github.com/jorgePROMO/COMPRA-PADRES, rama main. Accede a GitHub y lee primero la carpeta continuidad/ (ESTADO-ACTUAL.md, REGISTRO-DE-SESIONES.md y MENSAJE-REANUDACION.md), después AGENTS.md, README.md y docs/12-REGISTRO-DE-DECISIONES.md. Lee los documentos específicos que sean necesarios. Comprueba el estado real del repositorio y continúa desde el siguiente paso registrado, respetando las decisiones aprobadas y la fase vigente. No repitas preguntas ya resueltas ni avances de fase sin mi autorización. Actualiza la documentación, el estado actual y el registro de sesiones en GitHub con cada avance sustantivo, verifica los cambios y dime qué se ha hecho, qué queda pendiente y qué decisiones necesitan mi aprobación. Si no puedes acceder a GitHub, indícamelo; no inventes el estado del proyecto.
+
+Este mensaje apunta a rutas estables, por lo que sirve también en fases posteriores. El estado vigente está en ESTADO-ACTUAL.md, no en esta plantilla.

@@ -10,8 +10,8 @@ Escenarios documentales de aceptación futura. No ejecutados contra una aplicaci
 | CP-04 | 1,818 kg a 2,20 EUR/kg | 4,00 EUR tras redondeo |
 | CP-05 | Paquete sin peso ni tarifa | No inventar EUR/kg |
 | CP-06 | Producto sin precio | Total parcial, aviso visible |
-| CP-07 | Misma referencia en dos grupos | Líneas y subtotales independientes |
-| CP-08 | Marcar recogido | Total sin cambios |
+| CP-07 | Misma referencia para CASA y ABUELA | Líneas diferenciadas y subtotales correctos dentro de una sola lista visible |
+| CP-08 | Marcar recogido | Nombre tachado; línea permanece visible; total y subtotal sin cambios |
 | CP-09 | Reingestar mismo ticket y línea | No duplicar observación |
 | CP-10 | Ingestar ticket antiguo | No sobrescribir último precio válido |
 | CP-11 | Nombre ambiguo o formato no confirmado | Mostrar candidatos o solicitar revisión |
@@ -19,12 +19,19 @@ Escenarios documentales de aceptación futura. No ejecutados contra una aplicaci
 | CP-13 | Borrar lista | Solicitar confirmación si se aprueba función |
 | CP-14 | Cantidad cero, negativa o inválida | Rechazo o eliminación explícita |
 | CP-15 | Suma de ticket no conciliada | Ingesta pendiente; no actualizar catálogo |
-
 | CP-16 | A abre y B abre desde móviles configurados | Misma lista sin registro, usuario ni contraseña |
 | CP-17 | A añade un producto mientras B tiene la app abierta | B ve el cambio automáticamente; ambos totales coinciden |
 | CP-18 | A y B añaden referencias distintas simultáneamente | Se conservan ambas incorporaciones |
 | CP-19 | Reintento de una operación ya confirmada | No duplicar la incorporación |
 | CP-20 | B vuelve a abrir después de cambios de A | Recupera estado central sin sincronización manual |
 | CP-21 | Petición sin acceso autorizado al endpoint de lista | Rechazo; no se lee ni modifica la lista (propuesta de seguridad) |
+
+| CP-22 | Elegir CASA y añadir dos productos distintos | Ambos reciben destino CASA sin volver a elegir |
+| CP-23 | Cambiar a ABUELA y añadir otro | Nuevo artículo ABUELA; los anteriores siguen visibles y conservan destino |
+| CP-24 | 2 envases CASA y 1 ABUELA a 1,10 EUR | CASA 2,20; ABUELA 1,10; total 3,30 EUR |
+| CP-25 | A marca recogido un artículo mientras B tiene lista abierta | B ve tachado automáticamente; importes intactos |
+| CP-26 | A tiene CASA seleccionado y B ABUELA | Cada incorporación usa su destino explícito (selección local propuesta) |
+| CP-27 | Abrir nuevo chat con mensaje de reanudación | Agente consulta main, estado, registro de sesiones, reglas y decisiones; continúa desde siguiente paso sin inventar historial |
+| CP-28 | Aumentar cantidad en línea recogida o desmarcar | Comportamiento reversible y sincronizado según propuesta pendiente de validación |
 
 Los precios usados en ejemplos no garantizan la tarifa vigente. Revisión privada de la primera fuente: 49 líneas de producto, 45 descripciones distintas, varias unidades y productos a peso. No se incluye el original.
