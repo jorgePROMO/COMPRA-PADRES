@@ -105,3 +105,9 @@ Registro acumulativo. Añadir una entrada por avance sustantivo, no borrar el hi
 - El responsable puede aportar más tickets, pero no más listas antiguas porque las borran. Confirmado D-059: catálogo inicial parcial de tickets y ampliación progresiva, con texto libre desde preparación en casa y durante compra.
 - Mantener cantidad/destino y precio opcional; confirmar equivalencias desde AVISOS tras vincular ticket, sin inventar datos ni duplicar referencias. No exigir listas históricas para analizar muestras.
 - Documentación, pruebas y continuidad actualizadas. No se han recibido nuevos tickets en este turno ni se ha iniciado ingesta/desarrollo. Siguiente: analizar tickets adicionales y consolidar requisitos pendientes.
+
+## 2026-12-02 — v0.19 — Estudio de tickets de referencia
+- Se revisaron únicamente los siete tickets de las fuentes, y se cotejaron nombres/tamaños con carpeta de referencia de Drive (sin comparación binaria). No se modificó Drive ni se consultaron nuevas listas.
+- Ensayo local de extracción de texto y sumas: 225 líneas de producto, 133 denominaciones candidatas, 40 repetidas en compras distintas, 18 líneas de granel, 4 servicios; 7/7 sumas y 52/52 multiplicaciones explícitas correctas. No se verificó identidad individual ni lector operativo.
+- Documentadas propuestas D-060/D-061 y casos CP-139 a CP-147: granel sin cantidad, servicios, formatos variables, precio comparable, deduplicación y revisión de excepciones. Sin publicar originales ni cestas completas. No desarrollo, ingesta ni creación de Sheets.
+- Siguiente: decidir estimación de paquetes variables y peso medio, consolidar esquema, arquitectura y privacidad; cierre documental solo con autorización.

@@ -37,3 +37,6 @@ Al detectar nuevo producto en ticket validado, mostrar literal de caja, precio/b
 
 ## Aprendizaje por uso sin listas antiguas (v0.18)
 No habrá más listas históricas porque la familia las borra. Las equivalencias iniciales serán solo las respaldadas por la evidencia disponible; las demás se obtendrán del texto libre de futuras listas y de confirmación al conciliar tickets vinculados. Admitir texto libre también antes de entrar en tienda, sin exigir alta ni precio. Un alias confirmado será reutilizable; si coincide con producto existente, no crear duplicado. Si la identificación no es segura, conservar provisional y pedir confirmación, sin inferir por eliminación. Normalización y sugerencias deterministas, sin agentes IA.
+
+## Límites de las siete muestras (v0.19)
+133 denominaciones literales de productos observadas, no 133 SKU verificados. No se han aportado más listas ni se necesitan para el lector. Mantener variantes de descripción diferentes hasta verificar identidad; una etiqueta abreviada puede no contener marca, tamaño o variante. Nombres de búsqueda iniciales podrán proponerse a partir del literal, sin afirmar que son nombres familiares confirmados. Recogida futura de alias mediante uso y AVISOS. No publicar catálogo completo.

@@ -63,3 +63,6 @@ Si al recoger se elige una cantidad inferior a la prevista, confirmar si la dife
 
 ## Catálogo incompleto y entrada libre (v0.18)
 El catálogo parcial no bloquea preparación de lista ni compra. Si búsqueda sin resultado, permitir nombre libre con destino y cantidad, precio desconocido o provisional. No contabilizar desconocido como cero real; marcar estimación parcial. Conservar literal y resolver con ticket/confirmación; reutilizar alias validado sin duplicar producto ni alterar destinos. No exigir listas previas para inicializar catálogo; no afirmar cobertura completa.
+
+## Reglas derivadas de muestras v0.19 (propuestas)
+No generar alerta de tarifa por peso total distinto con EUR/kg constante, ni por importe distinto de paquete sin peso o base confirmada. Etiquetar precio de paquete estimado si se aprueba un criterio de estimación, no tratarlo como tarifa fija. Excluir parking y servicios de sugerencias y catálogo pero incluirlos en conciliación total. Los pesos agregados no demuestran número de piezas: fuente de peso medio real pendiente. La carga inicial de histórico de tickets para habituales es propuesta sin inferir destino; frecuencia por compra distinta y deduplicación. Las muestras no evidencian descuentos o devoluciones; no inferir promociones ni garantizar su lectura.

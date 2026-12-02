@@ -158,4 +158,16 @@ Escenarios documentales de aceptación futura. No ejecutados contra una aplicaci
 | CP-137 | Ticket vinculado a compra con nombre libre, equivalencia confirmada | Guardar alias reutilizable; siguiente búsqueda encuentra producto y precio aceptado si consta |
 | CP-138 | Nombre libre sin correspondencia inequívoca en ticket | Conservar pendiente de identificar; no forzar equivalencia ni precio |
 
+| CP-139 | Bloque de artículos con cantidades múltiples y nombre con números | Separar cantidad de venta de formato; validar tarifa por cantidad |
+| CP-140 | Granel con y sin cantidad impresa | Extraer kg/tarifa/importe; conservar cantidad nula si no figura |
+| CP-141 | PARKING seguido de horas dentro del bloque | Incluir importe en cuadre; excluir servicio de catálogo y habituales |
+| CP-142 | Una descripción con varios paquetes de diferente importe sin peso | Conservar líneas independientes; no generar falsa alerta de tarifa |
+| CP-143 | Granel cambia peso pero no tarifa | No generar cambio de precio por kg |
+| CP-144 | Dos tickets comparten número de operación | No deduplicar por operación sola; comprobar identidad de factura privada |
+| CP-145 | Precio de una unidad cambia con formato no verificado | Dejar revisión de base/identidad, no actualizar automáticamente |
+| CP-146 | Formato desconocido, descuento o devolución no soportados | Bloquear publicación dudosa; revisión conservando original |
+| CP-147 | Línea de peso agregado sin recuento de piezas | No estimar peso por pieza a partir del agregado |
+
 Los precios usados en ejemplos no garantizan la tarifa vigente. Revisión privada de la primera fuente: 49 líneas de producto, 45 descripciones distintas, varias unidades y productos a peso. No se incluye el original.
+
+Estudio v0.19: siete PDF revisados, extracción local de estudio de 225 líneas de producto más cuatro servicios, siete sumatorios y 52 multiplicaciones explícitas correctas. Estos resultados no equivalen a ejecución de los casos CP ni a validación independiente de un lector de producción. Fotos/escaneos, descuentos, devoluciones, identidad de productos, concurrencia y seguridad no probados.

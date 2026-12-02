@@ -33,6 +33,9 @@ Permitir editar cantidades por destino en EN EL CARRO con el mismo desplegable q
 ## Catálogo progresivo (v0.18)
 No solicitar listas históricas adicionales: el responsable puede aportar tickets, no más listas antiguas. El catálogo inicial se construirá con tickets validados. Permitir entrada libre desde la preparación de lista, no solo en tienda, sin bloquear por precio desconocido, con cantidad y destino. Guardar nombre literal/provisional y reutilizar equivalencias confirmadas en AVISOS tras conciliación con ticket. Si ya existe producto, añadir alias sin duplicarlo. No deducir nombres familiares ni destinos a partir de tickets solos. El catálogo se amplía progresivamente sin IA, sin exigir cobertura completa antes de uso.
 
+## Evidencia de tickets (v0.19)
+Las muestras de PDF digital permiten extracción determinista; no asumir que fotos o formatos nuevos funcionarán igual. Separar bloque de artículos de encabezado, pago, IVA y pie; admitir líneas de granel con o sin cantidad impresa, y servicios como PARKING sin incluirlos en catálogo. No confundir número en descripción con cantidad de venta. Una línea con cantidad 1 e importe no demuestra tarifa fija por unidad; diferenciar peso/paquete variable y precios comparables antes de generar alertas. No deducir peso por pieza sin recuento real. Conservar evidencia privada y totales con precisión decimal. No publicar volcados ni datos de pago. No iniciar ingesta ni implementación sin autorización.
+
 ## Datos
 - Transcribir literalmente las denominaciones de ticket en el catálogo privado y conservar la fuente y fecha allí.
 - No inventar precios, cantidades, pesos, formatos, identificadores de comercio ni equivalencias.

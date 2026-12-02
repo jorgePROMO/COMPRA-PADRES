@@ -52,3 +52,6 @@ Propuesta: confirmar operación de cantidades/reparto y traslado o descarte desd
 
 ## Recogida parcial unificada (v0.17)
 Requisito de conservar o descartar diferencia en primera recogida y retirada desde carro. Propuesta: confirmar cantidades, decisión y destino/modalidad en una sola operación consistente; evitar duplicados, pérdida de recogidas previas y sobrescritura concurrente. Mecanismo por validar.
+
+## Evidencia de viabilidad del lector (v0.19)
+Los siete PDF de muestra contienen texto extraíble y un ensayo local de extracción por reglas cuadró todos los totales y multiplicaciones explícitas. No existe lector desplegado ni se han ejecutado pruebas de la aplicación. Propuesta: priorizar PDF digital con extractor de texto preservando columnas; implementar parser de estados con continuaciones y revisión de desconocidos. OCR convencional queda por validar con fotos/escaneos reales. Preparar pruebas independientes y sintéticas de errores/variantes. No usar IA en ejecución. No modificar Drive/Sheets hasta autorización.

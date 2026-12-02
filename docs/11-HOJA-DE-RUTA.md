@@ -8,7 +8,8 @@
 - [x] Aprobar incremento según destino activo y modalidades de granel (kg o piezas estimadas).
 - [x] Aprobar ajuste de cantidades reales por destino al confirmar recogida.
 - [x] Aprobar desplegables, productos imprevistos de nombre libre y subida de tickets sin agentes IA.
-- [ ] Estudiar 4–5 tickets de muestra para especificación y validación del lector; falta material adicional.
+- [x] Estudiar siete tickets de muestra; ensayo de extracción y cuadre correctos, reglas documentadas.
+- [ ] Validar lector de producción con muestras independientes y casos de error; OCR pendiente.
 - [x] Aprobar menú de tres apartados e histórico de productos y gastos.
 - [x] Aprobar productos habituales automáticos sin IA ni favoritos manuales.
 - [x] Aprobar alertas de cambios de precio con aceptación explícita y elección de pendientes al finalizar compra.

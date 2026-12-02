@@ -1,4 +1,4 @@
-# Estado actual del proyecto — v0.18
+# Estado actual del proyecto — v0.19
 
 Última actualización: 2026-12-02. Rama de referencia: main.
 **Fase 1: DOCUMENTACIÓN ABIERTA.** No iniciar código, infraestructura, Google Sheets, Vercel ni procesamiento operativo sin autorización expresa.
@@ -37,7 +37,7 @@ Consultar los documentos específicos antes de modificarlos y verificar el estad
 - Continuidad entre conversaciones: mantener esta carpeta al día con cada avance.
 
 ## Trabajo realizado
-- Acceso a carpeta Drive comprobado cuando se facilitó; en ese momento vacía. No se ha vuelto a comprobar.
+- Drive revisado de nuevo: carpeta privada de referencia contiene siete PDF cuyos nombres/tamaños coinciden con los siete archivos del proyecto. No se verificó igualdad binaria ni se modificó Drive.
 - Revisado un ejemplo de lista y un ticket; se identificaron candidatos de equivalencias y casos de venta por unidad, peso y paquete variable. No se ha hecho ingesta operativa. Original y datos privados fuera del repo público.
 - Repositorio y documentación inicial creados (commit bc4db14).
 - Lista compartida y ausencia de login documentadas (commit cdb7d6f).
@@ -56,10 +56,11 @@ Consultar los documentos específicos antes de modificarlos y verificar el estad
 - En v0.15: precio provisional en tienda (commit 1175e5e).
 - En v0.16: edición desde carro y unidades retiradas (commit bd7ac31).
 - En v0.17: recogida parcial unificada (commit 1d1a112).
-- En v0.18: confirmado arranque con tickets sin más listas antiguas y entrada libre desde preparación (D-059). No implementación ni ingesta. Verificar main.
+- En v0.18: catálogo progresivo y entrada libre desde preparación (commit 1fd28c5).
+- En v0.19: estudio de siete PDF, solo tickets; 225 líneas de producto, 133 denominaciones candidatas, 18 líneas con peso y 4 servicios. Todos los sumatorios y 52 multiplicaciones explícitas cuadran. Especificación propuesta D-060/D-061 en doc 06. No lector productivo, ingesta ni catálogo operativo. Verificar main.
 
 ## Pendientes / propuestas no aprobadas
-- Recibir y estudiar 4–5 tickets de muestra (solo uno revisado hasta ahora); especificar parser, validar extracción/conciliación y excepciones. Confirmar equivalencias, formatos y productos sin identificar.
+- Estudio de siete tickets completado; validar especificación del lector, clasificación de formatos y equivalencias, casos no observados (OCR, descuentos, devoluciones) y muestras independientes cuando se implemente.
 - Definir detalles de conciliación de productos libres (alta desde AVISOS aprobada), precio pendiente y detalles de precedencia del precio provisional aprobado, excepciones de subida/vínculo posterior, reparto de diferencias y flujo de cierre; no inferir destinatarios del ticket.
 - Definir fuente de pesos medios por pieza, paso de incremento de granel, tratamiento de paquetes variables; kg/piezas ya aprobado.
 - Definir detalles técnicos de cierre/nueva compra (elección de pendientes aprobada), detalle de transiciones mixtas de carro (edición y devolución aprobadas), detalle de operaciones mixtas y visualización exacta de importes y progreso; selector independiente por móvil, ubicación de subtotales, fila visual agrupada y botón − por destino activo son propuestas.
@@ -69,7 +70,7 @@ Consultar los documentos específicos antes de modificarlos y verificar el estad
 - Cerrar requisitos, diseño y privacidad antes de aprobar cambio de fase. No hay app operativa ni pruebas de software ejecutadas.
 
 ## Próximo paso concreto
-Consolidar requisitos aprobados y revisar decisiones pendientes agrupadas (interfaz, precios provisionales/promociones, conciliación y excepciones de ticket, arquitectura y privacidad). Recibir muestras adicionales de tickets cuando estén disponibles para especificar lector y catálogo inicial. No solicitar más listas antiguas; vocabulario familiar se ampliará durante uso y confirmación de equivalencias. La recogida parcial y retirada ya están aprobadas; no repetir la pregunta. Mantener fase documental hasta autorización expresa.
+Validar política de precios de paquetes variables y fuentes de peso medio por pieza a partir de límites observados. Consolidar propuesta de esquema de catálogo y carga inicial de habituales, privacidad, arquitectura y excepciones; aprobar decisiones pendientes agrupadas y solicitar autorización de cierre antes de iniciar fase 2. No pedir más listas antiguas; no hay necesidad de más tickets para el estudio inicial, aunque nuevas variantes ayudarán en futuras pruebas independientes.
 
 ## Bloqueos
 Ninguno de acceso a GitHub detectado al inicio de esta sesión; las propuestas técnicas aún no están verificadas. No se han creado hojas, servicios ni despliegues. Si falta un ticket o acceso privado, pedir solo ese dato; no reconstruirlo ni exponer enlaces privados.

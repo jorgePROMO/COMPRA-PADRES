@@ -1,7 +1,7 @@
 # COMPRA-PADRES
 Aplicación familiar para gestionar la lista de la compra de Mercadona, con catálogo personalizado, equivalencias de productos y estimación del gasto.
 
-**Estado:** fase documental abierta (v0.18, 2026-12-02). No existe todavía una aplicación operativa.
+**Estado:** fase documental abierta (v0.19, 2026-12-02). No existe todavía una aplicación operativa.
 
 ## Objetivo
 Que los usuarios puedan escribir los nombres que utilizan habitualmente, elegir un producto, indicar su cantidad y conocer el importe aproximado antes y durante la compra.
@@ -45,6 +45,9 @@ Permitir desplegar un producto en EN EL CARRO y aumentar o reducir cantidades po
 
 ## Catálogo progresivo sin listas históricas (v0.18)
 No exigir más listas antiguas: los usuarios las borran y solo aportarán tickets adicionales. Sembrar catálogo inicial a partir de tickets validados; los nombres familiares no demostrados quedan por confirmar. Permitir añadir texto libre tanto al preparar la lista en casa como durante la compra, sin exigir precio ni alta previa. Conservar cantidad/destino y nombre provisional; tras vincular ticket, proponer identificación desde AVISOS y guardar alias confirmado. El catálogo familiar crece por uso; no buscar cobertura completa de Mercadona ni prometer reconocimiento universal. No se ha iniciado ingesta operativa.
+
+## Estudio de tickets (v0.19)
+Revisados siete PDF de texto extraíble, con representación visual disponible; coinciden nombre y tamaño con los siete archivos de la carpeta de referencia privada en Drive (no comparación binaria). Extracción de estudio: 225 líneas de productos, 133 denominaciones literales distintas, 40 repetidas en compras distintas, 18 líneas de peso explícito, 4 cargos PARKING de importe cero excluidos del catálogo. Todos los totales y las 52 multiplicaciones con tarifa explícita cuadran a céntimos. No se ha generado catálogo operativo ni lector productivo. Ver especificación de lectura en doc 06. Sin listas nuevas, no inferir destinos, variantes, pesos por pieza ni alias familiares. Las reglas técnicas siguen como propuestas; no publicar datos completos, totales individuales ni identificadores privados.
 
 ## Retomar el proyecto en otra conversación
 Empezar siempre por [continuidad/ESTADO-ACTUAL.md](continuidad/ESTADO-ACTUAL.md), [continuidad/REGISTRO-DE-SESIONES.md](continuidad/REGISTRO-DE-SESIONES.md) y [continuidad/MENSAJE-REANUDACION.md](continuidad/MENSAJE-REANUDACION.md). El responsable puede copiar el mensaje de reanudación a un chat nuevo; el agente debe leer la rama main vigente, no asumir que conserva la conversación anterior. Actualizar continuidad con cada cambio sustantivo.
