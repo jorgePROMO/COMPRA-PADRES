@@ -11,7 +11,7 @@ Escenarios documentales de aceptación futura. No ejecutados contra una aplicaci
 | CP-05 | Paquete sin peso ni tarifa | No inventar EUR/kg |
 | CP-06 | Producto sin precio | Total parcial, aviso visible |
 | CP-07 | Misma referencia para CASA y ABUELA | Líneas diferenciadas y subtotales correctos dentro de una sola lista visible |
-| CP-08 | Confirmar recogida de un producto | Desaparece de PENDIENTES y aparece en EN EL CARRO; conserva destino, cantidad e importe; presupuesto global sin cambios |
+| CP-08 | Confirmar recogida completa de un producto sin ajustar cantidad | Desaparece de PENDIENTES y aparece en EN EL CARRO; conserva destino, cantidad e importe; presupuesto global sin cambios |
 | CP-09 | Reingestar mismo ticket y línea | No duplicar observación |
 | CP-10 | Ingestar ticket antiguo | No sobrescribir último precio válido |
 | CP-11 | Nombre ambiguo o formato no confirmado | Mostrar candidatos o solicitar revisión |
@@ -28,7 +28,7 @@ Escenarios documentales de aceptación futura. No ejecutados contra una aplicaci
 | CP-22 | Elegir CASA y añadir dos productos distintos | Ambos reciben destino CASA sin volver a elegir |
 | CP-23 | Cambiar a ABUELA y añadir otro | Nuevo artículo ABUELA; los anteriores siguen visibles y conservan destino |
 | CP-24 | 2 envases CASA y 1 ABUELA a 1,10 EUR | CASA 2,20; ABUELA 1,10; total 3,30 EUR |
-| CP-25 | A confirma recogida mientras B tiene pendientes abiertos | El producto desaparece de pendientes en B y aparece en su carro; presupuesto intacto |
+| CP-25 | A confirma recogida completa sin ajustes mientras B tiene pendientes abiertos | El producto desaparece de pendientes en B y aparece en su carro; presupuesto intacto |
 | CP-26 | A tiene CASA seleccionado y B ABUELA | Cada incorporación usa su destino explícito (selección local propuesta) |
 | CP-27 | Abrir nuevo chat con mensaje de reanudación | Agente consulta main, estado, registro de sesiones, reglas y decisiones; continúa desde siguiente paso sin inventar historial |
 | CP-28 | Añadir más cantidad de producto recogido o devolverlo a pendientes | Nuevas unidades pendientes y antiguas recogidas, o devolución según propuesta pendiente de validación |
@@ -46,7 +46,15 @@ Escenarios documentales de aceptación futura. No ejecutados contra una aplicaci
 | CP-38 | Recoger producto de 2,20 EUR de una compra de 10 EUR sin otros recogidos | Pendiente 7,80 EUR, carro 2,20 EUR, presupuesto 10 EUR (propuesta de visualización) |
 | CP-39 | Recoger todos los pendientes | Vista pendiente vacía; carro conserva todos los productos y total |
 | CP-40 | Reintentar confirmación de recogida ya aplicada | No duplicar producto ni importe |
-| CP-41 | Recoger producto asignado a CASA y ABUELA | Conservar cantidades y subtotales de ambos destinos; traslado según granularidad por validar |
+| CP-41 | Recoger producto asignado a CASA y ABUELA | Conservar o actualizar cantidades de cada destino según elección explícita; recalcular subtotales |
 | CP-42 | Devolver producto del carro a pendientes | Desaparece del carro y reaparece en pendientes sin alterar presupuesto (propuesta) |
+
+| CP-43 | 2 leches CASA previstas; confirmar 1 CASA por falta de existencias | En carro 1 (0,83 EUR), nunca 2; decidir explícitamente si la restante se descarta o sigue pendiente (propuesta) |
+| CP-44 | 2 leches CASA previstas; confirmar 4 CASA | En carro 4, subtotal CASA 3,32 EUR; no queda cantidad pendiente si se confirma compra completa |
+| CP-45 | 2 leches CASA previstas; añadir 1 ABUELA al recoger | En carro 2 CASA y 1 ABUELA; 1,66 y 0,83 EUR; total 2,49 EUR |
+| CP-46 | Reducir ambas cantidades a cero | No generar recogida ni coste en carro; resolver si se descarta o queda pendiente (propuesta) |
+| CP-47 | Cancelar diálogo de ajuste | Sin cambio de cantidades, estado ni presupuesto (propuesta) |
+| CP-48 | A ajusta recogida mientras B añade más del mismo producto | No perder ni duplicar cantidades; detectar conflicto y volver a confirmar con estado actualizado (propuesta) |
+| CP-49 | Ajustar cantidad de granel antes de recoger | Recalcular según kg o piezas estimadas sin mezclar modalidades (propuesta) |
 
 Los precios usados en ejemplos no garantizan la tarifa vigente. Revisión privada de la primera fuente: 49 líneas de producto, 45 descripciones distintas, varias unidades y productos a peso. No se incluye el original.

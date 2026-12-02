@@ -6,6 +6,7 @@
 - [x] Crear repositorio y documentación inicial.
 - [x] Aprobar lista compartida sin login, destinos CASA/ABUELA y traslado sincronizado entre pendientes y carro (sustituye tachado).
 - [x] Aprobar incremento según destino activo y modalidades de granel (kg o piezas estimadas).
+- [x] Aprobar ajuste de cantidades reales por destino al confirmar recogida.
 - [x] Crear protocolo de continuidad entre conversaciones; mantenerlo actualizado durante todas las fases.
 - [ ] Validar equivalencias y decisiones pendientes.
 - [ ] Aprobar requisitos, datos, privacidad y experiencia.

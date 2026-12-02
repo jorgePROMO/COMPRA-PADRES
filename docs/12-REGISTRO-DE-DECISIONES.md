@@ -29,7 +29,11 @@ Fecha de arranque documental: 2026-12-02. Estados: APROBADA (expresada por respo
 | D-022 | PROPUESTA | Una sola fila visual por producto con desglose de destinos; botón − resta exclusivamente del destino activo. |
 | D-023 | PENDIENTE | Fuente/muestra de peso medio real, paso de incremento a granel y estrategia de paquetes de peso variable. |
 
-| D-024 | APROBADA | Dos pantallas de una única compra: PENDIENTES y EN EL CARRO. Confirmar recogida retira el producto de pendientes y lo muestra en el carro, sin tachado ni pérdida de datos; sincronización y presupuesto general conservados. Sustituye D-010. |
-| D-025 | PROPUESTA | Importes estimados pendientes y en carro, contador, progreso, devolución por error, nuevas unidades pendientes sin alterar recogidas; confirmar granularidad de recogida (producto completo frente a cantidades parciales). |
+| D-024 | APROBADA | Dos pantallas de una única compra: PENDIENTES y EN EL CARRO. Confirmar recogida retira el producto de pendientes y lo muestra en el carro, sin tachado ni pérdida de datos; sincronización y presupuesto general conservados si las cantidades/precios no cambian. Complementada por D-026. Sustituye D-010. |
+| D-025 | PROPUESTA | Importes estimados pendientes y en carro, contador, progreso, devolución por error, nuevas unidades pendientes sin alterar recogidas; confirmar tratamiento de cantidades restantes tras ajuste (ver D-027). |
+
+| D-026 | APROBADA | Ajustar cantidades efectivamente recogidas por CASA y ABUELA al seleccionar un producto para el carro; permitir más, menos y asignación nueva a otro destino. Recalcular importes según cantidades efectivas. |
+| D-027 | PROPUESTA | Diálogo precargado con +/− por destino y confirmación; al recoger menos, distinguir resto descartado del que seguirá pendiente; cero recogido sin línea de carro; cancelar sin cambios. |
+| D-028 | PROPUESTA | Editar cantidades ya recogidas, ajustes de granel en recogida y protección contra conflictos concurrentes en la confirmación. |
 
 El registro se actualiza al recibir instrucciones explícitas; no interpretar el silencio como aprobación.

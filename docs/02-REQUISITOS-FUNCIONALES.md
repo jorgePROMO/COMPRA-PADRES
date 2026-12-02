@@ -7,8 +7,8 @@ Estado: borrador. R = requisito expresado; P = propuesta pendiente.
 | RF-02 | R | Elegir un producto y especificar cantidad; añadirlo al carrito. |
 | RF-03 | R | Mostrar precio registrado, subtotal y total estimado al cambiar cantidades. |
 | RF-04 | R | Mantener catálogo a partir de tickets y equivalencias en Sheets. |
-| RF-05 | P | Editar cantidad y quitar artículo; recalcular sin recargar la vista. |
-| RF-06 | R | Confirmar recogida de un producto: retirarlo de PENDIENTES y mostrarlo en EN EL CARRO; conservar datos, destino y presupuesto total; sincronizar ambos móviles. Sustituye el tachado. |
+| RF-05 | R/P | R: editar cantidades al confirmar recogida, por destino, y recalcular importes. P: edición/eliminación general fuera de la recogida, pendiente de concretar. |
+| RF-06 | R | Confirmar recogida de un producto: retirarlo de PENDIENTES y mostrarlo en EN EL CARRO; conservar datos y destinos elegidos; el presupuesto total solo cambia si se ajustan cantidades o precios. Sincronizar ambos móviles. Sustituye el tachado. |
 | RF-07 | R | Persistir una sola lista compartida en servidor y recuperarla al abrir desde cualquiera de los dos móviles. |
 | RF-08 | P | Crear una nueva compra con confirmación antes de borrar. |
 | RF-09 | R | Mantener una única compra compartida, con ambos destinos CASA y ABUELA visibles en cada vista según estado, subtotales por destino y total general. No mezclar cantidades entre destinos. |
@@ -27,6 +27,10 @@ Estado: borrador. R = requisito expresado; P = propuesta pendiente.
 | RF-21 | P | Mostrar un único renglón visual por producto, con cantidades e importes CASA y ABUELA; botón − afecta solo al destino activo y se desactiva si su cantidad es cero. |
 
 | RF-22 | R | Dos pantallas o vistas seleccionables, PENDIENTES y EN EL CARRO, de la misma compra. La primera solo muestra lo que falta por recoger; la segunda lo ya recogido. |
-| RF-23 | P | Mostrar importe estimado pendiente, importe estimado en el carro y presupuesto global constante al cambiar de estado, con contador de progreso; distinguir coste estimado de importe pagado. |
+| RF-23 | P | Mostrar importe estimado pendiente, importe estimado en el carro y presupuesto global constante al cambiar de estado sin modificar cantidades o precios, con contador de progreso; distinguir coste estimado de importe pagado. |
+
+| RF-24 | R | Al seleccionar un producto para recogerlo, poder aumentar o disminuir la cantidad efectivamente recogida de CASA y ABUELA, incluida asignación nueva a un destino con cero. Confirmar las cantidades elegidas, no las originalmente previstas. Recalcular importes y sincronizar el resultado. |
+| RF-25 | P | Diálogo precargado con cantidades pendientes por destino y controles +/− independientes; permitir cancelar sin cambios. Para cantidades inferiores, elegir si descartar el resto (no se compra) o mantenerlo pendiente si se recogerá después; cero recogido no genera línea en el carro. |
+| RF-26 | P | Editar cantidades ya recogidas desde EN EL CARRO y, en granel, ajustar kg o piezas respetando la modalidad y el precio de referencia. |
 
 No hay compra, pago ni pedido en línea. Las funciones P requieren validación.

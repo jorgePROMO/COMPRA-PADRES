@@ -33,3 +33,9 @@ Registro acumulativo. Añadir una entrada por avance sustantivo, no borrar el hi
 - Propuestas: importe pendiente y en carro, contador/progreso, devolución por error, conservar cantidades recogidas al añadir nuevas. Demostración local traslada todas las unidades de un producto; granularidad parcial no confirmada.
 - Requisitos, reglas, modelo, arquitectura, pruebas y continuidad actualizados. Ninguna aplicación ni infraestructura creada.
 - Siguiente: cierre de compra y nueva compra, y validar granularidad/devolución.
+
+## 2026-12-02 — v0.6 — Ajustar cantidades al recoger
+- Aprobado: al seleccionar un producto para meterlo en el carro, poder reducir o aumentar cantidades efectivas por destino, incluso añadir para ABUELA cuando solo estaba previsto CASA. Recalcular importes y sincronizar.
+- Propuestas: diálogo precargado con controles +/− separados; si se recoge menos, distinguir diferencia descartada de pendiente, cero sin artículo en carro, cancelar sin cambios, editar recogidos y resolver conflictos. Demostración local, no app.
+- Actualizadas reglas, modelo, experiencia, arquitectura, pruebas y continuidad. El presupuesto se mantiene solo en traslado sin ajuste; ninguna implementación.
+- Siguiente: validar tratamiento de cantidades no recogidas y luego cierre/histórico.
