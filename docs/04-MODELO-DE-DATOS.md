@@ -1,6 +1,6 @@
 # 04 — Modelo de datos
 
-Diseño lógico propuesto, todavía no se ha creado la hoja. Google Sheets privado. Encabezados estables, IDs sin significado comercial, precio numérico en EUR, fechas ISO 8601. Una fila por entidad.
+Organización lógica de diez tablas aprobada v0.22; columnas y almacenamiento físico pendientes de diseño y validación. Todavía no se ha creado la hoja. Google Sheets privado. Encabezados estables, IDs sin significado comercial, precio numérico en EUR, fechas ISO 8601. Una fila por entidad.
 
 ## PRODUCTOS
 | Campo | Descripción |
@@ -75,3 +75,18 @@ Requisito: media de últimos paquetes adquiridos de misma referencia confirmada 
 
 ## Peso medio por pieza (v0.21)
 Requisito: referencia de peso medio documentada por producto/variedad compatible, obtenida inicialmente de fuentes fiables y ajustable con peso real y recuento real correspondientes. Propuesta: peso_medio_pieza_kg nullable, procedencia, fecha, número de piezas observadas, estado de validación y versión; observaciones independientes con peso_total_kg, piezas_reales verificadas, referencia y evidencia privada. No interpretar cantidad_ticket de una línea de granel ni cantidad prevista como recuento de piezas. Si no existe evidencia suficiente, no calcular peso o importe por piezas. Propuesta estadística: suma de kg / suma de piezas de observaciones compatibles, deduplicadas y validadas; mínimo, ventana y actualización pendientes. Preservar estimaciones cerradas y tarifa EUR/kg.
+
+## Inventario lógico aprobado v0.22
+| Tabla (nombre técnico propuesto) | Responsabilidad |
+|---|---|
+| PRODUCTOS | Referencias, nombre visible, formato, base de venta, precio aceptado, pesos medios, estado y procedencia. |
+| EQUIVALENCIAS | Alias originales/normalizados y vínculo a referencia confirmada. |
+| HISTORICO_PRECIOS | Observaciones por línea/ticket, referencia y base comparable; preservar importes reales. |
+| LISTA_ACTIVA | Cantidades pendientes y recogidas por destino, modalidad, provisionales, ajustes y versión. |
+| COMPRAS | Identificador, fechas, cierre, totales estimados y reales, estado de ticket y conciliación. |
+| DETALLE_COMPRAS | Instantánea de productos y cantidades recogidas, destinos, precios y estimaciones de cierre. |
+| TICKETS | Control de archivo privado, deduplicación, lectura, vínculo y total. |
+| DETALLE_TICKETS | Líneas literales extraídas, cantidades, pesos, tarifas, importes, tipo de línea y estado. |
+| AVISOS | Cambios de precio y nuevas referencias/alias pendientes, aceptación y trazabilidad. |
+| CONFIGURACION | Parámetros internos no secretos; nunca contraseñas ni claves. |
+Los nombres de tablas anteriores (LISTA_COMPRA, COMPRA, ALERTAS_PRECIOS, candidaturas) son antecedentes lógicos: se integran en LISTA_ACTIVA, COMPRAS, DETALLE_COMPRAS y AVISOS respectivamente. Habituales se calculan a partir de compras/tickets conciliados por compra distinta y referencia, sin tabla independiente ni doble conteo. No inferir destino de tickets históricos. Propuesta: DETALLE_TICKETS conserva evidencia primaria; HISTORICO_PRECIOS referencia observaciones de producto extraídas sin duplicar registros al reintentar. IDs y restricciones de unicidad, mapeo de provisionales, concurrencia, columnas definitivas y backend físico por concretar. No se han creado hojas ni datos operativos.

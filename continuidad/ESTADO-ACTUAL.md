@@ -1,4 +1,4 @@
-# Estado actual del proyecto — v0.21
+# Estado actual del proyecto — v0.22
 
 Última actualización: 2026-12-02. Rama de referencia: main.
 **Fase 1: DOCUMENTACIÓN ABIERTA.** No iniciar código, infraestructura, Google Sheets, Vercel ni procesamiento operativo sin autorización expresa.
@@ -36,6 +36,7 @@ Consultar los documentos específicos antes de modificarlos y verificar el estad
 - Arranque con catálogo parcial de tickets; no hay más listas históricas disponibles. Entrada libre desde preparación de lista y durante compra, con cantidad/destino y precio opcional; ampliación progresiva mediante AVISOS.
 - Paquetes de peso variable: importe medio de últimos paquetes comprados como estimación aproximada, ajuste provisional de etiqueta permitido; no generar falsas alertas de tarifa ni inferir EUR/kg sin peso.
 - Peso medio por pieza: fuentes fiables iniciales, afinado con peso y número real de piezas correspondientes cuando consten; no exigir pesaje individual ni datos adicionales; permitir piezas sin importe si falta peso fiable.
+- Organización lógica aprobada de diez tablas: PRODUCTOS, EQUIVALENCIAS, HISTORICO_PRECIOS, LISTA_ACTIVA, COMPRAS, DETALLE_COMPRAS, TICKETS, DETALLE_TICKETS, AVISOS y CONFIGURACION. Habituales derivados del histórico; acceso a hojas innecesario para padres. Almacenamiento físico concurrente pendiente.
 - Continuidad entre conversaciones: mantener esta carpeta al día con cada avance.
 
 ## Trabajo realizado
@@ -61,7 +62,8 @@ Consultar los documentos específicos antes de modificarlos y verificar el estad
 - En v0.18: catálogo progresivo y entrada libre desde preparación (commit 1fd28c5).
 - En v0.19: estudio de siete PDF y reglas propuestas (commit 86a6a5f); sin ingesta ni lector productivo.
 - En v0.20: importe medio de paquetes variables aprobado (commit 64c09f7).
-- En v0.21: estrategia de peso medio por pieza aprobada D-064; fuentes concretas, cálculo y pasos pendientes D-065. No se han verificado pesos específicos ni iniciado implementación. Verificar main.
+- En v0.21: estrategia de peso medio por pieza (commit 7752b57); fuentes concretas no verificadas.
+- En v0.22: diez tablas lógicas aprobadas D-066; propuesta de arquitectura y pruebas D-067. No se han creado hojas ni servicios. Verificar main.
 
 ## Pendientes / propuestas no aprobadas
 - Estudio de siete tickets completado; validar especificación del lector, clasificación de formatos y equivalencias, casos no observados (OCR, descuentos, devoluciones) y muestras independientes cuando se implemente.
@@ -74,7 +76,7 @@ Consultar los documentos específicos antes de modificarlos y verificar el estad
 - Cerrar requisitos, diseño y privacidad antes de aprobar cambio de fase. No hay app operativa ni pruebas de software ejecutadas.
 
 ## Próximo paso concreto
-Consolidar propuesta de esquema de catálogo y carga inicial de habituales, parámetros de medias de paquetes y piezas, precedencia de precios provisionales, excepciones de ticket, privacidad y arquitectura. Agrupar decisiones pendientes y presentar propuesta de cierre de fase documental; no iniciar fase 2 sin autorización explícita. No pedir más listas antiguas; no hay necesidad de más tickets para estudio inicial, aunque variantes ayudarán en pruebas independientes. No consultar fuentes externas de pesos ni registrar valores concretos como verificados hasta disponer de evidencia compatible.
+Validar propuesta de arquitectura D-067, acceso inicial por dispositivo, almacenamiento y sincronización. Agrupar decisiones de precedencia de precios, ventanas de medias y habituales, conciliación y excepciones para cierre documental; comprobar parámetros técnicos con documentación vigente y planificar pruebas ficticias. Solicitar autorización expresa antes de fase 2. Diez tablas lógicas aprobadas; no volver a preguntar por su organización. No crear hojas ni servicios mientras siga fase 1.
 
 ## Bloqueos
 Ninguno de acceso a GitHub detectado al inicio de esta sesión; las propuestas técnicas aún no están verificadas. No se han creado hojas, servicios ni despliegues. Si falta un ticket o acceso privado, pedir solo ese dato; no reconstruirlo ni exponer enlaces privados.

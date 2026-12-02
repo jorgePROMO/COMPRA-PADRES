@@ -1,7 +1,7 @@
 # COMPRA-PADRES
 Aplicación familiar para gestionar la lista de la compra de Mercadona, con catálogo personalizado, equivalencias de productos y estimación del gasto.
 
-**Estado:** fase documental abierta (v0.21, 2026-12-02). No existe todavía una aplicación operativa.
+**Estado:** fase documental abierta (v0.22, 2026-12-02). No existe todavía una aplicación operativa.
 
 ## Objetivo
 Que los usuarios puedan escribir los nombres que utilizan habitualmente, elegir un producto, indicar su cantidad y conocer el importe aproximado antes y durante la compra.
@@ -54,6 +54,9 @@ Estimar importe por paquete mediante media de los últimos paquetes comprados de
 
 ## Peso medio por pieza (aprobado v0.21)
 Para productos a granel, permitir elegir kg o piezas. Inicializar pesos medios aproximados solo con fuentes fiables, documentadas y compatibles con la referencia y variedad; afinarlos cuando se disponga de peso total real y número real de piezas correspondientes, sin exigir pesaje individual ni entrada adicional obligatoria. Si no hay peso medio fiable, permitir añadir piezas y dejar importe pendiente. No inferir recuento de piezas de un peso agregado ni usar ejemplos ilustrativos como datos. Ver D-064/D-065.
+
+## Organización lógica de datos (aprobada v0.22)
+Diez tablas: PRODUCTOS, EQUIVALENCIAS, HISTORICO_PRECIOS, LISTA_ACTIVA, COMPRAS, DETALLE_COMPRAS, TICKETS, DETALLE_TICKETS, AVISOS y CONFIGURACION. Google Sheets privado como base inicial prevista; nombres técnicos sin tildes y con guiones bajos como convención propuesta. Habituales calculados desde histórico sin tabla independiente. Padres no acceden a hojas. El almacenamiento físico de operaciones concurrentes, esquema exacto y mecanismo de sincronización requieren validación técnica; no se ha creado ninguna hoja.
 
 ## Retomar el proyecto en otra conversación
 Empezar siempre por [continuidad/ESTADO-ACTUAL.md](continuidad/ESTADO-ACTUAL.md), [continuidad/REGISTRO-DE-SESIONES.md](continuidad/REGISTRO-DE-SESIONES.md) y [continuidad/MENSAJE-REANUDACION.md](continuidad/MENSAJE-REANUDACION.md). El responsable puede copiar el mensaje de reanudación a un chat nuevo; el agente debe leer la rama main vigente, no asumir que conserva la conversación anterior. Actualizar continuidad con cada cambio sustantivo.

@@ -14,7 +14,7 @@ Fecha de arranque documental: 2026-12-02. Estados: APROBADA (expresada por respo
 | D-008 | APROBADA | CASA y ABUELA como destinos en una única lista compartida; subtotales de ambos y total general. Selector de destino antes de añadir, activo hasta cambiarlo. |
 | D-009 | APROBADA | Productos a granel: permitir kg o piezas con peso medio documentado e importe aproximado. |
 | D-010 | SUSTITUIDA | Tachado de recogidos dentro de la lista; reemplazada por D-024, se conserva como antecedente. |
-| D-011 | PROPUESTA | Hojas PRODUCTOS, EQUIVALENCIAS, HISTORICO_PRECIOS y TICKETS. |
+| D-011 | SUSTITUIDA | Propuesta inicial de cuatro hojas, ampliada y aprobada en D-066. |
 | D-012 | PENDIENTE | Validar correspondencias, formatos y productos sin identificar. |
 | D-013 | PROPUESTA | Catálogo privado, endpoint limitado y no publicar originales ni secretos. |
 | D-014 | PENDIENTE | Elegir mecanismo técnico de acceso sin login cotidiano, almacenamiento central, concurrencia, frecuencia de sincronización, caché y mantenimiento antes de desarrollo. |
@@ -87,5 +87,8 @@ Fecha de arranque documental: 2026-12-02. Estados: APROBADA (expresada por respo
 
 | D-064 | APROBADA | Usar pesos medios iniciales aproximados de fuentes fiables y afinarlos con peso real y número real de piezas correspondientes cuando consten. No exigir pesaje individual ni datos adicionales; permitir añadir piezas sin valoración si falta peso fiable. |
 | D-065 | PROPUESTA | Validar fuentes por referencia/variedad y documentar procedencia, fecha y muestra. Calcular peso medio ponderado por piezas reales, deduplicar observaciones y definir mínimo, ventana, redondeo, paso kg y actualización. No inferir recuento de un ticket de peso agregado ni usar cantidad prevista. |
+
+| D-066 | APROBADA | Organización lógica de diez tablas: PRODUCTOS, EQUIVALENCIAS, HISTORICO_PRECIOS, LISTA_ACTIVA, COMPRAS, DETALLE_COMPRAS, TICKETS, DETALLE_TICKETS, AVISOS y CONFIGURACION. Habituales derivados del histórico, sin tabla independiente. Google Sheets inicial previsto, sin acceso cotidiano de padres; almacenamiento concurrente físico pendiente. |
+| D-067 | PROPUESTA | PWA y API privada en Vercel, Drive privado, Sheets inicial; validar serialización, versiones, idempotencia, cierre, refresco periódico y acceso por dispositivo. Si Sheets no garantiza integridad, proponer almacén transaccional con fuente de verdad única y aprobación previa. No introducir servicios ni costes sin autorización. |
 
 El registro se actualiza al recibir instrucciones explícitas; no interpretar el silencio como aprobación.

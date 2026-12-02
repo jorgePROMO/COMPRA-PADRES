@@ -182,6 +182,12 @@ Escenarios documentales de aceptación futura. No ejecutados contra una aplicaci
 | CP-158 | Recuento previsto no confirmado, variante distinta o duplicado | No usarlo para afinar media (criterio técnico propuesto) |
 | CP-159 | Ajustar referencia de peso medio | No generar aviso de tarifa ni alterar compra cerrada; actualización de estimaciones activas por definir |
 
+| CP-160 | Dos móviles incrementan el mismo producto simultáneamente | Ambos incrementos se conservan; no sobrescribir ni duplicar (prueba técnica pendiente) |
+| CP-161 | Un móvil cierra mientras otro edita la misma compra | No perder ni transferir silenciosamente cambios; resolver conflicto según versión |
+| CP-162 | Se reintenta aceptar aviso o cerrar tras error de red | Operación idempotente, sin duplicar compra, precio ni observación |
+| CP-163 | Consultar habituales tras cargar ticket vinculado a compra existente | Contar referencia una vez por compra distinta; no duplicar histórico |
+| CP-164 | Solicitud de lista o subida sin autorización de dispositivo | Rechazar; no exponer datos ni credenciales |
+
 Los precios usados en ejemplos no garantizan la tarifa vigente. Revisión privada de la primera fuente: 49 líneas de producto, 45 descripciones distintas, varias unidades y productos a peso. No se incluye el original.
 
 Estudio v0.19: siete PDF revisados, extracción local de estudio de 225 líneas de producto más cuatro servicios, siete sumatorios y 52 multiplicaciones explícitas correctas. Estos resultados no equivalen a ejecución de los casos CP ni a validación independiente de un lector de producción. Fotos/escaneos, descuentos, devoluciones, identidad de productos, concurrencia y seguridad no probados.

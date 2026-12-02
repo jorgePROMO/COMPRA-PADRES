@@ -42,6 +42,9 @@ Usar importe medio de últimos paquetes comprados de referencia confirmada y com
 ## Peso por pieza (aprobado v0.21)
 Usar pesos medios iniciales de fuentes fiables y compatibles con la variedad, documentando procedencia y carácter aproximado; ajustar con observaciones validadas que incluyan peso y número real de piezas correspondientes. No utilizar como recuento real la cantidad prevista de la lista ni la cantidad 1 impresa en una línea de granel. No exigir pesaje individual ni registro adicional obligatorio. Sin peso fiable, admitir piezas con importe pendiente. No modificar tarifas €/kg ni históricos cerrados al ajustar pesos. Criterio estadístico, mínimo, ventana y paso de kg pendientes.
 
+## Organización aprobada (v0.22)
+Mantener diez entidades lógicas: PRODUCTOS, EQUIVALENCIAS, HISTORICO_PRECIOS, LISTA_ACTIVA, COMPRAS, DETALLE_COMPRAS, TICKETS, DETALLE_TICKETS, AVISOS y CONFIGURACION. No añadir tablas visibles ni servicios sin justificar y aprobar cambios. Los habituales se derivan de compras anteriores, no de favoritos manuales. Las diez entidades no obligan a almacenar toda operación concurrente en Sheets si las pruebas demuestran que no resulta fiable; no cambiar arquitectura sin aprobación. CONFIGURACION contiene parámetros no secretos, nunca credenciales. No crear hojas hasta autorización de fase.
+
 ## Datos
 - Transcribir literalmente las denominaciones de ticket en el catálogo privado y conservar la fuente y fecha allí.
 - No inventar precios, cantidades, pesos, formatos, identificadores de comercio ni equivalencias.

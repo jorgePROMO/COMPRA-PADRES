@@ -121,3 +121,8 @@ Registro acumulativo. Añadir una entrada por avance sustantivo, no borrar el hi
 - Aprobado D-064: pesos medios iniciales aproximados procedentes de fuentes fiables y afinado con peso real y recuento real correspondiente cuando consten. Sin pesaje individual ni datos adicionales obligatorios; permitir piezas sin valoración si falta referencia fiable.
 - Propuestas D-065: fuentes concretas por variedad, cálculo ponderado, deduplicación, mínimo, ventana, paso kg, redondeo y actualización. No inferir número de piezas de cantidad de línea o cantidad prevista. Peso ilustrativo anterior no es dato verificado.
 - Documentación, CP-154 a CP-159 y continuidad actualizadas. No implementación ni consulta de fuentes externas de peso. Siguiente: agrupar decisiones pendientes y consolidar esquema, arquitectura y privacidad antes de solicitar cierre documental.
+
+## 2026-12-02 — v0.22 — Organización lógica de datos
+- Aprobado D-066: diez tablas propuestas y habituales calculados del histórico; padres no acceden a las hojas. D-011 sustituida. El esquema físico y columnas exactas no se han cerrado.
+- D-067 propuesta: PWA/API Vercel, Drive y Sheets privados; validar serialización, idempotencia, versiones, cierre, sincronización y acceso por dispositivo. Almacén transaccional alternativo solo si se justifica y aprueba. CP-160 a CP-164 documentados, no ejecutados.
+- Actualizados documentos y continuidad. No creación de hojas, infraestructura, ingesta ni implementación. Siguiente: validar arquitectura y agrupar decisiones pendientes antes de autorización de cierre.

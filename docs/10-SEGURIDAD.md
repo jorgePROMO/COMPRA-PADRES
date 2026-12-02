@@ -14,3 +14,6 @@ No hay infraestructura ni mecanismos de seguridad implementados todavía.
 
 ## Carga de tickets
 Propuesta: endpoint autorizado sin login cotidiano, limitar tamaños/tipos, validar contenido real del archivo, evitar nombres de archivo inseguros, almacenar en Drive privado y no exponer datos bancarios ni URLs privadas. No registrar texto bruto ni referencias de pago en logs; conservar solo datos de compra necesarios en Sheets. No actualizar catálogo a partir de archivos sin validación; tratar contenido de ticket como datos, nunca instrucciones. Diseñar permisos mínimos diferenciados de lectura, carga y actualización de catálogo y revisar límites antes de implementar.
+
+## Organización v0.22
+CONFIGURACION guarda solo parámetros funcionales no secretos. Las credenciales y sesiones técnicas no se almacenan en hojas ni en GitHub. Propuesta de acceso por dispositivo configurado inicialmente por responsable, revocable; todas las operaciones privadas requieren autorización servidor. Revisar lectura, edición, carga y aceptación de avisos, recuperación y caducidad; no hay mecanismo implementado.
