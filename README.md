@@ -1,7 +1,7 @@
 # COMPRA-PADRES
 Aplicación familiar para gestionar la lista de la compra de Mercadona, con catálogo personalizado, equivalencias de productos y estimación del gasto.
 
-**Estado:** fase documental abierta (v0.3, 2026-12-02). No existe todavía una aplicación operativa.
+**Estado:** fase documental abierta (v0.4, 2026-12-02). No existe todavía una aplicación operativa.
 
 ## Objetivo
 Que los usuarios puedan escribir los nombres que utilizan habitualmente, elegir un producto, indicar su cantidad y conocer el importe aproximado antes y durante la compra.
@@ -15,6 +15,8 @@ Que los usuarios puedan escribir los nombres que utilizan habitualmente, elegir 
 - No iniciar desarrollo, integración ni despliegue hasta autorización expresa de cierre de la fase documental.
 
 - Destinos CASA y ABUELA mediante selector de incorporación; una sola lista visible, con subtotales y total general estimados.
+- El botón + de un producto ya incluido añade al destino activo, aunque antes solo existiera en el otro destino; no reasigna cantidades anteriores.
+- Productos a granel: elegir kg o piezas con peso medio documentado; señalar las estimaciones y no inventar pesos.
 - Casillas de recogida: tachar productos sin eliminarlos ni descontarlos del presupuesto, sincronizando el estado entre móviles.
 
 ## Retomar el proyecto en otra conversación

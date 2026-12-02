@@ -25,7 +25,6 @@ Escenarios documentales de aceptación futura. No ejecutados contra una aplicaci
 | CP-19 | Reintento de una operación ya confirmada | No duplicar la incorporación |
 | CP-20 | B vuelve a abrir después de cambios de A | Recupera estado central sin sincronización manual |
 | CP-21 | Petición sin acceso autorizado al endpoint de lista | Rechazo; no se lee ni modifica la lista (propuesta de seguridad) |
-
 | CP-22 | Elegir CASA y añadir dos productos distintos | Ambos reciben destino CASA sin volver a elegir |
 | CP-23 | Cambiar a ABUELA y añadir otro | Nuevo artículo ABUELA; los anteriores siguen visibles y conservan destino |
 | CP-24 | 2 envases CASA y 1 ABUELA a 1,10 EUR | CASA 2,20; ABUELA 1,10; total 3,30 EUR |
@@ -33,5 +32,14 @@ Escenarios documentales de aceptación futura. No ejecutados contra una aplicaci
 | CP-26 | A tiene CASA seleccionado y B ABUELA | Cada incorporación usa su destino explícito (selección local propuesta) |
 | CP-27 | Abrir nuevo chat con mensaje de reanudación | Agente consulta main, estado, registro de sesiones, reglas y decisiones; continúa desde siguiente paso sin inventar historial |
 | CP-28 | Aumentar cantidad en línea recogida o desmarcar | Comportamiento reversible y sincronizado según propuesta pendiente de validación |
+
+| CP-29 | CASA: añadir 1 kéfir; cambiar a ABUELA y pulsar + sobre el mismo producto | CASA 1 (1,10 EUR), ABUELA 1 (1,10 EUR), total 2 (2,20 EUR); no volver a buscar |
+| CP-30 | Con CASA 1 y ABUELA 1, pulsar + con ABUELA activo | CASA 1, ABUELA 2, total 3,30 EUR |
+| CP-31 | Cambiar a CASA y pulsar + | Incrementar solo CASA; ABUELA queda intacta |
+| CP-32 | Pulsar − con destino activo sin cantidad | No restar de otro destino; control desactivado (propuesta) |
+| CP-33 | Introducir 0,850 kg de mango a 2,90 EUR/kg | 2,47 EUR con redondeo monetario a céntimos |
+| CP-34 | Introducir 2 mangos con peso medio hipotético de 0,425 kg/pieza y 2,90 EUR/kg | Peso estimado 0,850 kg, importe aproximado 2,47 EUR; peso solo de prueba |
+| CP-35 | Producto a granel sin peso medio fiable; elegir piezas | No inventar peso ni precio; ofrecer kg o importe pendiente |
+| CP-36 | Dos móviles incrementan el mismo producto hacia destinos distintos | Se conservan ambas asignaciones, sin cruces de destino ni pérdida de cambios |
 
 Los precios usados en ejemplos no garantizan la tarifa vigente. Revisión privada de la primera fuente: 49 líneas de producto, 45 descripciones distintas, varias unidades y productos a peso. No se incluye el original.

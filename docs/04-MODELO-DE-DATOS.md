@@ -14,6 +14,9 @@ Diseño lógico propuesto, todavía no se ha creado la hoja. Google Sheets priva
 | precio_actual | Último precio utilizable, vacío si desconocido |
 | base_precio | EUR_UD / EUR_KG / EUR_PAQUETE_ESTIMADO / DESCONOCIDA |
 | fecha_precio | Fecha de observación |
+| peso_medio_pieza_kg | Peso medio documentado por pieza de granel; vacío si no hay evidencia |
+| fuente_peso_medio | Referencia privada a observación, muestra o especificación verificable |
+| fecha_peso_medio | Fecha de referencia del peso medio |
 | estado | ACTIVO / PENDIENTE / INACTIVO |
 
 ## EQUIVALENCIAS
@@ -26,6 +29,6 @@ observacion_id, producto_id, ticket_id, linea_id, fecha, descripcion_literal, ca
 ticket_id interno, identificador de archivo privado, fecha, total_ticket, total_calculado, estado, observaciones. Una clave estable por ticket y línea impide reingestas duplicadas. No guardar datos bancarios.
 
 ## Carrito compartido (estructura futura)
-Persistencia central acordada; almacenamiento físico todavía por decidir. Propuesta: hoja LISTA_COMPRA privada con lista_id fijo, linea_id, producto_id, cantidad, unidad, precio_referencia, subtotal (calculado), recogido (booleano, inicialmente falso), destino (obligatorio, CASA o ABUELA), actualizado_en y version. Una única lista activa, sin tabla de usuarios. El destino pertenece a cada línea, no a la lista completa. Subtotales por destino y total general derivados de todas las líneas, incluidas las recogidas; no mantener listas físicas independientes. Propuesta: clave lógica producto_id + destino + unidad si se consolidan cantidades; selector activo local a cada móvil, no persistido como estado común. Mantener el estado compartido separado del catálogo histórico; posible caché local solo auxiliar. Definir control de concurrencia e identificadores de operación idempotentes antes de implementar. El identificador de lista no sustituye al mecanismo de protección de acceso.
+Persistencia central acordada; almacenamiento físico todavía por decidir. Propuesta: hoja LISTA_COMPRA privada con lista_id fijo, linea_id, producto_id, cantidad, unidad, precio_referencia, subtotal (calculado), recogido (booleano, inicialmente falso), destino (obligatorio, CASA o ABUELA), actualizado_en y version. Una única lista activa, sin tabla de usuarios. El destino pertenece a cada línea, no a la lista completa. Subtotales por destino y total general derivados de todas las líneas, incluidas las recogidas; no mantener listas físicas independientes. El incremento se identifica por producto_id y destino activo; crear asignación en el destino si no existe. Mantener cantidades separadas por destino. Propuesta lógica: clave lista_id + producto_id + destino + modalidad de cantidad (UD / KG / PIEZAS_ESTIMADAS), cantidad introducida, peso_referencia_kg cuando corresponda, peso_estimado_kg, indicador_estimacion; no sumar kg con piezas sin conversión explícita. Presentación agrupada por producto sin perder asignaciones ni estados de recogida. Selector activo local a cada móvil, no persistido como estado común (propuesta). Mantener el estado compartido separado del catálogo histórico; posible caché local solo auxiliar. Definir control de concurrencia e identificadores de operación idempotentes antes de implementar. El identificador de lista no sustituye al mecanismo de protección de acceso.
 
 Validar valores, referencias e importes; no confiar en el texto de un ticket como identificador de producto. Los cambios de esquema se documentan antes de aplicarlos.

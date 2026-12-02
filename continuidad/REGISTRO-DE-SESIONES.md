@@ -19,3 +19,10 @@ Registro acumulativo. Añadir una entrada por avance sustantivo, no borrar el hi
 - Propuestas diferenciadas: selector independiente en cada móvil, subtotales en cabecera, reversión y aumento de cantidad de recogidos.
 - Documentos funcionales, datos, arquitectura, reglas, pruebas y decisiones actualizados. No hay código ni despliegue.
 - Siguiente: cantidades a granel y reglas de recogida/cierre, salvo nueva prioridad del responsable.
+
+## 2026-12-02 — v0.4 — Incremento por destino y granel
+- Aprobado: + en producto existente añade al destino activo, creando asignación si antes era cero. Ejemplo: un kéfir CASA y luego + con ABUELA produce una unidad por destino, total dos.
+- Aprobado: granel por kg o piezas estimadas con peso medio documentado y aviso de aproximación; no inventar pesos.
+- Propuestas: fila visual por producto con desglose, − por destino activo; falta concretar marcado parcial, pesos de referencia, paso de incremento y paquetes variables.
+- Requisitos, reglas, modelo, arquitectura, pruebas y continuidad actualizados. Demostración local corregida; no se ha implementado app ni infraestructura.
+- Siguiente: recogida de varias unidades/destinos y cierre de compra.
