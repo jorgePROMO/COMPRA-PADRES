@@ -57,4 +57,18 @@ Escenarios documentales de aceptación futura. No ejecutados contra una aplicaci
 | CP-48 | A ajusta recogida mientras B añade más del mismo producto | No perder ni duplicar cantidades; detectar conflicto y volver a confirmar con estado actualizado (propuesta) |
 | CP-49 | Ajustar cantidad de granel antes de recoger | Recalcular según kg o piezas estimadas sin mezclar modalidades (propuesta) |
 
+| CP-50 | Abrir lista de pendientes | Fila compacta con nombre, precio y cantidad prevista; controles ocultos |
+| CP-51 | Pulsar leche y desplegar cantidades | Controles CASA/ABUELA y confirmación visibles; al cerrar no se pierden cambios confirmados |
+| CP-52 | Añadir producto conocido no previsto durante la compra | Incorporación con cantidad y destino, precio de catálogo; opción de carro directo propuesta |
+| CP-53 | Buscar nombre inexistente y escribirlo libremente | Registrar provisional con literal, cantidad y destino; no inventar precio ni SKU |
+| CP-54 | Producto de precio desconocido | Total conocido marcado parcial; no contabilizar precio cero como confirmado (propuesta) |
+| CP-55 | Subir ticket al acabar la compra | Original privado asociado a compra, confirmación de recepción; estado de lectura separado |
+| CP-56 | Subir otra vez mismo ticket | Detectar duplicado; no repetir observaciones de precio (propuesta) |
+| CP-57 | PDF digital con líneas a granel y varias unidades | Extraer con reglas y validar importes/total; pendiente probar muestras |
+| CP-58 | Foto borrosa o ticket no conciliado | Conservar original y dejar revisión; no actualizar catálogo dudoso (propuesta) |
+| CP-59 | Nombre libre con correspondencia de ticket ambigua | Mantener provisional; solicitar revisión, no asignar precio arbitrariamente |
+| CP-60 | Vínculo de provisional validado | Alias reutilizable, conservar destino y cantidades y registrar precio observado |
+| CP-61 | Ticket sin reparto CASA/ABUELA | No atribuir destinatarios automáticamente; mantener asignaciones registradas |
+| CP-62 | Comprobar arquitectura de ingesta | Sin llamadas LLM ni agentes IA en ejecución; validar reglas con tickets de muestra |
+
 Los precios usados en ejemplos no garantizan la tarifa vigente. Revisión privada de la primera fuente: 49 líneas de producto, 45 descripciones distintas, varias unidades y productos a peso. No se incluye el original.

@@ -12,7 +12,7 @@ Estado: borrador. R = requisito expresado; P = propuesta pendiente.
 | RF-07 | R | Persistir una sola lista compartida en servidor y recuperarla al abrir desde cualquiera de los dos móviles. |
 | RF-08 | P | Crear una nueva compra con confirmación antes de borrar. |
 | RF-09 | R | Mantener una única compra compartida, con ambos destinos CASA y ABUELA visibles en cada vista según estado, subtotales por destino y total general. No mezclar cantidades entre destinos. |
-| RF-10 | P | Permitir productos sin precio confirmado, indicando que el total es parcial. |
+| RF-10 | R/P | R: permitir producto de nombre libre si no figura en catálogo. P: precio de estantería opcional; mostrar precio pendiente y total parcial si no hay precio. |
 | RF-11 | P | Mostrar fecha del precio y distinguir unidad, kg y estimación por paquete. |
 | RF-12 | P | Buscar sin exigir tildes o mayúsculas; evitar elegir automáticamente variantes ambiguas. |
 | RF-13 | R | Abrir directamente la lista sin registro, usuario, contraseña ni pantalla de login. |
@@ -30,7 +30,14 @@ Estado: borrador. R = requisito expresado; P = propuesta pendiente.
 | RF-23 | P | Mostrar importe estimado pendiente, importe estimado en el carro y presupuesto global constante al cambiar de estado sin modificar cantidades o precios, con contador de progreso; distinguir coste estimado de importe pagado. |
 
 | RF-24 | R | Al seleccionar un producto para recogerlo, poder aumentar o disminuir la cantidad efectivamente recogida de CASA y ABUELA, incluida asignación nueva a un destino con cero. Confirmar las cantidades elegidas, no las originalmente previstas. Recalcular importes y sincronizar el resultado. |
-| RF-25 | P | Diálogo precargado con cantidades pendientes por destino y controles +/− independientes; permitir cancelar sin cambios. Para cantidades inferiores, elegir si descartar el resto (no se compra) o mantenerlo pendiente si se recogerá después; cero recogido no genera línea en el carro. |
+| RF-25 | R/P | R: controles de cantidades y confirmación desplegables dentro de fila compacta; P: panel precargado con cantidades pendientes por destino y controles +/− independientes; permitir cancelar sin cambios. Para cantidades inferiores, elegir si descartar el resto (no se compra) o mantenerlo pendiente si se recogerá después; cero recogido no genera línea en el carro. |
 | RF-26 | P | Editar cantidades ya recogidas desde EN EL CARRO y, en granel, ajustar kg o piezas respetando la modalidad y el precio de referencia. |
+
+| RF-27 | R | Por defecto mostrar nombre, precio unitario si consta y cantidad prevista, con controles de recogida ocultos. Pulsar fila despliega las cantidades por destino y confirmación; colapsar sin perder datos confirmados. |
+| RF-28 | R | Durante la compra, ofrecer + AÑADIR PRODUCTO; buscar catálogo y añadir un producto no previsto con destino/cantidad. Si no existe, permitir escribir nombre libre y conservarlo para identificarlo tras el ticket. |
+| RF-29 | R | Permitir subir el ticket de Mercadona desde la aplicación tras cada compra; asociarlo a la compra correspondiente y conservar original en Drive privado. |
+| RF-30 | R | No integrar agentes IA en la app. Diseñar lector y buscador basados en reglas y catálogo tras estudiar 4–5 tickets; extraer y validar sin inventar datos. |
+| RF-31 | P | Subir PDF o foto, extracción de texto PDF y OCR convencional cuando sea necesario; validar suma, duplicados y correspondencias antes de actualizar catálogo; revisión de excepciones por responsable. |
+| RF-32 | P | Para imprevistos en tienda, permitir añadir directamente a EN EL CARRO si ya se cogió, o PENDIENTES si todavía no; precio de estantería voluntario, diferenciado de precio observado en ticket. |
 
 No hay compra, pago ni pedido en línea. Las funciones P requieren validación.

@@ -7,6 +7,8 @@
 - [x] Aprobar lista compartida sin login, destinos CASA/ABUELA y traslado sincronizado entre pendientes y carro (sustituye tachado).
 - [x] Aprobar incremento según destino activo y modalidades de granel (kg o piezas estimadas).
 - [x] Aprobar ajuste de cantidades reales por destino al confirmar recogida.
+- [x] Aprobar desplegables, productos imprevistos de nombre libre y subida de tickets sin agentes IA.
+- [ ] Estudiar 4–5 tickets de muestra para especificación y validación del lector; falta material adicional.
 - [x] Crear protocolo de continuidad entre conversaciones; mantenerlo actualizado durante todas las fases.
 - [ ] Validar equivalencias y decisiones pendientes.
 - [ ] Aprobar requisitos, datos, privacidad y experiencia.

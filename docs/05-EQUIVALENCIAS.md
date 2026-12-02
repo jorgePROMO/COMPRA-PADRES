@@ -28,3 +28,6 @@ Los ejemplos son candidaturas aisladas derivadas del primer material aportado, n
 | KH-7 / ambientador pistacho / chicharrones | — | No identificados en el ticket inicial |
 
 Los nombres idénticos o casi idénticos (p. ej. mango, manteca de cerdo y mantequilla) también requieren distinguir formatos. Normalizar mayúsculas, tildes, espacios, plurales y faltas comunes solo para búsqueda; conservar el literal. No interpretar texto como «50gr» como cantidad de compra si describe un envase.
+
+## Nombres nuevos escritos durante la compra
+Conservar literalmente el nombre libre y su referencia provisional. Buscar candidatos entre líneas del ticket asociado y catálogo. Normalización y coincidencias deterministas pueden sugerir un vínculo, no demostrarlo. Si el producto y formato son inequívocos, validar conforme al protocolo; ante varias opciones o cantidades ambiguas dejar pendiente para el responsable. Una vez validado, incorporar el alias reutilizable al buscador. No deducir destino de una descripción de caja.

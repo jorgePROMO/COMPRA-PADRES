@@ -27,3 +27,6 @@ Propuesta pendiente: precargar cantidades pendientes, confirmar ajustes de forma
 
 ## Valores observados aislados
 KÉFIR: 1,10 EUR/envase; MANGO: 2,90 EUR/kg; TOMATE PERA: 2,20 EUR/kg. Son observaciones de una fuente de ejemplo, no precios actuales garantizados. No publicar la cesta completa.
+
+## Imprevistos y precios pendientes
+Durante la compra, añadir una referencia conocida o nombre libre con destino y cantidad. No exigir precio para registrar un producto imprevisto ni asignar 0 EUR a uno desconocido. Propuesta: mostrar total conocido con aviso de parcialidad, precio de estantería voluntario marcado como estimación y confirmar precio de ticket tras identificación fiable. No sustituir automáticamente un nombre libre por una coincidencia ambigua. Si se compra directamente, su estado será EN EL CARRO al confirmar (propuesta); conservar cantidades y destino al vincular catálogo. La subida de ticket no implica pago verificado por destino ni cierre automático; esos comportamientos quedan por decidir.

@@ -33,7 +33,15 @@ Fecha de arranque documental: 2026-12-02. Estados: APROBADA (expresada por respo
 | D-025 | PROPUESTA | Importes estimados pendientes y en carro, contador, progreso, devolución por error, nuevas unidades pendientes sin alterar recogidas; confirmar tratamiento de cantidades restantes tras ajuste (ver D-027). |
 
 | D-026 | APROBADA | Ajustar cantidades efectivamente recogidas por CASA y ABUELA al seleccionar un producto para el carro; permitir más, menos y asignación nueva a otro destino. Recalcular importes según cantidades efectivas. |
-| D-027 | PROPUESTA | Diálogo precargado con +/− por destino y confirmación; al recoger menos, distinguir resto descartado del que seguirá pendiente; cero recogido sin línea de carro; cancelar sin cambios. |
+| D-027 | PROPUESTA | Panel precargado con +/− por destino y confirmación (desplegable aprobado en D-029); al recoger menos, distinguir resto descartado del que seguirá pendiente; cero recogido sin línea de carro; cancelar sin cambios. |
 | D-028 | PROPUESTA | Editar cantidades ya recogidas, ajustes de granel en recogida y protección contra conflictos concurrentes en la confirmación. |
+
+| D-029 | APROBADA | Fila compacta de producto por defecto; desplegar controles de recogida y cantidades al seleccionarla. |
+| D-030 | APROBADA | Añadir productos imprevistos durante la compra, mediante buscador o nombre libre si no existe; conservar destino/cantidad. |
+| D-031 | APROBADA | Los usuarios pueden subir ticket de Mercadona desde la aplicación tras cada compra. |
+| D-032 | APROBADA | No incorporar agentes IA a la app. Estudiar 4–5 tickets aportados para diseñar lector y búsqueda basados en reglas y catálogo. |
+| D-033 | PROPUESTA | Imprevisto directo al carro o a pendientes, precio de estantería opcional, precio pendiente y total parcial; vincular nombre libre a catálogo tras ticket validado. |
+| D-034 | PROPUESTA | PDF/foto, extracción texto u OCR convencional, parser determinista, validación, almacenamiento privado y revisión de excepciones; asociar ticket a compra, sin inferir destino. |
+| D-035 | PENDIENTE | Política de cierre/histórico, obligación temporal de adjuntar ticket, resolución de diferencias, revisión de imprevistos y elección técnica del lector tras muestras. |
 
 El registro se actualiza al recibir instrucciones explícitas; no interpretar el silencio como aprobación.

@@ -39,3 +39,11 @@ Registro acumulativo. Añadir una entrada por avance sustantivo, no borrar el hi
 - Propuestas: diálogo precargado con controles +/− separados; si se recoge menos, distinguir diferencia descartada de pendiente, cero sin artículo en carro, cancelar sin cambios, editar recogidos y resolver conflictos. Demostración local, no app.
 - Actualizadas reglas, modelo, experiencia, arquitectura, pruebas y continuidad. El presupuesto se mantiene solo en traslado sin ajuste; ninguna implementación.
 - Siguiente: validar tratamiento de cantidades no recogidas y luego cierre/histórico.
+
+## 2026-12-02 — v0.7 — Desplegables, imprevistos y tickets
+- Aprobado: fila de producto compacta; desplegar cantidades y confirmación al seleccionar.
+- Aprobado: añadir imprevistos durante compra desde buscador o nombre libre si no existe; subir ticket desde la app tras cada compra.
+- Aprobado: no integrar agentes IA en la app; estudiar 4–5 tickets para lector y búsqueda por reglas y catálogo. Solo un ticket revisado hasta ahora; no se ha verificado el lector.
+- Propuestas: directo al carro o pendientes, precio opcional de estantería y total parcial, PDF/foto, extracción de texto/OCR convencional, parser determinista, revisión de excepciones y vínculo privado compra-ticket. No inferir destinos de ticket.
+- Documentación y continuidad actualizadas. No hay código ni infraestructura.
+- Siguiente: cierre/subida/histórico, cantidades restantes, conciliación de imprevistos y estudio de nuevas muestras.

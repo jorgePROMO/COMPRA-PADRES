@@ -1,6 +1,6 @@
 # 01 — Visión y alcance
 
-Estado: borrador documental v0.6.
+Estado: borrador documental v0.7.
 
 ## Problema
 Una lista escrita a mano o en notas permite recordar artículos, pero no anticipar el gasto. Los nombres familiares no siempre coinciden con la descripción de caja.
@@ -11,8 +11,11 @@ Buscador de productos de Mercadona basado en compras habituales, selección y ca
 ## Alcance inicial acordado
 Catálogo personalizado a partir de tickets y nombres cotidianos, Google Sheets como base inicial, futuro despliegue en Vercel. El sistema es una ayuda para planificar compras físicas, no un comercio electrónico. Ambos móviles abren directamente la misma lista persistente y ven automáticamente las incorporaciones del otro, sin cuentas, registro, usuario ni contraseña. El selector CASA/ABUELA asigna los nuevos artículos a un destino sin dividir la lista; se muestran ambos subtotales y el total general. El incremento de un producto existente siempre usa el destino activo, sin volver a buscarlo ni reasignar cantidades previas. En venta a granel elegir kg o piezas con peso medio documentado. Confirmar un producto recogido lo retira de la vista PENDIENTES y lo muestra en EN EL CARRO, dos pantallas de la misma compra; el cambio se sincroniza sin eliminar datos. Se pueden ajustar las cantidades recogidas para CASA y ABUELA en ese momento, tanto por falta de existencias como por cambio de intención; recalcular importes según cantidades actualizadas. El mero traslado sin cambios conserva el presupuesto. Se busca que la lista pendiente disminuya conforme avanza la compra.
 
+## Nuevas funcionalidades acordadas
+Interfaz compacta: desplegar controles de cantidad únicamente al pulsar un producto. Durante la compra permitir añadir imprevistos por búsqueda o texto libre si no existe referencia. Tras cada compra, permitir subir el ticket desde la app para ampliar/actualizar el catálogo. Se estudiarán 4–5 tickets de muestra para definir reglas deterministas de lectura; no integrar agentes de IA en la aplicación. La lectura automática se validará antes de confiar en ella; no inferir destinatarios de un ticket.
+
 ## Propuestas a validar
-Favoritos; tratamiento de productos todavía desconocidos.
+Favoritos; precio opcional de estantería, revisión de equivalencias y tratamiento de errores de lectura; política de cierre.
 
 ## Fuera de alcance inicial
 Pago, pedidos a Mercadona, catálogo completo de la cadena, stock en tiempo real, IA incorporada, cuentas de usuario e inicio de sesión, otros supermercados. No se garantiza el precio vigente en tienda.

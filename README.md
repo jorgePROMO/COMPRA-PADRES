@@ -1,7 +1,7 @@
 # COMPRA-PADRES
 Aplicación familiar para gestionar la lista de la compra de Mercadona, con catálogo personalizado, equivalencias de productos y estimación del gasto.
 
-**Estado:** fase documental abierta (v0.6, 2026-12-02). No existe todavía una aplicación operativa.
+**Estado:** fase documental abierta (v0.7, 2026-12-02). No existe todavía una aplicación operativa.
 
 ## Objetivo
 Que los usuarios puedan escribir los nombres que utilizan habitualmente, elegir un producto, indicar su cantidad y conocer el importe aproximado antes y durante la compra.
@@ -18,6 +18,10 @@ Que los usuarios puedan escribir los nombres que utilizan habitualmente, elegir 
 - El botón + de un producto ya incluido añade al destino activo, aunque antes solo existiera en el otro destino; no reasigna cantidades anteriores.
 - Productos a granel: elegir kg o piezas con peso medio documentado; señalar las estimaciones y no inventar pesos.
 - Dos vistas de una única compra: PENDIENTES y EN EL CARRO. Al confirmar recogida, desaparece de pendientes y aparece en el carro, sin borrar datos; transición sincronizada. Antes de confirmar, permitir ajustar las cantidades efectivamente recogidas para CASA y ABUELA (menos, más o ninguna); recalcular el presupuesto si cambian cantidades, no por el mero traslado de estado. Mostrar importes estimados pendientes y recogidos (propuesta de presentación).
+
+- Filas de producto compactas con controles de recogida y cantidades desplegables, ocultos hasta seleccionar el producto.
+- Añadir productos imprevistos en tienda: buscar catálogo o escribir nombre libre si no existe; conservar destino, cantidad y estado de recogida. No inventar precio.
+- Subir el ticket de Mercadona desde la app después de cada compra; conservarlo en Drive privado y utilizarlo para actualizar el catálogo mediante extracción y reglas verificadas, sin agentes IA dentro de la app. Estudiar 4–5 tickets de muestra antes de cerrar el diseño del lector. La extracción automática y las equivalencias ambiguas requieren validación.
 
 ## Retomar el proyecto en otra conversación
 Empezar siempre por [continuidad/ESTADO-ACTUAL.md](continuidad/ESTADO-ACTUAL.md), [continuidad/REGISTRO-DE-SESIONES.md](continuidad/REGISTRO-DE-SESIONES.md) y [continuidad/MENSAJE-REANUDACION.md](continuidad/MENSAJE-REANUDACION.md). El responsable puede copiar el mensaje de reanudación a un chat nuevo; el agente debe leer la rama main vigente, no asumir que conserva la conversación anterior. Actualizar continuidad con cada cambio sustantivo.

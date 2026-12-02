@@ -22,3 +22,6 @@ Tickets privados en Drive
 
 ## Pendiente de diseño técnico
 Framework, método de autorización del catálogo, mecanismo técnico de acceso sin login cotidiano, almacenamiento central, consistencia de escrituras, frecuencia de sincronización, caché y actualización, modo sin conexión, límites y costes reales de servicios. No se han creado proyectos, claves, despliegues ni servicios.
+
+## Ingesta futura desde móvil, sin agentes IA
+El flujo de subida por compra es requisito aprobado. Diseño propuesto: móvil -> endpoint de carga protegido en Vercel -> Drive privado -> extracción PDF/texto o OCR convencional -> parser determinista -> validación -> Sheets privado. Evaluar límites de tamaño y tiempo de ejecución, opciones de subida y ejecución de OCR antes de elegir tecnología. No usar LLM/agentes en runtime; ChatGPT puede ayudar externamente a diseñar reglas y revisar muestras durante el desarrollo. Conservar vínculo compra_id y estado de lectura; excepciones a revisión privada. No publicar archivos ni claves; no entregar URLs de Drive al cliente. Permisos de escritura de tickets y catálogo deben separarse y limitarse; comprobar que acceso técnico sin login diario protege también la carga. No asumir resultados automáticos sin probar muestras.
