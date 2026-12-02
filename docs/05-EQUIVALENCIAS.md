@@ -1,0 +1,30 @@
+# 05 — Equivalencias de nombres
+
+Los ejemplos son candidaturas aisladas derivadas del primer material aportado, no una lista completa de compras ni un catálogo operativo. Los nombres originales y los precios reales se conservarán en la hoja privada. No considerar ninguna correspondencia confirmada por el mero hecho de figurar aquí.
+
+| Nombre habitual | Denominación de ticket | Estado / comprobación |
+|---|---|---|
+| Vermouth rojo / vermut | VERMOUTH RESERVA | Propuesta; confirmar variedad |
+| Vino blanco | VINO BLANCO BRICK | Propuesta; confirmar brick |
+| Balletas pequeñas / bayetas pequeñas | LOTE 3 BAYETAS PEQ. | Propuesta; verificar formato |
+| Gelatina pura natural | GELATINA NEUTRA | Propuesta |
+| Aceitunas | ACEIT. CON HUESO | Propuesta; verificar variedad |
+| Tomates | TOMATE PERA | Propuesta; distinguir variedades |
+| Aguacates | AGUACATE BANDEJA | Propuesta; distinguir granel |
+| Chocolate fondant 50% cacao | CHOCO FUNDIR NEGRO | Propuesta; porcentaje no impreso |
+| Chocolate con leche para postres 130 gr | CHOCO FUNDIR LECHE | Propuesta; gramaje no impreso |
+| Kikos 50gr | MAÍZ FRITO GIGANTE | Propuesta; gramaje no impreso |
+| Endivias | ENDIBIA | Propuesta |
+| Huevos | 24 HUEVOS FRESCOS | Propuesta; distinguir docena |
+| Tomate frito | TOM. RECETA ARTESANA | Propuesta; confirmar producto |
+| Kéfir | KÉFIR | Propuesta; verificar variantes |
+| Panecillos integrales | 11 PANEC 100% INTEGR | Propuesta |
+| Lechuga | ICEBERG | Propuesta; no confundir con cogollos |
+| Cogollos lechuga | COGOLLOS | Propuesta |
+| Queso fresco | Q BURGOS NATURAL X4 | Propuesta; formato |
+| Frasco pequeño de garbanzos | GARBANZO M.COCIDO | Propuesta; tamaño no impreso |
+| Bolsas basura grandes para plásticos naranja | 20 B.GRANDES C FACIL | Propuesta; color y uso no impresos |
+| Botella pequeña de agua | F. DEHESA 500ML | Propuesta; confirmar producto |
+| KH-7 / ambientador pistacho / chicharrones | — | No identificados en el ticket inicial |
+
+Los nombres idénticos o casi idénticos (p. ej. mango, manteca de cerdo y mantequilla) también requieren distinguir formatos. Normalizar mayúsculas, tildes, espacios, plurales y faltas comunes solo para búsqueda; conservar el literal. No interpretar texto como «50gr» como cantidad de compra si describe un envase.

@@ -1,0 +1,23 @@
+# 11 — Hoja de ruta
+
+## Fase 1 — Documentación (EN CURSO)
+- [x] Definir objetivo y herramientas previstas.
+- [x] Revisar primera lista y ticket, detectar casos especiales.
+- [x] Crear repositorio y documentación inicial.
+- [ ] Validar equivalencias y decisiones pendientes.
+- [ ] Aprobar requisitos, datos, privacidad y experiencia.
+- [ ] Autorización explícita de cierre.
+
+## Fase 2 — Base de datos (PENDIENTE)
+Organizar Drive, crear Sheets, ingestar tickets, validar datos y equivalencias.
+
+## Fase 3 — Diseño (PENDIENTE)
+Prototipo móvil, validar con usuarios, fijar diseño y reglas de interacción.
+
+## Fase 4 — Desarrollo (PENDIENTE)
+Implementar, conectar catálogo, ejecutar pruebas y verificar privacidad.
+
+## Fase 5 — Puesta en marcha (PENDIENTE)
+Desplegar Vercel, instalar acceso móvil, probar compras reales, definir mantenimiento.
+
+La secuencia puede ajustarse previa aprobación. No iniciar las fases 2–5 por el mero hecho de terminar un borrador de documentación.

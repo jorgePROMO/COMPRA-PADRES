@@ -1,2 +1,33 @@
 # COMPRA-PADRES
 Aplicación familiar para gestionar la lista de la compra de Mercadona, con catálogo personalizado, equivalencias de productos y estimación del gasto.
+
+**Estado:** fase documental abierta (v0.1, 2026-12-02). No existe todavía una aplicación operativa.
+
+## Objetivo
+Que los usuarios puedan escribir los nombres que utilizan habitualmente, elegir un producto, indicar su cantidad y conocer el importe aproximado antes y durante la compra.
+
+## Decisiones iniciales
+- GitHub público para documentación y futuro código.
+- Google Sheets como catálogo inicial; tickets originales en Google Drive privado.
+- Vercel como destino previsto para el futuro despliegue.
+- Catálogo construido a partir de tickets reales y nombres aportados por la familia; no es un catálogo oficial ni un servicio de compra de Mercadona.
+- No iniciar desarrollo, integración ni despliegue hasta autorización expresa de cierre de la fase documental.
+
+## Índice
+| Documento | Contenido |
+|---|---|
+| [AGENTS.md](AGENTS.md) | Reglas permanentes de trabajo |
+| [01 - Visión](docs/01-VISION.md) | Propósito y alcance |
+| [02 - Requisitos funcionales](docs/02-REQUISITOS-FUNCIONALES.md) | Funciones y criterios de aceptación |
+| [03 - Experiencia de usuario](docs/03-EXPERIENCIA-USUARIO.md) | Interacción móvil |
+| [04 - Modelo de datos](docs/04-MODELO-DE-DATOS.md) | Propuesta de Google Sheets |
+| [05 - Equivalencias](docs/05-EQUIVALENCIAS.md) | Diccionario de nombres |
+| [06 - Procesamiento de tickets](docs/06-PROCESAMIENTO-TICKETS.md) | Ingesta y validación |
+| [07 - Reglas de negocio](docs/07-REGLAS-DE-NEGOCIO.md) | Precios, peso y duplicados |
+| [08 - Arquitectura](docs/08-ARQUITECTURA.md) | Diseño técnico preliminar |
+| [09 - Casos de prueba](docs/09-CASOS-DE-PRUEBA.md) | Escenarios de aceptación |
+| [10 - Seguridad](docs/10-SEGURIDAD.md) | Privacidad y acceso |
+| [11 - Hoja de ruta](docs/11-HOJA-DE-RUTA.md) | Fases e hitos |
+| [12 - Registro de decisiones](docs/12-REGISTRO-DE-DECISIONES.md) | Aprobadas y pendientes |
+
+El repositorio no almacena tickets, listas familiares completas, identificadores de transacción ni credenciales. Los ejemplos documentales no constituyen el catálogo operativo.
