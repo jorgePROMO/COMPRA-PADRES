@@ -4,7 +4,7 @@
 - [x] Definir objetivo y herramientas previstas.
 - [x] Revisar primera lista y ticket, detectar casos especiales.
 - [x] Crear repositorio y documentación inicial.
-- [x] Aprobar lista compartida sin login, destinos CASA/ABUELA y tachado sincronizado.
+- [x] Aprobar lista compartida sin login, destinos CASA/ABUELA y traslado sincronizado entre pendientes y carro (sustituye tachado).
 - [x] Aprobar incremento según destino activo y modalidades de granel (kg o piezas estimadas).
 - [x] Crear protocolo de continuidad entre conversaciones; mantenerlo actualizado durante todas las fases.
 - [ ] Validar equivalencias y decisiones pendientes.

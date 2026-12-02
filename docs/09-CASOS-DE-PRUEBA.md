@@ -11,7 +11,7 @@ Escenarios documentales de aceptación futura. No ejecutados contra una aplicaci
 | CP-05 | Paquete sin peso ni tarifa | No inventar EUR/kg |
 | CP-06 | Producto sin precio | Total parcial, aviso visible |
 | CP-07 | Misma referencia para CASA y ABUELA | Líneas diferenciadas y subtotales correctos dentro de una sola lista visible |
-| CP-08 | Marcar recogido | Nombre tachado; línea permanece visible; total y subtotal sin cambios |
+| CP-08 | Confirmar recogida de un producto | Desaparece de PENDIENTES y aparece en EN EL CARRO; conserva destino, cantidad e importe; presupuesto global sin cambios |
 | CP-09 | Reingestar mismo ticket y línea | No duplicar observación |
 | CP-10 | Ingestar ticket antiguo | No sobrescribir último precio válido |
 | CP-11 | Nombre ambiguo o formato no confirmado | Mostrar candidatos o solicitar revisión |
@@ -28,10 +28,10 @@ Escenarios documentales de aceptación futura. No ejecutados contra una aplicaci
 | CP-22 | Elegir CASA y añadir dos productos distintos | Ambos reciben destino CASA sin volver a elegir |
 | CP-23 | Cambiar a ABUELA y añadir otro | Nuevo artículo ABUELA; los anteriores siguen visibles y conservan destino |
 | CP-24 | 2 envases CASA y 1 ABUELA a 1,10 EUR | CASA 2,20; ABUELA 1,10; total 3,30 EUR |
-| CP-25 | A marca recogido un artículo mientras B tiene lista abierta | B ve tachado automáticamente; importes intactos |
+| CP-25 | A confirma recogida mientras B tiene pendientes abiertos | El producto desaparece de pendientes en B y aparece en su carro; presupuesto intacto |
 | CP-26 | A tiene CASA seleccionado y B ABUELA | Cada incorporación usa su destino explícito (selección local propuesta) |
 | CP-27 | Abrir nuevo chat con mensaje de reanudación | Agente consulta main, estado, registro de sesiones, reglas y decisiones; continúa desde siguiente paso sin inventar historial |
-| CP-28 | Aumentar cantidad en línea recogida o desmarcar | Comportamiento reversible y sincronizado según propuesta pendiente de validación |
+| CP-28 | Añadir más cantidad de producto recogido o devolverlo a pendientes | Nuevas unidades pendientes y antiguas recogidas, o devolución según propuesta pendiente de validación |
 
 | CP-29 | CASA: añadir 1 kéfir; cambiar a ABUELA y pulsar + sobre el mismo producto | CASA 1 (1,10 EUR), ABUELA 1 (1,10 EUR), total 2 (2,20 EUR); no volver a buscar |
 | CP-30 | Con CASA 1 y ABUELA 1, pulsar + con ABUELA activo | CASA 1, ABUELA 2, total 3,30 EUR |
@@ -41,5 +41,12 @@ Escenarios documentales de aceptación futura. No ejecutados contra una aplicaci
 | CP-34 | Introducir 2 mangos con peso medio hipotético de 0,425 kg/pieza y 2,90 EUR/kg | Peso estimado 0,850 kg, importe aproximado 2,47 EUR; peso solo de prueba |
 | CP-35 | Producto a granel sin peso medio fiable; elegir piezas | No inventar peso ni precio; ofrecer kg o importe pendiente |
 | CP-36 | Dos móviles incrementan el mismo producto hacia destinos distintos | Se conservan ambas asignaciones, sin cruces de destino ni pérdida de cambios |
+
+| CP-37 | Cambiar de PENDIENTES a EN EL CARRO | Solo aparecen los productos correspondientes al estado; ambos destinos conservados |
+| CP-38 | Recoger producto de 2,20 EUR de una compra de 10 EUR sin otros recogidos | Pendiente 7,80 EUR, carro 2,20 EUR, presupuesto 10 EUR (propuesta de visualización) |
+| CP-39 | Recoger todos los pendientes | Vista pendiente vacía; carro conserva todos los productos y total |
+| CP-40 | Reintentar confirmación de recogida ya aplicada | No duplicar producto ni importe |
+| CP-41 | Recoger producto asignado a CASA y ABUELA | Conservar cantidades y subtotales de ambos destinos; traslado según granularidad por validar |
+| CP-42 | Devolver producto del carro a pendientes | Desaparece del carro y reaparece en pendientes sin alterar presupuesto (propuesta) |
 
 Los precios usados en ejemplos no garantizan la tarifa vigente. Revisión privada de la primera fuente: 49 líneas de producto, 45 descripciones distintas, varias unidades y productos a peso. No se incluye el original.

@@ -1,6 +1,6 @@
 # 07 — Reglas de negocio
 
-Reglas acordadas de lista única, destinos, incrementos, granel y tachado, junto con propuestas de cantidades y precios.
+Reglas acordadas de lista única, destinos, incrementos, granel y traslado al carro, junto con propuestas de cantidades y precios.
 
 ## Cantidades y precios
 - Unidad: subtotal = cantidad entera positiva × precio/envase. Si el envase trae 24 huevos, una unidad corresponde al envase completo.
@@ -16,8 +16,9 @@ No fusionar variantes distintas. Un alias repetido no crea un producto nuevo. En
 ## Sincronización compartida
 Requisito acordado: ambos dispositivos leen y escriben en la misma lista persistente. Propuesta técnica: operaciones individuales (añadir, incrementar, editar, eliminar) en vez de reemplazar la lista completa; control de versión o serialización de escrituras y deduplicación de reintentos. Cambios confirmados no deben perderse si ambos añaden a la vez. Ante conflicto de edición o desconexión, informar y recuperar estado central; nunca prometer guardado antes de confirmación. La latencia objetivo se fijará en el diseño.
 
-## Recogido
-Una casilla marcada indica estado de recogida y tacha la línea, no una eliminación ni una segunda compra. Mantener el coste en subtotal de destino y total general. Sincronizar la marca en ambos móviles. Propuesta: casilla reversible; si aumenta la cantidad de una línea recogida, devolverla a pendiente para evitar olvidar unidades nuevas. El marcado parcial de cantidades queda por decidir; no descontar productos tachados.
+## Pendientes y en el carro
+Aprobado: confirmar recogida retira el producto de PENDIENTES y lo muestra en EN EL CARRO; no queda tachado en pendientes ni se elimina de la compra. Son dos vistas del mismo estado central, no dos listas físicas independientes. Mantener destino, cantidad, precio de referencia y presupuesto general; sincronizar la transición entre móviles. No equivale a pago en caja.
+Propuesta: mostrar total pendiente y total en carro, cuya suma es el total estimado general; conservar también subtotales CASA/ABUELA, incluidos ambos estados. Permitir devolver al pendiente si se recoge por error. Nuevas cantidades de un producto ya recogido se añaden a pendientes sin devolver las unidades ya recogidas. En la demostración se trasladan todas las cantidades de un producto por pulsación; recogida parcial, devolución y comportamiento de cantidades quedan por confirmar. Evitar contar dos veces o perder unidades durante una transición.
 
 ## Valores observados aislados
 KÉFIR: 1,10 EUR/envase; MANGO: 2,90 EUR/kg; TOMATE PERA: 2,20 EUR/kg. Son observaciones de una fuente de ejemplo, no precios actuales garantizados. No publicar la cesta completa.

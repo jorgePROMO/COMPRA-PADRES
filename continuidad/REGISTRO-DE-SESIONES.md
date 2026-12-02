@@ -26,3 +26,10 @@ Registro acumulativo. Añadir una entrada por avance sustantivo, no borrar el hi
 - Propuestas: fila visual por producto con desglose, − por destino activo; falta concretar marcado parcial, pesos de referencia, paso de incremento y paquetes variables.
 - Requisitos, reglas, modelo, arquitectura, pruebas y continuidad actualizados. Demostración local corregida; no se ha implementado app ni infraestructura.
 - Siguiente: recogida de varias unidades/destinos y cierre de compra.
+
+## 2026-12-02 — v0.5 — Pendientes y en el carro
+- Aprobado: sustituir tachado por dos pantallas de una única compra. Confirmar recogida retira producto de pendientes y lo muestra en el carro; conserva información, destino y presupuesto; sincroniza ambos móviles.
+- D-010 sustituida por D-024; no seguir implementando tachados. Historial de decisiones anteriores conservado.
+- Propuestas: importe pendiente y en carro, contador/progreso, devolución por error, conservar cantidades recogidas al añadir nuevas. Demostración local traslada todas las unidades de un producto; granularidad parcial no confirmada.
+- Requisitos, reglas, modelo, arquitectura, pruebas y continuidad actualizados. Ninguna aplicación ni infraestructura creada.
+- Siguiente: cierre de compra y nueva compra, y validar granularidad/devolución.

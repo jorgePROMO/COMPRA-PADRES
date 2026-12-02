@@ -1,7 +1,7 @@
 # COMPRA-PADRES
 Aplicación familiar para gestionar la lista de la compra de Mercadona, con catálogo personalizado, equivalencias de productos y estimación del gasto.
 
-**Estado:** fase documental abierta (v0.4, 2026-12-02). No existe todavía una aplicación operativa.
+**Estado:** fase documental abierta (v0.5, 2026-12-02). No existe todavía una aplicación operativa.
 
 ## Objetivo
 Que los usuarios puedan escribir los nombres que utilizan habitualmente, elegir un producto, indicar su cantidad y conocer el importe aproximado antes y durante la compra.
@@ -17,7 +17,7 @@ Que los usuarios puedan escribir los nombres que utilizan habitualmente, elegir 
 - Destinos CASA y ABUELA mediante selector de incorporación; una sola lista visible, con subtotales y total general estimados.
 - El botón + de un producto ya incluido añade al destino activo, aunque antes solo existiera en el otro destino; no reasigna cantidades anteriores.
 - Productos a granel: elegir kg o piezas con peso medio documentado; señalar las estimaciones y no inventar pesos.
-- Casillas de recogida: tachar productos sin eliminarlos ni descontarlos del presupuesto, sincronizando el estado entre móviles.
+- Dos vistas de una única compra: PENDIENTES y EN EL CARRO. Al confirmar recogida, desaparece de pendientes y aparece en el carro, sin borrar datos ni cambiar su destino o el presupuesto global; transición sincronizada. Mostrar importes estimados pendientes y recogidos (propuesta de presentación).
 
 ## Retomar el proyecto en otra conversación
 Empezar siempre por [continuidad/ESTADO-ACTUAL.md](continuidad/ESTADO-ACTUAL.md), [continuidad/REGISTRO-DE-SESIONES.md](continuidad/REGISTRO-DE-SESIONES.md) y [continuidad/MENSAJE-REANUDACION.md](continuidad/MENSAJE-REANUDACION.md). El responsable puede copiar el mensaje de reanudación a un chat nuevo; el agente debe leer la rama main vigente, no asumir que conserva la conversación anterior. Actualizar continuidad con cada cambio sustantivo.
