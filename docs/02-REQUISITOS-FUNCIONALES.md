@@ -61,11 +61,14 @@ Estado: borrador. R = requisito expresado; P = propuesta pendiente.
 | RF-47 | R | Tras validar ticket, detectar cambio de precio de una referencia existente comparable y mostrar alerta con precio anterior aceptado y nuevo observado. |
 | RF-48 | R | Mantener precio de referencia hasta aceptación explícita; aceptar actualiza catálogo compartido y siguientes estimaciones; no modificar precio real observado ni histórico cerrado. |
 | RF-49 | P | Campana de avisos en inicio, contador pendiente, variación absoluta/porcentual, aceptar individualmente o todos los cambios vigentes y comparables. |
-| RF-50 | P | Controlar observaciones antiguas, duplicadas, alertas sustituidas, promociones y discrepancias de formato; proteger aceptación concurrente y definir recálculo de lista abierta. |
+| RF-50 | P | Controlar observaciones antiguas, duplicadas, alertas sustituidas, promociones y discrepancias de formato; proteger aceptación concurrente; recálculo de lista abierta aprobado en RF-55. |
 
 | RF-51 | R | Centralizar cambios de precios y nuevos productos pendientes de identificar/incorporar en un apartado AVISOS, accesible a ambos móviles. |
 | RF-52 | R | Mostrar producto nuevo detectado en ticket validado, denominación literal, precio observado y nombre familiar editable; aceptar y guardar incorporación/alias para búsqueda futura. |
 | RF-53 | P | Ofrecer candidatos de producto existente o alta nueva, dejar pendientes casos ambiguos, prevenir duplicados y conservar asignaciones de compra al resolver un provisional. |
 | RF-54 | P | Mostrar contador conjunto de avisos pendientes en campana de inicio; distinguir tipos y sincronizar resoluciones. |
+
+| RF-55 | R | Aceptar un cambio de precio recalcula automáticamente presupuesto de lista activa y subtotales CASA/ABUELA en ambos móviles; mantener cantidades, destinos y estados, no alterar compras cerradas ni importes de ticket. |
+| RF-56 | P | Aplicar también nueva referencia a estimaciones de productos ya en el carro durante compra abierta, distinguiendo importes reales conocidos y estimados; definir política exacta. |
 
 No hay compra, pago ni pedido en línea. Las funciones P requieren validación.

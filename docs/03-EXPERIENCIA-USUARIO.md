@@ -56,3 +56,6 @@ Si quedan productos por comprar, mostrar listado y elección Conservar para la p
 
 ## Avisos unificados (v0.13)
 Aprobado: un apartado AVISOS para cambios de precios y nuevos productos. Conservar tres accesos principales; propuesta visual de campana en cabecera con contador conjunto, secciones CAMBIOS DE PRECIOS y PRODUCTOS NUEVOS. En nuevo producto mostrar nombre literal del ticket, precio observado con unidad/base si consta y nombre familiar editable (precargado desde texto libre si existe un candidato fiable). Botón Aceptar y guardar producto. Si no está clara la identidad, permitir elegir una referencia existente o dejar pendiente; no obligar a decidir. No ofrecer alta duplicada por sinónimo. Después de guardar, producto/alias disponible en buscador de ambos móviles. El diseño de campana, candidatos y resolución masiva de precios permanece como propuesta.
+
+## Actualización automática del presupuesto (v0.14)
+Al aceptar aviso de precio, actualizar referencias del catálogo y habituales, lista activa (incluidos pendientes), total y subtotales por destino en ambos móviles. No exigir borrar ni reincorporar productos. Compras anteriores intactas. Propuesta: aviso breve de actualización confirmada y concretar estimaciones de artículos ya en carro.

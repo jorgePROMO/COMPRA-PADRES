@@ -80,3 +80,8 @@ Registro acumulativo. Añadir una entrada por avance sustantivo, no borrar el hi
 - Aprobado D-050: incorporar productos mediante aviso de ticket validado, literal de caja, precio observado y nombre familiar editable, con aceptación y alias reutilizable.
 - Propuestas D-051: campana/contador, candidatos y resolución de identidad, precio inicial válido al aceptar, deduplicación y control de concurrencia. Mantener históricos y no inventar datos.
 - Documentación, pruebas y continuidad actualizadas. No implementación. Siguiente: efecto de aceptar nuevo precio en lista activa y promociones; revisar cantidades no recogidas y muestras de tickets.
+
+## 2026-12-02 — v0.14 — Presupuesto activo actualizado
+- Aprobado D-052: aceptar variación de precio recalcula automáticamente presupuesto de lista activa y subtotales por destino en ambos móviles, sin reincorporar productos ni alterar compras finalizadas.
+- Propuesta D-053: resolver estimaciones de unidades en carro mientras compra abierta, precios de estantería y consistencia concurrente; distinguir importes reales de estimados.
+- Documentos, pruebas y continuidad actualizados. Ninguna implementación. Siguiente: promociones y diferencias de cantidad durante recogida/devolución; estudiar tickets adicionales cuando se aporten.

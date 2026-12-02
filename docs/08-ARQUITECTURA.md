@@ -40,3 +40,6 @@ Propuesta técnica: generar candidatos de cambio desde observaciones validadas; 
 
 ## Avisos unificados (v0.13)
 Propuesta: lectura conjunta de avisos pendientes de precios y altas/alias; operación de aceptación autorizada y consistente en servidor, con control de versión, deduplicación y validación de referencia/observación. Reutilizar catálogo, histórico y provisionales. No confiar en nombres libres como identificadores ni permitir sobreescritura silenciosa de producto existente. No requiere servicios IA. Interfaz de tres apartados con acceso auxiliar a avisos.
+
+## Sincronización de precio y presupuesto (v0.14)
+Propuesta: tras aceptación confirmada, publicar referencia y versión de catálogo coherentes; derivar o recalcular estimaciones activas en servidor y actualizar ambos clientes. Evitar nuevo precio con total antiguo; manejar concurrencia con cierre, edición y alertas. No modificar snapshots cerrados ni precios observados. Requisito aprobado, mecanismo por validar.

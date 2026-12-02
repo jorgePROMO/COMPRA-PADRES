@@ -36,3 +36,6 @@ Una vez validado el ticket e identificada inequívocamente una referencia, conse
 
 ## Nuevos productos en avisos (v0.13)
 Después de validar ticket, identificar líneas respecto a catálogo y, cuando se haya confirmado vínculo a compra, contrastar nombres libres de esa compra. Crear avisos de alta o alias para candidaturas nuevas, centralizados con cambios de precio. Mostrar literal, precio/base verificados y nombre familiar editable; aceptación explícita incorpora referencia/alias, sin crear duplicados. Si identificación o precio son dudosos, mantener pendiente de revisión; no inventar datos ni asignar destinos desde ticket. Propuesta: separar observación real de publicación, aplicar primera referencia válida con aceptación de alta, conservar provisionales y asignaciones hasta resolver, prevenir doble alta por reingesta o concurrencia. Momento de generación y conciliación exacta pendiente de diseño.
+
+## Efecto de aceptación de cambios (v0.14)
+La aceptación explícita de alerta válida actualiza referencia y recalcula automáticamente presupuesto activo y subtotales de ambos destinos. No lo hace la mera recepción o lectura del ticket. Importes reales observados e histórico cerrado permanecen independientes.

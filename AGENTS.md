@@ -21,6 +21,9 @@ Detectar cambios de precio de la misma referencia, formato y base de venta despu
 ## Avisos y alta de catálogo aprobados (v0.13)
 Centralizar cambios de precio y productos nuevos en AVISOS. Mostrar literal de ticket, precio observado comparable y nombre habitual editable; confirmar incorporación explícitamente para que se encuentre en búsquedas futuras. Conservar nombre original y evidencia privada; si la equivalencia no es inequívoca, ofrecer revisión sin forzar vínculo. No crear duplicado de referencia existente; si ya existe, vincular alias al producto correcto tras confirmación. Sincronizar catálogo/avisos en ambos móviles. No exigir administración de Sheets ni usar IA. Campana y detalle de interfaz son propuestas; preservar tres apartados principales.
 
+## Recálculo de presupuesto aprobado (v0.14)
+Al aceptar un cambio de precio vigente y comparable, actualizar referencia y recalcular automáticamente el presupuesto estimado de la compra activa, incluidas las cantidades pendientes de ambos destinos, sin exigir nueva incorporación ni confirmación adicional. Sincronizar ambos móviles; conservar cantidades, destinos y estados de recogida. No recalcular compras cerradas ni alterar importes reales de tickets. Propuesta: usar nueva referencia también para estimaciones de unidades ya recogidas mientras la compra siga abierta, salvo precio real conocido; resolver este detalle antes de implementar.
+
 ## Datos
 - Transcribir literalmente las denominaciones de ticket en el catálogo privado y conservar la fuente y fecha allí.
 - No inventar precios, cantidades, pesos, formatos, identificadores de comercio ni equivalencias.

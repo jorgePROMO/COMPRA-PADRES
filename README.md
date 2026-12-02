@@ -1,7 +1,7 @@
 # COMPRA-PADRES
 Aplicación familiar para gestionar la lista de la compra de Mercadona, con catálogo personalizado, equivalencias de productos y estimación del gasto.
 
-**Estado:** fase documental abierta (v0.13, 2026-12-02). No existe todavía una aplicación operativa.
+**Estado:** fase documental abierta (v0.14, 2026-12-02). No existe todavía una aplicación operativa.
 
 ## Objetivo
 Que los usuarios puedan escribir los nombres que utilizan habitualmente, elegir un producto, indicar su cantidad y conocer el importe aproximado antes y durante la compra.
@@ -32,7 +32,7 @@ Menú principal: HACER LA COMPRA, SUBIR TICKET y MIS COMPRAS. El histórico perm
 Dentro de HACER LA COMPRA, mostrar automáticamente productos comprados con frecuencia a partir del histórico, sin agentes IA ni configuración manual de favoritos. Permitir añadir al destino activo mediante controles habituales, con precio de referencia vigente y modalidades de cantidad ya definidas. Nunca añadir sin acción del usuario. La ventana temporal, orden y número de sugerencias quedan como propuestas.
 
 ## Cambios de precios (aprobado v0.12)
-Detectar diferencias de precio comparable en tickets validados y mostrar alertas con precio anterior y nuevo. Registrar el precio observado en el histórico de precios, pero mantener el precio de referencia aceptado del catálogo hasta que cualquiera de los padres confirme el cambio. Sincronizar aceptación y catálogo. No alterar compras anteriores. Propuesta: campana de avisos en inicio sin añadir cuarto apartado principal, aceptación individual o conjunta; resolver alertas obsoletas, promociones y lista activa antes de implementar.
+Detectar diferencias de precio comparable en tickets validados y mostrar alertas con precio anterior y nuevo. Registrar el precio observado en el histórico de precios, pero mantener el precio de referencia aceptado del catálogo hasta que cualquiera de los padres confirme el cambio. Sincronizar aceptación y catálogo. No alterar compras anteriores. Propuesta: campana de avisos en inicio sin añadir cuarto apartado principal, aceptación individual o conjunta; resolver alertas obsoletas y promociones antes de implementar. Aprobado v0.14: aceptar un cambio recalcula automáticamente el presupuesto de la lista activa y los subtotales CASA/ABUELA, sin alterar compras cerradas.
 
 ## Avisos centralizados y nuevos productos (aprobado v0.13)
 Un único apartado AVISOS reúne cambios de precio y nuevos productos/equivalencias por confirmar. A partir de ticket validado, mostrar denominación literal, precio observado y nombre familiar candidato editable; el usuario acepta para incorporar al catálogo y guardar alias reutilizable. Conservar precio/unidad/formato verificados y resolver identidad dudosa antes de alta definitiva. No duplicar referencias conocidas ni inferir destinatarios. Mantener tres apartados principales; campana de cabecera y diseño exacto siguen como propuesta visual. Ver D-049/D-050.

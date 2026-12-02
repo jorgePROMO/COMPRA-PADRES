@@ -60,10 +60,13 @@ Fecha de arranque documental: 2026-12-02. Estados: APROBADA (expresada por respo
 
 | D-046 | APROBADA | Detectar cambios de precio comparable en tickets validados y ofrecer apartado de alertas mostrando precio anterior y nuevo. Actualizar precio de referencia solo al aceptar explícitamente; sincronizar catálogo, preservar precios reales e históricos. |
 | D-047 | PROPUESTA | Campana en cabecera manteniendo tres apartados principales; diferencias absoluta/porcentual, aceptación individual y conjunta, gestión de alertas obsoletas, duplicados y concurrencia. |
-| D-048 | PENDIENTE | Política de primera alta, promociones/formatos variables, momento de generar alerta respecto al vínculo del ticket y recálculo de lista activa tras aceptar. |
+| D-048 | PENDIENTE | Política de primera alta, promociones/formatos variables, momento de generar alerta respecto al vínculo del ticket; recálculo de lista activa aprobado en D-052. |
 
 | D-049 | APROBADA | Centralizar cambios de precios y productos nuevos pendientes de identificar/incorporar en un único apartado AVISOS. |
 | D-050 | APROBADA | Incorporar nuevos productos desde ticket validado: mostrar literal de caja, precio observado y nombre familiar editable, aceptar y guardar en catálogo/equivalencias reutilizables. |
 | D-051 | PROPUESTA | Campana con contador conjunto, clasificación de avisos, candidatos de alias a referencias existentes, precio inicial válido al aceptar alta, revisión de ambigüedades e idempotencia. |
+
+| D-052 | APROBADA | Al aceptar cambio de precio, recalcular automáticamente presupuesto de lista activa y subtotales CASA/ABUELA en ambos móviles, conservar cantidades/destinos y compras finalizadas. |
+| D-053 | PROPUESTA | Aplicar nueva referencia también a estimaciones de unidades ya recogidas mientras la compra siga abierta, distinguir precios reales conocidos y resolver precio de estantería y sincronización consistente. |
 
 El registro se actualiza al recibir instrucciones explícitas; no interpretar el silencio como aprobación.

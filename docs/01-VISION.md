@@ -31,3 +31,6 @@ Al detectar variación comparable de precio en un ticket validado, mostrar aviso
 
 ## Avisos unificados y catálogo creciente (aprobado v0.13)
 El apartado AVISOS centraliza cambios de precios y nuevos productos pendientes de incorporar/identificar. Los padres confirman el nombre familiar y la incorporación a partir de ticket validado; los nombres quedan reutilizables en buscador. Mantener literal de ticket y no duplicar productos conocidos. La app no exige administrar hojas ni usar IA.
+
+## Presupuesto activo (aprobado v0.14)
+Aceptar un cambio de precio actualiza automáticamente presupuesto de lista activa y subtotales CASA/ABUELA en ambos móviles. Las compras finalizadas y precios reales observados permanecen intactos.

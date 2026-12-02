@@ -123,4 +123,11 @@ Escenarios documentales de aceptación futura. No ejecutados contra una aplicaci
 | CP-107 | Resolver provisional de compra realizada | Conservar cantidades y destinos; no alterar histórico sin conciliación explícita (propuesta) |
 | CP-108 | Aceptar alta con precio inicial verificable | Registrar referencia inicial aceptada; cambios futuros requieren alerta (propuesta) |
 
+| CP-109 | Lista activa tiene 4 envases a 1,10 EUR; aceptar 1,20 EUR | Total pasa de 4,40 a 4,80 sin reincorporarlos; ejemplo ficticio |
+| CP-110 | 3 envases CASA y 1 ABUELA; aceptar 1,20 EUR | CASA 3,60 EUR, ABUELA 1,20 EUR; cantidades y destinos intactos |
+| CP-111 | A acepta precio con B consultando lista | Ambos ven referencia y presupuesto recalculados automáticamente |
+| CP-112 | Hay compras cerradas con precio anterior | Conservar estimados históricos y precios reales |
+| CP-113 | Ticket leído pero alerta aún no aceptada | Presupuesto sigue usando referencia aceptada anterior |
+| CP-114 | Aceptación durante cierre o edición simultánea | No perder cambios ni modificar compras cerradas; consistencia de versiones (propuesta técnica) |
+
 Los precios usados en ejemplos no garantizan la tarifa vigente. Revisión privada de la primera fuente: 49 líneas de producto, 45 descripciones distintas, varias unidades y productos a peso. No se incluye el original.
