@@ -89,4 +89,10 @@ Escenarios documentales de aceptación futura. No ejecutados contra una aplicaci
 | CP-77 | Ticket ya vinculado o compra ya tiene ticket | No duplicar ni sobrescribir silenciosamente; resolver excepción (propuesta) |
 | CP-78 | Selección de una compra antigua y confirmación | Guardar vínculo explícito; no modificar la lista activa; preservar asignaciones |
 
+| CP-79 | Abrir pantalla de inicio | Tres apartados HACER LA COMPRA, SUBIR TICKET y MIS COMPRAS sin login ni administración |
+| CP-80 | Abrir MIS COMPRAS y seleccionar compra anterior | Consultar productos comprados, cantidades, destinos e importes registrados |
+| CP-81 | Consultar compra con ticket pendiente y otra validada | Distinguir estimación de gasto real verificado |
+| CP-82 | Consultar gastos de un periodo | Resumen sin duplicar compra y ticket; separar importes estimados/no asignados (filtros propuestos) |
+| CP-83 | Actualizar precio de catálogo de un artículo ya comprado | Detalle histórico conserva precio de referencia y datos conciliados originales |
+
 Los precios usados en ejemplos no garantizan la tarifa vigente. Revisión privada de la primera fuente: 49 líneas de producto, 45 descripciones distintas, varias unidades y productos a peso. No se incluye el original.

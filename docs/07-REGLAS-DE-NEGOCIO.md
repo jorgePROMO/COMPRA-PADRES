@@ -36,3 +36,6 @@ Cerrar solo con confirmación explícita. Los pendientes no son compras: si exis
 
 ## Vinculación de ticket (v0.9)
 La subida no selecciona compra. Tras análisis y validación de los productos y datos, pedir al usuario que elija una compra realizada y confirme. No asociar automáticamente a la compra activa, a la más reciente ni a una sugerida. Conservar vínculo y destinatarios originales de la compra; no inferir destinos del ticket. Propuestas de integridad: prevenir duplicación de ticket/vínculo, no sobrescribir otro sin resolución explícita; conservar sin vincular si no coincide ninguna, reintentar lectura fallida y permitir corrección controlada sin doble contabilización. La sugerencia por fecha/hora/importe es solo asistencia; si existe diferencia considerable, informar, no impedir elección válida. La publicación de precios requiere evidencia y validación, independientemente de elegir compra.
+
+## Histórico aprobado (v0.10)
+Conservar compras realizadas, productos y gastos consultables. Separar precios observados al comprar de precios actuales del catálogo; no alterar importes históricos por cambios posteriores. Distinguir estimado, total real de ticket validado y reparto por destino no conciliado. No sumar dos veces compra y ticket ni mostrar como gastado un pendiente. Filtros y política de cierre específicos pendientes de aprobación.

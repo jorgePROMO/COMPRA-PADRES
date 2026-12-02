@@ -58,3 +58,8 @@ Registro acumulativo. Añadir una entrada por avance sustantivo, no borrar el hi
 - Aprobado: subir ticket después de comprar (p. ej., al llegar a casa), sin seleccionar compra previamente. Analizar y validar datos y productos primero; después preguntar qué compra realizada corresponde y confirmar elección. D-040 reemplaza propuesta D-038; conservar compras seleccionables.
 - Propuestas D-041: sugerir por fecha/hora/importe, sin asociación automática; gestionar tickets no vinculados, duplicados, errores y correcciones sin perder datos. Cierre detallado, histórico de gastos y conciliación siguen pendientes de aprobación explícita.
 - Actualizadas reglas, requisitos, experiencia, datos, arquitectura, ingesta, pruebas y continuidad. No implementación ni servicios. Siguiente: cerrar reglas de pendientes/nueva compra e histórico, excepciones y estudio de muestras.
+
+## 2026-12-02 — v0.10 — Menú e histórico aprobados
+- El responsable aprueba el histórico de compras, consulta de productos y gastos (D-037), y la distribución de tres apartados HACER LA COMPRA, SUBIR TICKET, MIS COMPRAS (D-042).
+- Filtros semana/mes/año y detalles de presentación son propuesta D-043; distinguir importes verificados de estimados. No se aprueba implícitamente el cierre, traslado de pendientes, excepciones ni arquitectura.
+- Documentación, pruebas y continuidad actualizadas; no implementación. Siguiente: resolver pendientes al finalizar compra y apertura de siguiente lista.

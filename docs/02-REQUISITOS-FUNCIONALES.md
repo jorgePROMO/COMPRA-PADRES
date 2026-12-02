@@ -43,11 +43,15 @@ Estado: borrador. R = requisito expresado; P = propuesta pendiente.
 | RF-33 | P | FINALIZAR COMPRA desde EN EL CARRO; si hay pendientes, confirmar conservarlos para próxima compra o descartarlos, sin registrarlos como comprados. |
 | RF-34 | P | Archivar compra cerrada con identificador único y crear nueva lista activa; conservar destino, cantidades efectivamente recogidas y estimación de cierre. |
 | RF-35 | R/P | R: permitir subir ticket después de la compra sin elegir compra previamente; analizarlo primero y permitir seleccionar y confirmar una compra realizada. P: no bloquear nueva lista por lectura fallida y definir recuperación de excepciones. |
-| RF-36 | P | Histórico privado de compras por fecha con estado del ticket, total estimado y total real cuando verificado; desglose CASA/ABUELA confirmado o estimado explícitamente. |
+| RF-36 | R | Histórico privado de compras realizadas por fecha; consultar productos comprados y gastos, con estimación y total real cuando verificado, estado de ticket y desglose CASA/ABUELA confirmado o explícitamente estimado. |
 | RF-37 | P | Comparar importe estimado del carro al cierre con total real del ticket; no asignar diferencia no conciliada a un destino por defecto. |
 
 | RF-38 | R | Tras lectura y validación del ticket, mostrar pregunta «¿A qué compra corresponde este ticket?» y permitir elegir una compra realizada anterior. Solo asociar tras confirmación explícita. |
 | RF-39 | P | Ordenar compras candidatas por fecha/hora/importe si disponibles, sugerir coincidencia sin imponerla y mostrar estimado/fecha; si ninguna corresponde, permitir dejar ticket sin vincular. |
 | RF-40 | P | Mantener estado del ticket recibido, lectura validada y pendiente de vínculo por separado; detectar duplicados, impedir vinculación doble y ofrecer revisión/corrección explícita de errores. |
+
+| RF-41 | R | Pantalla de inicio con tres apartados: HACER LA COMPRA, SUBIR TICKET y MIS COMPRAS; sin registro ni menús de administración. |
+| RF-42 | R | Abrir una compra anterior y consultar productos adquiridos y gasto registrado; conservar cantidades, fecha e importes históricos, sin sustituirlos por precios actuales. |
+| RF-43 | P | Filtros sencillos de semana, mes y año y resumen por destino; diferenciar gastos verificados de estimaciones y evitar dobles contabilizaciones. |
 
 No hay compra, pago ni pedido en línea. Las funciones P requieren validación.

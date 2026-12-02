@@ -19,3 +19,6 @@ Favoritos; precio opcional de estantería, revisión de equivalencias y tratamie
 
 ## Fuera de alcance inicial
 Pago, pedidos a Mercadona, catálogo completo de la cadena, stock en tiempo real, IA incorporada, cuentas de usuario e inicio de sesión, otros supermercados. No se garantiza el precio vigente en tienda.
+
+## Menú e histórico (aprobados v0.10)
+La pantalla principal tiene únicamente HACER LA COMPRA, SUBIR TICKET y MIS COMPRAS. Histórico privado para consultar compras anteriores, productos adquiridos y gastos, sin tareas de administración para los usuarios. El diseño visual, filtros exactos y política de cierre no se han cerrado.

@@ -1,7 +1,7 @@
 # COMPRA-PADRES
 Aplicación familiar para gestionar la lista de la compra de Mercadona, con catálogo personalizado, equivalencias de productos y estimación del gasto.
 
-**Estado:** fase documental abierta (v0.9, 2026-12-02). No existe todavía una aplicación operativa.
+**Estado:** fase documental abierta (v0.10, 2026-12-02). No existe todavía una aplicación operativa.
 
 ## Objetivo
 Que los usuarios puedan escribir los nombres que utilizan habitualmente, elegir un producto, indicar su cantidad y conocer el importe aproximado antes y durante la compra.
@@ -23,8 +23,10 @@ Que los usuarios puedan escribir los nombres que utilizan habitualmente, elegir 
 - Añadir productos imprevistos en tienda: buscar catálogo o escribir nombre libre si no existe; conservar destino, cantidad y estado de recogida. No inventar precio.
 - Subir el ticket de Mercadona desde la app después de cada compra; conservarlo en Drive privado y utilizarlo para actualizar el catálogo mediante extracción y reglas verificadas, sin agentes IA dentro de la app. Estudiar 4–5 tickets de muestra antes de cerrar el diseño del lector. La extracción automática y las equivalencias ambiguas requieren validación.
 
-## Propuesta pendiente de aprobación: cierre e histórico
-Botón FINALIZAR COMPRA desde EN EL CARRO, resolver pendientes no comprados, archivar compra con identificador estable, dejar una nueva lista lista para usar y adjuntar ticket a la compra cerrada. Histórico privado con estimación y total de caja verificado; reparto CASA/ABUELA real solo si conciliado. Aprobado en v0.9: permitir subir el ticket posteriormente sin seleccionar primero la compra; analizarlo y validar sus datos antes de preguntar a qué compra realizada corresponde. El usuario elige y confirma el vínculo; no asociar automáticamente a la lista activa. Sugerencia por fecha/hora/importe pendiente de validar. Ver D-036 a D-041; el resto del flujo de cierre e histórico detallado sigue pendiente.
+## Histórico y menú aprobados; cierre pendiente
+Botón FINALIZAR COMPRA desde EN EL CARRO, resolver pendientes no comprados, archivar compra con identificador estable, dejar una nueva lista lista para usar y adjuntar ticket a la compra cerrada. Histórico privado con estimación y total de caja verificado; reparto CASA/ABUELA real solo si conciliado. Aprobado en v0.9: permitir subir el ticket posteriormente sin seleccionar primero la compra; analizarlo y validar sus datos antes de preguntar a qué compra realizada corresponde. El usuario elige y confirma el vínculo; no asociar automáticamente a la lista activa. Sugerencia por fecha/hora/importe pendiente de validar. Ver D-036 a D-041; el histórico de compras y el menú de tres apartados quedan aprobados en v0.10 (D-037 y D-042). El cierre, los filtros concretos y las excepciones de conciliación siguen pendientes.
+
+Menú principal: HACER LA COMPRA, SUBIR TICKET y MIS COMPRAS. El histórico permite consultar compras realizadas, productos adquiridos y gastos, con desglose por destino cuando sea posible. Diferenciar estimación y total real verificado; no atribuir importes no conciliados.
 
 ## Retomar el proyecto en otra conversación
 Empezar siempre por [continuidad/ESTADO-ACTUAL.md](continuidad/ESTADO-ACTUAL.md), [continuidad/REGISTRO-DE-SESIONES.md](continuidad/REGISTRO-DE-SESIONES.md) y [continuidad/MENSAJE-REANUDACION.md](continuidad/MENSAJE-REANUDACION.md). El responsable puede copiar el mensaje de reanudación a un chat nuevo; el agente debe leer la rama main vigente, no asumir que conserva la conversación anterior. Actualizar continuidad con cada cambio sustantivo.
