@@ -150,3 +150,7 @@ Registro acumulativo. Añadir una entrada por avance sustantivo, no borrar el hi
 - Base nativa BASE DE DATOS - MERCADONA creada en carpeta autorizada, privada; 10 pestañas, esquema 0.1, 14 parámetros y zona Europe/Madrid. Carpeta TICKETS RECIBIDOS privada creada; 7 originales intactos. Doc 14 documenta columnas y evidencia, no IDs privados.
 - Importación XLSX devolvió INVALID_ARGUMENT dos veces; alternativa nativa verificada. 279 peticiones batchUpdate correctas; lectura de cabeceras/config, permisos y formatos de cabeceras comprobados. Escritura agrupada de dos filas ficticias en LISTA_ACTIVA/COMPRAS, readback correcto y limpieza verificada. No registros reales ni ficticios persistentes en tablas de negocio.
 - G2 no superada: falta configurar ruta serializada, idempotencia, cierre, recuperación y autorización del futuro backend. No herramienta directa para Apps Script disponible. ingesta_habilitada=false, no importar tickets reales ni comenzar fase 3. Siguiente: preparar y ejecutar pruebas de G2 en entorno aislado.
+
+## 2026-12-02 — v0.28 — Banco aislado de concurrencia
+- Creada y verificada hoja privada PRUEBA COMPRA PADRES. No se alteró base real.
+- Añadidos script piloto y guía doc 15. Instalación/ejecución manual pendiente; no se ha probado Apps Script ni superado G2. Siguiente: ejecutar y examinar resultados, después completar ruta autenticada y pruebas de integridad de producción.
