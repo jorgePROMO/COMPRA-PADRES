@@ -30,6 +30,9 @@ Permitir editar voluntariamente el precio en el desplegable del producto durante
 ## Edición de carro (aprobada v0.16)
 Permitir editar cantidades por destino en EN EL CARRO con el mismo desplegable que en pendientes. Confirmar cambios explícitos de cantidades o reparto. Si se retiran unidades, elegir si no se compran o si vuelven a pendientes con destino y modalidad conservados; devolver no aumenta cantidad total, eliminar reduce presupuesto (si el resto no cambia). No confundir reasignación explícita de destino con devolución física ni duplicar unidades. Recalcular estimaciones y sincronizar ambos móviles sin alterar catálogo ni históricos cerrados. Desde v0.17, aplicar idéntica elección cuando se recoge inicialmente menos de lo previsto: mantener la diferencia pendiente o descartarla, por destino y modalidad. No crear fila de carro con cero unidades. Diseño de transiciones mixtas y control concurrente pendientes.
 
+## Catálogo progresivo (v0.18)
+No solicitar listas históricas adicionales: el responsable puede aportar tickets, no más listas antiguas. El catálogo inicial se construirá con tickets validados. Permitir entrada libre desde la preparación de lista, no solo en tienda, sin bloquear por precio desconocido, con cantidad y destino. Guardar nombre literal/provisional y reutilizar equivalencias confirmadas en AVISOS tras conciliación con ticket. Si ya existe producto, añadir alias sin duplicarlo. No deducir nombres familiares ni destinos a partir de tickets solos. El catálogo se amplía progresivamente sin IA, sin exigir cobertura completa antes de uso.
+
 ## Datos
 - Transcribir literalmente las denominaciones de ticket en el catálogo privado y conservar la fuente y fecha allí.
 - No inventar precios, cantidades, pesos, formatos, identificadores de comercio ni equivalencias.

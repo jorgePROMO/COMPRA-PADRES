@@ -80,4 +80,7 @@ Estado: borrador. R = requisito expresado; P = propuesta pendiente.
 
 | RF-62 | R | Aplicar la misma elección de conservar pendientes o no comprar al recoger inicialmente menos de lo previsto y al retirar cantidades del carro; conservar destinos y modalidad de la diferencia, recalcular importes y sincronizar. |
 
+| RF-63 | R | Permitir texto libre para añadir productos no encontrados tanto al preparar la lista como durante la compra, con cantidad y destino, incluso sin precio conocido; conservar provisional para conciliación posterior. |
+| RF-64 | R | Arrancar con catálogo parcial de tickets validados, sin exigir listas históricas adicionales; ampliarlo mediante confirmación de nuevas referencias/alias desde AVISOS. |
+
 No hay compra, pago ni pedido en línea. Las funciones P requieren validación.

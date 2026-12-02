@@ -42,3 +42,6 @@ La aceptación explícita de alerta válida actualiza referencia y recalcula aut
 
 ## Conciliar precio provisional de tienda (v0.15)
 El precio introducido manualmente sirve para estimar la compra concreta; no constituye observación verificada ni sustituye referencia del catálogo. Al validar ticket, registrar precio real y comparar contra referencia aceptada del catálogo (no solo contra provisional). Si difiere y es comparable, generar aviso de cambio conforme D-046, aunque coincida con provisional. El ticket no obliga a modificar referencia ni reescribir estimación histórica. Diferencias de formato/base o lectura dudosa requieren revisión.
+
+## Muestras para arranque (v0.18)
+El responsable puede aportar varios tickets adicionales pero no más listas antiguas. Esto no bloquea estudio del formato, extracción y catálogo inicial. No exigir emparejamiento con listas inexistentes ni simular destinos o equivalencias familiares. En compras futuras, conservar listas propias de la aplicación para conciliación con ticket explícitamente vinculado; proponer altas/alias en AVISOS. Mantener muestras privadas y registrar únicamente reglas/ejemplos no identificativos en repo. No realizar ingesta operativa hasta autorización de fase.

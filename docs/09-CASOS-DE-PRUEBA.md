@@ -153,4 +153,9 @@ Escenarios documentales de aceptación futura. No ejecutados contra una aplicaci
 | CP-133 | Recoger cantidad prevista completa sin faltantes | No preguntar qué hacer con diferencia inexistente |
 | CP-134 | Recogida parcial de producto con recogidas anteriores | Conservar recogidas previas y cantidades pendientes correspondientes, sin doble conteo |
 
+| CP-135 | Catálogo inicial parcial, usuario prepara lista en casa y no encuentra producto | Puede añadir nombre libre con cantidad/destino, sin precio obligatorio |
+| CP-136 | Solo se aportan tickets históricos, sin listas correspondientes | Analizar referencias y precios verificables; no inventar destinos ni nombres familiares |
+| CP-137 | Ticket vinculado a compra con nombre libre, equivalencia confirmada | Guardar alias reutilizable; siguiente búsqueda encuentra producto y precio aceptado si consta |
+| CP-138 | Nombre libre sin correspondencia inequívoca en ticket | Conservar pendiente de identificar; no forzar equivalencia ni precio |
+
 Los precios usados en ejemplos no garantizan la tarifa vigente. Revisión privada de la primera fuente: 49 líneas de producto, 45 descripciones distintas, varias unidades y productos a peso. No se incluye el original.

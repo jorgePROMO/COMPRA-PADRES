@@ -100,3 +100,8 @@ Registro acumulativo. Añadir una entrada por avance sustantivo, no borrar el hi
 - Aprobado D-058: al recoger menos de lo previsto, elegir mantener diferencia pendiente o descartarla, igual que al retirar del carro. Conservar destino/modalidad, recalcular y sincronizar; no crear recogida de cero.
 - Actualizados requisitos, reglas, experiencia, datos, pruebas y continuidad. Operaciones mixtas y concurrencia pendientes de diseño; no implementación.
 - Siguiente: consolidar decisiones y revisar pendientes agrupados; estudiar muestras adicionales de tickets cuando se aporten. Mantener fase documental.
+
+## 2026-12-02 — v0.18 — Catálogo progresivo sin listas antiguas
+- El responsable puede aportar más tickets, pero no más listas antiguas porque las borran. Confirmado D-059: catálogo inicial parcial de tickets y ampliación progresiva, con texto libre desde preparación en casa y durante compra.
+- Mantener cantidad/destino y precio opcional; confirmar equivalencias desde AVISOS tras vincular ticket, sin inventar datos ni duplicar referencias. No exigir listas históricas para analizar muestras.
+- Documentación, pruebas y continuidad actualizadas. No se han recibido nuevos tickets en este turno ni se ha iniciado ingesta/desarrollo. Siguiente: analizar tickets adicionales y consolidar requisitos pendientes.

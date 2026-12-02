@@ -1,4 +1,4 @@
-# Estado actual del proyecto — v0.17
+# Estado actual del proyecto — v0.18
 
 Última actualización: 2026-12-02. Rama de referencia: main.
 **Fase 1: DOCUMENTACIÓN ABIERTA.** No iniciar código, infraestructura, Google Sheets, Vercel ni procesamiento operativo sin autorización expresa.
@@ -33,6 +33,7 @@ Consultar los documentos específicos antes de modificarlos y verificar el estad
 - Precio provisional opcional en desplegable durante compra: recalcula exclusivamente esa compra, sin alterar catálogo; ticket y aceptación de aviso determinan cambio definitivo.
 - Editar desde EN EL CARRO cantidades/reparto CASA y ABUELA con desplegables; elegir devolver unidades retiradas a pendientes o eliminarlas de esa compra, recalcular y sincronizar.
 - Recogida parcial unificada: al recoger menos de lo previsto o retirar del carro, elegir conservar diferencia pendiente o descartarla; mantener destinos/modalidades, recalcular y sincronizar.
+- Arranque con catálogo parcial de tickets; no hay más listas históricas disponibles. Entrada libre desde preparación de lista y durante compra, con cantidad/destino y precio opcional; ampliación progresiva mediante AVISOS.
 - Continuidad entre conversaciones: mantener esta carpeta al día con cada avance.
 
 ## Trabajo realizado
@@ -54,7 +55,8 @@ Consultar los documentos específicos antes de modificarlos y verificar el estad
 - En v0.14: recálculo de presupuesto activo aprobado (commit d82af0b).
 - En v0.15: precio provisional en tienda (commit 1175e5e).
 - En v0.16: edición desde carro y unidades retiradas (commit bd7ac31).
-- En v0.17: elección de diferencia pendiente o descartada en recogida inicial aprobada (D-058); unificada con retiradas desde carro. No implementación. Verificar main.
+- En v0.17: recogida parcial unificada (commit 1d1a112).
+- En v0.18: confirmado arranque con tickets sin más listas antiguas y entrada libre desde preparación (D-059). No implementación ni ingesta. Verificar main.
 
 ## Pendientes / propuestas no aprobadas
 - Recibir y estudiar 4–5 tickets de muestra (solo uno revisado hasta ahora); especificar parser, validar extracción/conciliación y excepciones. Confirmar equivalencias, formatos y productos sin identificar.
@@ -67,7 +69,7 @@ Consultar los documentos específicos antes de modificarlos y verificar el estad
 - Cerrar requisitos, diseño y privacidad antes de aprobar cambio de fase. No hay app operativa ni pruebas de software ejecutadas.
 
 ## Próximo paso concreto
-Consolidar requisitos aprobados y revisar decisiones pendientes agrupadas (interfaz, precios provisionales/promociones, conciliación y excepciones de ticket, arquitectura y privacidad). Solicitar las muestras adicionales de tickets cuando estén disponibles para especificar el lector y validar equivalencias. La recogida parcial y retirada ya están aprobadas; no repetir la pregunta. Mantener fase documental hasta autorización expresa.
+Consolidar requisitos aprobados y revisar decisiones pendientes agrupadas (interfaz, precios provisionales/promociones, conciliación y excepciones de ticket, arquitectura y privacidad). Recibir muestras adicionales de tickets cuando estén disponibles para especificar lector y catálogo inicial. No solicitar más listas antiguas; vocabulario familiar se ampliará durante uso y confirmación de equivalencias. La recogida parcial y retirada ya están aprobadas; no repetir la pregunta. Mantener fase documental hasta autorización expresa.
 
 ## Bloqueos
 Ninguno de acceso a GitHub detectado al inicio de esta sesión; las propuestas técnicas aún no están verificadas. No se han creado hojas, servicios ni despliegues. Si falta un ticket o acceso privado, pedir solo ese dato; no reconstruirlo ni exponer enlaces privados.

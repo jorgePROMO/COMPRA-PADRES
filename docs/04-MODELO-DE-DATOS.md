@@ -63,3 +63,6 @@ Requisito de editar recogidas por destino, devolver o descartar. Propuesta: tran
 
 ## Recogida parcial (v0.17)
 Al confirmar recogida parcial, separar cantidad efectivamente recogida de diferencia conservada pendiente o descartada por destino y modalidad. No duplicar unidades ni generar línea de carro vacía. Propuesta técnica: una transición idempotente por compra y producto con control de versión; mantener recogidas anteriores si existen. Conservar la elección y estimaciones coherentes.
+
+## Arranque parcial y provisionales (v0.18)
+La fuente inicial serán tickets, sin nuevas listas históricas. Las entradas libres desde preparación de lista o tienda deben conservar literal, provisional_id, compra_id, destino, cantidad y modalidad; precio nullable. Propuesta de reutilización de provisionales no resueltos sin confundir variantes; vincular a producto_id y alias confirmado cuando exista evidencia, preservando histórico. Un ticket sin lista permite observar referencias y precios, no asignar destinos ni reconstruir vocabulario familiar.

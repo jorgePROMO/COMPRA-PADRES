@@ -1,7 +1,7 @@
 # COMPRA-PADRES
 Aplicación familiar para gestionar la lista de la compra de Mercadona, con catálogo personalizado, equivalencias de productos y estimación del gasto.
 
-**Estado:** fase documental abierta (v0.17, 2026-12-02). No existe todavía una aplicación operativa.
+**Estado:** fase documental abierta (v0.18, 2026-12-02). No existe todavía una aplicación operativa.
 
 ## Objetivo
 Que los usuarios puedan escribir los nombres que utilizan habitualmente, elegir un producto, indicar su cantidad y conocer el importe aproximado antes y durante la compra.
@@ -42,6 +42,9 @@ Permitir introducir voluntariamente el precio de estantería dentro del desplega
 
 ## Edición desde el carro (aprobada v0.16)
 Permitir desplegar un producto en EN EL CARRO y aumentar o reducir cantidades por CASA/ABUELA, corregir reparto y decidir si unidades retiradas se devuelven a pendientes o se eliminan de esta compra. Recalcular importes y sincronizar ambos móviles. Conservar destino y modalidad de las devueltas. No alterar catálogo ni compras cerradas. Ver D-056. Desde v0.17 se aplica la misma elección al recoger inicialmente menos que lo previsto: mantener la diferencia pendiente o descartarla. Conservar destino/modalidad, recalcular y sincronizar (D-058).
+
+## Catálogo progresivo sin listas históricas (v0.18)
+No exigir más listas antiguas: los usuarios las borran y solo aportarán tickets adicionales. Sembrar catálogo inicial a partir de tickets validados; los nombres familiares no demostrados quedan por confirmar. Permitir añadir texto libre tanto al preparar la lista en casa como durante la compra, sin exigir precio ni alta previa. Conservar cantidad/destino y nombre provisional; tras vincular ticket, proponer identificación desde AVISOS y guardar alias confirmado. El catálogo familiar crece por uso; no buscar cobertura completa de Mercadona ni prometer reconocimiento universal. No se ha iniciado ingesta operativa.
 
 ## Retomar el proyecto en otra conversación
 Empezar siempre por [continuidad/ESTADO-ACTUAL.md](continuidad/ESTADO-ACTUAL.md), [continuidad/REGISTRO-DE-SESIONES.md](continuidad/REGISTRO-DE-SESIONES.md) y [continuidad/MENSAJE-REANUDACION.md](continuidad/MENSAJE-REANUDACION.md). El responsable puede copiar el mensaje de reanudación a un chat nuevo; el agente debe leer la rama main vigente, no asumir que conserva la conversación anterior. Actualizar continuidad con cada cambio sustantivo.

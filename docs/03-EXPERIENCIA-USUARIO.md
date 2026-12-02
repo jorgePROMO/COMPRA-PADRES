@@ -68,3 +68,6 @@ Aprobado: fila compacta y desplegable con +/− por CASA y ABUELA; editar cantid
 
 ## Recogida parcial (v0.17)
 Si se confirma una cantidad inferior a la prevista, preguntar qué hacer con la diferencia, igual que al retirar del carro. Si se mantiene pendiente, el mismo producto puede aparecer en ambas vistas con cantidades respectivas, sin duplicarlas. Si se descarta, solo se contabiliza lo recogido y el resto pendiente que exista. Si no se recoge ninguna unidad, no crear línea de carro. No preguntar cuando no falten unidades. Mantener cantidades por CASA/ABUELA, modalidad y presupuesto sincronizado. El diseño de reasignaciones y cambios mixtos requiere concretar la intención explícita.
+
+## Entrada libre también al preparar la lista (v0.18)
+Si no se encuentra el producto en el buscador, permitir añadir su nombre tal como lo escribe la familia, cantidad y destino, en cualquier momento de la compra abierta, incluido antes de salir de casa. Precio desconocido no impide añadir; aplicar reglas de estimación parcial y precio provisional. Tras ticket validado y vinculado, proponer equivalencias/altas en AVISOS; confirmarlas para que el nombre vuelva a encontrarse. No exigir administrar catálogo ni volver a escribir toda una lista.

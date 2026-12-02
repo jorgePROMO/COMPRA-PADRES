@@ -77,4 +77,6 @@ Fecha de arranque documental: 2026-12-02. Estados: APROBADA (expresada por respo
 
 | D-058 | APROBADA | Al recoger inicialmente menos de lo previsto, elegir conservar la diferencia pendiente o no comprarla, igual que al retirar del carro. Conservar destino/modalidad, recalcular y sincronizar; cero recogido no crea línea de carro. |
 
+| D-059 | APROBADA | Arrancar con catálogo parcial de tickets, sin exigir más listas antiguas (se borran); permitir entrada libre tanto al preparar lista como en tienda, y ampliar catálogo/equivalencias con confirmaciones durante uso habitual. No garantizar cobertura total. |
+
 El registro se actualiza al recibir instrucciones explícitas; no interpretar el silencio como aprobación.

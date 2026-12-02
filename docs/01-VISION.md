@@ -43,3 +43,6 @@ Durante compra abierta, permitir modificar cantidades y reparto desde EN EL CARR
 
 ## Cantidades no recogidas (aprobado v0.17)
 Unificar el comportamiento al recoger menos de lo previsto y al retirar cantidades del carro: elegir conservar la diferencia pendiente o no comprarla. Mantener destinos y cantidades realmente recogidas; recalcular y sincronizar.
+
+## Arranque con catálogo parcial (v0.18)
+El responsable aportará tickets adicionales, no más listas antiguas, porque se borran. El catálogo inicial se construirá con los productos verificables de esos tickets, y se ampliará por uso familiar. Desde el primer día admitir productos escritos manualmente al preparar la compra y en tienda; las equivalencias confirmadas harán que cada vez haya menos entradas desconocidas. No prometer que nunca aparecerán productos nuevos.
