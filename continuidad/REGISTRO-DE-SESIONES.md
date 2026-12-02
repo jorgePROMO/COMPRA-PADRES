@@ -136,3 +136,8 @@ Registro acumulativo. Añadir una entrada por avance sustantivo, no borrar el hi
 - Aprobados D-070/D-071: cuatro tipos push (precios, nuevos productos, ticket pendiente, cierre desde otro teléfono), no avisar cada edición de lista; apartado de configuración para seleccionar tipos.
 - Propuestas D-072: rueda dentada auxiliar, preferencias independientes por instalación, control general e individual y persistencia confirmada; defaults, cadencia, destinatarios y almacenamiento por concretar. No perfiles, avisos internos intactos, permiso del sistema adicional.
 - Actualizados documentos, casos CP-172 a CP-179 y continuidad. No implementación, servicios ni pruebas. Arquitectura D-067 sigue pendiente. Siguiente: cerrar arquitectura y agrupar parámetros restantes antes de autorización expresa de fase 2.
+
+## 2026-12-02 — v0.25 — Propuesta consolidada de cierre documental
+- Conformidad con configuración de notificaciones por instalación (D-072). Solicitud de continuar; no se presume autorización explícita fase 2.
+- Nuevo doc 13: arquitectura condicionada a pruebas, parámetros iniciales, interacción, precios, excepciones, push y puertas de aceptación. D-073 a D-076 propuestas; D-077 pendiente aprobación y autorización expresa. Consultadas referencias públicas Google/Vercel; no pruebas de servicios ni permisos reales.
+- CP-180 a CP-191 escenarios no ejecutados. Documentación, índice y continuidad actualizados. No crear código, hojas, ingesta, infraestructura ni costes. Siguiente: aprobación conjunta y cierre expreso antes de fase 2.

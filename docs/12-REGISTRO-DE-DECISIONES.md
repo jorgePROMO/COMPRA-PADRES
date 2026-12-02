@@ -96,6 +96,12 @@ Fecha de arranque documental: 2026-12-02. Estados: APROBADA (expresada por respo
 
 | D-070 | APROBADA | Notificaciones de cambios de precios, nuevos productos, tickets pendientes y compra finalizada desde otro teléfono; no notificar cada incorporación a lista ni modificación de cantidad. |
 | D-071 | APROBADA | Apartado de CONFIGURACION para que los padres seleccionen qué tipos de notificación quieren recibir. Mantener avisos internos independientemente de preferencias push. |
-| D-072 | PROPUESTA | Acceso auxiliar por rueda dentada, preferencias independientes por instalación, interruptores por tipo y maestro, guardado automático confirmado, sin perfiles. Excluir iniciador en aviso de cierre, agrupar novedades, cancelar recordatorios resueltos, definir defaults, frecuencia y persistencia segura. |
+| D-072 | APROBADA | Conformidad con diseño de configuración: rueda dentada auxiliar, preferencias independientes por instalación, interruptores por tipo y maestro, guardado automático confirmado, sin perfiles. Defaults, frecuencia, agrupación y persistencia técnica pendientes en D-075. |
+
+| D-073 | PROPUESTA | Arquitectura y puertas de aceptación doc 13: Sheets condicionado a pruebas de serialización, permisos, idempotencia y cierre; Vercel, Drive y PWA privados, acceso inicial revocable y refresco 10 s en primer plano; alternativa solo con aprobación. |
+| D-074 | PROPUESTA | Parámetros doc 13: paso granel 0,1 kg, media últimos 10 paquetes, criterio de pesos medios reales, habituales top 20 en 90 días, histórico semana/mes/año, precisión decimal. |
+| D-075 | PROPUESTA | Política push doc 13: cuatro tipos propuestos inicialmente activos tras permiso, agrupación, cierre al otro móvil, recordatorio desde 24 h y máximo diario, almacenamiento técnico privado. |
+| D-076 | PROPUESTA | Reglas de interacción, precedencia provisional, cierre, alta/alias, alertas, vínculo, conciliación y excepciones doc 13; no inventar destinos, formatos ni precios. |
+| D-077 | PENDIENTE | Aprobación conjunta propuesta de cierre doc 13 y autorización explícita fase 2; no contratar ni añadir servicios sin permiso. |
 
 El registro se actualiza al recibir instrucciones explícitas; no interpretar el silencio como aprobación.

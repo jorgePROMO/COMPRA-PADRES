@@ -205,6 +205,19 @@ Escenarios documentales de aceptación futura. No ejecutados contra una aplicaci
 | CP-178 | Preferencia habilitada, permiso del sistema denegado | No prometer entrega; funciones internas intactas |
 | CP-179 | Falla guardado de preferencias o se reabre app | No afirmar persistencia hasta confirmación; recuperar preferencias guardadas (propuesta) |
 
+| CP-180 | Refrescar lista abierta en dos móviles y pasar a segundo plano | Refresco propuesto 10 s solo en primer plano y al volver; manejo de errores y cuotas |
+| CP-181 | Escritura concurrente de incrementos y cierre | Conservar operaciones válidas o resolver conflicto; no crear compra duplicada |
+| CP-182 | Fallo de escritura tras enviar operación, respuesta perdida | Reintento con mismo ID; no confirmar ni aplicar dos veces |
+| CP-183 | Sin conexión durante edición | Mostrar estado no actualizado; no confirmar escritura sin servidor |
+| CP-184 | Actualizar precio de catálogo con provisional activo | Respetar provisional en esa compra, no trasladar a siguiente ni alterar cerrada |
+| CP-185 | Calcular habituales con ticket inicial y compra vinculada | Contar compra distinta una vez, aplicar ventana y máximo propuestos |
+| CP-186 | Observación antigua o nueva revierte a referencia aceptada | No aceptar alerta obsoleta ni retroceder precio; conservar histórico |
+| CP-187 | Ticket validado sin destino inequívoco | Mantener importe sin asignar, sin repartir automáticamente |
+| CP-188 | Permiso Drive insuficiente o archivo supera límite | Informar y conservar estado recuperable; no exponer archivo ni fingir subida |
+| CP-189 | Recordatorio diario con ticket ya vinculado o preferencia desactivada | No enviar nuevo recordatorio; avisos internos intactos |
+| CP-190 | Dos paquetes de precio diferente y media disponible | Aplicar importes provisionales exactos confirmados, no tarifa falsa |
+| CP-191 | Acceso revocado o enlace de alta reutilizado | Rechazar, no exponer datos; configuración nueva solo autorizada |
+
 Los precios usados en ejemplos no garantizan la tarifa vigente. Revisión privada de la primera fuente: 49 líneas de producto, 45 descripciones distintas, varias unidades y productos a peso. No se incluye el original.
 
 Estudio v0.19: siete PDF revisados, extracción local de estudio de 225 líneas de producto más cuatro servicios, siete sumatorios y 52 multiplicaciones explícitas correctas. Estos resultados no equivalen a ejecución de los casos CP ni a validación independiente de un lector de producción. Fotos/escaneos, descuentos, devoluciones, identidad de productos, concurrencia y seguridad no probados.

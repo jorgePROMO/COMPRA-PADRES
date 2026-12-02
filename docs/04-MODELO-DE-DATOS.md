@@ -96,3 +96,6 @@ Mantener las diez tablas lógicas de negocio aprobadas D-066. Las suscripciones 
 
 ## Preferencias push (v0.24, diseño propuesto)
 Requisito de configuración de tipos seleccionables. Propuesta de persistencia privada por instalación autorizada: flags cambios_precio, productos_nuevos, tickets_pendientes, compra_finalizada; control maestro derivado de flags o estado global según diseño; versión y fecha de actualización. Asociar a identificador técnico de instalación y suscripción sin datos de identidad personal. No compartir preferencias entre dispositivos ni confundirlas con la tabla interna CONFIGURACION; resolver ubicación junto con almacenamiento de suscripciones y acceso técnico. Validar en servidor antes de enviar; permiso del sistema es adicional y no se puede conceder desde la app sin intervención del usuario. Mantener eventos/avisos funcionales separados de entregas push. Valores iniciales, recuperación al reinstalar y cadencia pendientes.
+
+## Consolidación v0.25
+Doc 13 propone parámetros iniciales y puertas de aceptación; diez tablas lógicas aprobadas permanecen. Diccionario físico de columnas, IDs, estados, restricciones, versionado y almacenamiento técnico en fase 2 autorizada. No crear hojas todavía; no guardar credenciales en CONFIGURACION.

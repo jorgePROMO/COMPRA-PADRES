@@ -51,6 +51,9 @@ PWA instalable y capacidad Web Push son requisitos. No exigir tienda de aplicaci
 ## Configuración de notificaciones (aprobada v0.24)
 Permitir a los padres elegir qué notificaciones reciben. Tipos aprobados: cambios de precios, nuevos productos, ticket pendiente y compra finalizada desde el otro teléfono; no avisar cada incorporación o modificación de cantidad. Propuesta: configuración auxiliar con preferencias independientes por dispositivo, interruptores por tipo y control general, guardado automático; no introducir perfiles de usuario ni exponer parámetros técnicos. Las preferencias solo afectan a entregas push, nunca eliminan AVISOS ni cambian lista compartida. Comprobar permiso del sistema además de preferencia interna. Cadencia de recordatorios, defaults, agrupación, persistencia y controles de envío siguen pendientes. No confundir configuración visible de notificaciones con tabla CONFIGURACION interna ni almacenar secretos en ella.
 
+## Cierre documental (v0.25)
+Leer doc 13 como propuesta consolidada; no confundir parámetros propuestos con requisitos aprobados. Autorización expresa de fase 2 pendiente. Conformidad con configuración por instalación. No asumir Sheets transaccional ni propiedad Drive por cuenta de servicio; validar permisos, ruta única de escritura y pruebas ficticias antes de ingesta. No crear servicios, hojas, código ni contratar por aprobación de funcionalidades. Registrar decisión global y nueva fase en mismo commit cuando se autorice.
+
 ## Datos
 - Transcribir literalmente las denominaciones de ticket en el catálogo privado y conservar la fuente y fecha allí.
 - No inventar precios, cantidades, pesos, formatos, identificadores de comercio ni equivalencias.

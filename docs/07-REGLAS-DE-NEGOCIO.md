@@ -75,3 +75,6 @@ Presupuesto por piezas = número de piezas × peso medio documentado (kg/pieza) 
 
 ## Política de notificaciones (v0.24)
 Aprobados cuatro tipos: cambios de precio, nuevos productos, recordatorio de ticket pendiente y compra finalizada desde otro dispositivo. No avisar cada adición a lista ni cambio de cantidad. Permitir seleccionar tipos desde configuración. Propuesta: preferencias por dispositivo, no enviar aviso de cierre al dispositivo que lo inició, agrupar novedades tras validación y persistencia, cancelar recordatorios cuando se vincule el ticket, no emitir recordatorios por tickets históricos sin compra correspondiente, limitar cadencia y deduplicar. Desactivar push no resuelve ni elimina AVISOS, no afecta sincronización ni compras. No prometer entrega de notificaciones ya en tránsito cancelada instantáneamente. Defaults, horarios, agrupación y cadencia pendientes.
+
+## Propuesta de cierre v0.25
+Ver doc 13: parámetros de medias, habituales, precedencia provisional, avisos, cierre, asignación no inferida y excepciones. Pendiente aprobación conjunta; no sustituye reglas aprobadas hasta decisión expresa.

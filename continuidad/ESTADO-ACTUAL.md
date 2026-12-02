@@ -1,4 +1,4 @@
-# Estado actual del proyecto — v0.24
+# Estado actual del proyecto — v0.25
 
 Última actualización: 2026-12-02. Rama de referencia: main.
 **Fase 1: DOCUMENTACIÓN ABIERTA.** No iniciar código, infraestructura, Google Sheets, Vercel ni procesamiento operativo sin autorización expresa.
@@ -38,7 +38,7 @@ Consultar los documentos específicos antes de modificarlos y verificar el estad
 - Peso medio por pieza: fuentes fiables iniciales, afinado con peso y número real de piezas correspondientes cuando consten; no exigir pesaje individual ni datos adicionales; permitir piezas sin importe si falta peso fiable.
 - Organización lógica aprobada de diez tablas: PRODUCTOS, EQUIVALENCIAS, HISTORICO_PRECIOS, LISTA_ACTIVA, COMPRAS, DETALLE_COMPRAS, TICKETS, DETALLE_TICKETS, AVISOS y CONFIGURACION. Habituales derivados del histórico; acceso a hojas innecesario para padres. Almacenamiento físico concurrente pendiente.
 - PWA móvil instalable con soporte de notificaciones push aprobado; requiere compatibilidad y permiso explícito, sin bloquear funciones ni avisos internos si no se concede.
-- Política push aprobada: cambios de precio, nuevos productos, ticket pendiente, compra finalizada desde otro teléfono; no notificar ediciones de lista. Apartado CONFIGURACION para elegir tipos; preferencias por dispositivo y rueda dentada propuestas. Avisos internos independientes.
+- Política push aprobada: cambios de precio, nuevos productos, ticket pendiente, compra finalizada desde otro teléfono; no notificar ediciones de lista. Apartado CONFIGURACION para elegir tipos; preferencias por dispositivo y rueda dentada conformes según v0.25. Avisos internos independientes.
 - Continuidad entre conversaciones: mantener esta carpeta al día con cada avance.
 
 ## Trabajo realizado
@@ -67,7 +67,8 @@ Consultar los documentos específicos antes de modificarlos y verificar el estad
 - En v0.21: estrategia de peso medio por pieza (commit 7752b57); fuentes concretas no verificadas.
 - En v0.22: diez tablas lógicas aprobadas (commit a507fe7); arquitectura D-067 pendiente.
 - En v0.23: PWA y Web Push (commit 12488cb).
-- En v0.24: tipos push y configuración seleccionable aprobados D-070/D-071; preferencias por instalación y UI propuestas D-072. No implementación ni pruebas en dispositivos. Verificar main.
+- En v0.24: tipos push y configuración seleccionable (commit e2fb7b2).
+- En v0.25: conformidad con configuración D-072; preparado doc 13 de cierre con parámetros, arquitectura y puertas de aceptación D-073 a D-077. Pendiente aprobación conjunta y autorización de fase 2. No implementación ni pruebas de infraestructura. Verificar main.
 
 ## Pendientes / propuestas no aprobadas
 - Estudio de siete tickets completado; validar especificación del lector, clasificación de formatos y equivalencias, casos no observados (OCR, descuentos, devoluciones) y muestras independientes cuando se implemente.
@@ -80,7 +81,7 @@ Consultar los documentos específicos antes de modificarlos y verificar el estad
 - Cerrar requisitos, diseño y privacidad antes de aprobar cambio de fase. No hay app operativa ni pruebas de software ejecutadas.
 
 ## Próximo paso concreto
-Validar propuesta de arquitectura D-067, acceso inicial por dispositivo, almacenamiento y sincronización. Concretar destinatarios, preferencias por instalación, defaults, agrupación/cadencia de notificaciones D-069/D-072 y plan de pruebas en móviles. PWA, tipos push y configuración ya aprobados. Agrupar decisiones de precedencia de precios, ventanas de medias y habituales, conciliación y excepciones para cierre documental; comprobar parámetros técnicos con documentación vigente y planificar pruebas ficticias. Solicitar autorización expresa antes de fase 2. Diez tablas lógicas aprobadas; no volver a preguntar por su organización. No crear hojas ni servicios mientras siga fase 1.
+Solicitar aprobación conjunta doc 13 (D-073 a D-076) y autorización expresa cierre y fase 2 (D-077). Si autoriza, registrar aprobación y transición en main antes de crear hojas o ingestar tickets. Primero diseñar diccionario físico de columnas y validar permisos/serialización/idempotencia con datos ficticios; no asumir viabilidad Sheets, acceso Drive ni plan Vercel. No pedir más listas antiguas. Si no hay autorización, continuar solo documentación.
 
 ## Bloqueos
 Ninguno de acceso a GitHub detectado al inicio de esta sesión; las propuestas técnicas aún no están verificadas. No se han creado hojas, servicios ni despliegues. Si falta un ticket o acceso privado, pedir solo ese dato; no reconstruirlo ni exponer enlaces privados.

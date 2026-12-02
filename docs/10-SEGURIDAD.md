@@ -23,3 +23,6 @@ Propuesta: permiso explícito por instalación, suscripción asociada a acceso a
 
 ## Preferencias por instalación (v0.24, propuesta)
 Autorizar lectura/escritura de preferencias solo para instalación correspondiente; no exponer identificadores de suscripción ni claves. Revocar acceso y envíos al retirar autorización. Respetar preferencias vigentes y permisos del sistema; desactivar avisos push no elimina datos internos. Notificaciones genéricas por defecto, sin precios ni contenido privado. No añadir cuentas ni perfiles. Validar aislamiento entre dispositivos y fallos de guardado.
+
+## Puertas de seguridad v0.25
+Doc 13 propone alta única revocable, autorización servidor, CSRF, privacidad de caché, endpoints y uploads, permisos mínimos de Drive/Sheets, límites y recuperación. Pendiente aprobación y pruebas. No se han solicitado credenciales ni creado sesiones.

@@ -29,7 +29,8 @@
 - [x] Crear protocolo de continuidad entre conversaciones; mantenerlo actualizado durante todas las fases.
 - [ ] Validar equivalencias y decisiones pendientes.
 - [ ] Aprobar requisitos, datos, privacidad y experiencia.
-- [ ] Autorización explícita de cierre.
+- [x] Preparar propuesta consolidada de cierre, doc 13 (v0.25).
+- [ ] Aprobar propuesta consolidada D-073 a D-077 y autorización explícita de cierre/fase 2.
 
 ## Fase 2 — Base de datos (PENDIENTE)
 Organizar Drive, crear Sheets, ingestar tickets, validar datos y equivalencias.
