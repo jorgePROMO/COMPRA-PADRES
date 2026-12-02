@@ -141,3 +141,7 @@ Registro acumulativo. Añadir una entrada por avance sustantivo, no borrar el hi
 - Conformidad con configuración de notificaciones por instalación (D-072). Solicitud de continuar; no se presume autorización explícita fase 2.
 - Nuevo doc 13: arquitectura condicionada a pruebas, parámetros iniciales, interacción, precios, excepciones, push y puertas de aceptación. D-073 a D-076 propuestas; D-077 pendiente aprobación y autorización expresa. Consultadas referencias públicas Google/Vercel; no pruebas de servicios ni permisos reales.
 - CP-180 a CP-191 escenarios no ejecutados. Documentación, índice y continuidad actualizados. No crear código, hojas, ingesta, infraestructura ni costes. Siguiente: aprobación conjunta y cierre expreso antes de fase 2.
+
+## 2026-12-02 — v0.26 — Cierre fase 1, inicio fase 2
+- Autorización expresa del responsable: propuesta consolidada aprobada, fase documental cerrada y fase 2 autorizada. D-073 a D-077 aprobadas. G1 superada.
+- Fase 2 limitada a base de datos y comprobaciones; ingesta real tras G2. No infraestructura adicional ni fases posteriores sin autorización. Pendiente diccionario físico, creación privada y pruebas de permisos/concurrencia.

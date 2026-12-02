@@ -1,6 +1,6 @@
 # 13 — Propuesta consolidada de cierre documental (v0.25)
 
-2026-12-02. PROPUESTA pendiente de aprobación conjunta y autorización expresa de fase 2. Los requisitos aprobados prevalecen. No implementación ni pruebas de infraestructura.
+2026-12-02. APROBADA expresamente por el responsable; fase 1 cerrada y fase 2 autorizada en v0.26. Parámetros iniciales sujetos a validación. Los requisitos aprobados prevalecen. No implementación ni pruebas de infraestructura.
 
 ## Alcance
 PWA móvil, una lista compartida CASA/ABUELA, catálogo y alias progresivos, pendientes/carro, cantidades y ajustes, estimación por unidad/kg/pieza/paquete, precio provisional, cierre con elección de pendientes, histórico, subida y validación de tickets, vínculo posterior elegido, AVISOS con aceptación de altas/precios, habituales y cuatro tipos push configurables. Sin IA de ejecución, login cotidiano, pago online ni catálogo completo externo. Tres botones principales y accesos auxiliares AVISOS y CONFIGURACION. Conformidad con configuración anterior; no añadir más funciones por defecto.

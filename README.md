@@ -1,7 +1,7 @@
 # COMPRA-PADRES
 Aplicación familiar para gestionar la lista de la compra de Mercadona, con catálogo personalizado, equivalencias de productos y estimación del gasto.
 
-**Estado:** fase documental abierta (v0.25, 2026-12-02). No existe todavía una aplicación operativa.
+**Estado:** fase 1 cerrada; fase 2 — base de datos autorizada (v0.26, 2026-12-02). No existe todavía una aplicación operativa.
 
 ## Objetivo
 Que los usuarios puedan escribir los nombres que utilizan habitualmente, elegir un producto, indicar su cantidad y conocer el importe aproximado antes y durante la compra.
@@ -62,7 +62,7 @@ Diez tablas: PRODUCTOS, EQUIVALENCIAS, HISTORICO_PRECIOS, LISTA_ACTIVA, COMPRAS,
 La aplicación será una PWA móvil instalable con capacidad de recibir notificaciones push en dispositivos compatibles, con permiso del usuario. Mantener acceso cotidiano sin login y avisos internos aunque el permiso esté denegado. En iOS/iPadOS desde 16.4, Web Push requiere añadir la aplicación web a la pantalla de inicio y solicitar permiso mediante interacción del usuario. Propuesta: notificar novedades relevantes de AVISOS (precios y productos nuevos), agruparlas, evitar datos sensibles en pantalla bloqueada y no notificar cada edición de lista. Tipos aprobados v0.24: cambios de precio, nuevos productos, recordatorio de ticket pendiente y compra finalizada desde el otro dispositivo; no notificar incorporaciones individuales ni modificaciones de cantidad. Apartado CONFIGURACION para elegir tipos de notificación. Propuesta: acceso auxiliar mediante rueda dentada, preferencias independientes por instalación, interruptores individuales y generales, guardado automático, sin login. Cadencia, valores iniciales y almacenamiento técnico pendientes; no implica aprobar el resto de D-067 ni iniciar implementación.
 
 ## Propuesta consolidada de cierre (v0.25)
-Consultar [13 — Propuesta de cierre documental](docs/13-PROPUESTA-CIERRE-DOCUMENTAL.md): arquitectura condicionada a pruebas, parámetros iniciales, interacción, excepciones y puertas de aceptación. Conformidad con configuración de notificaciones registrada. Propuesta global D-073 a D-077 y autorización de fase 2 pendientes. No crear hojas, código, infraestructura ni ingesta operativa todavía.
+Consultar [13 — Propuesta de cierre documental](docs/13-PROPUESTA-CIERRE-DOCUMENTAL.md): arquitectura condicionada a pruebas, parámetros iniciales, interacción, excepciones y puertas de aceptación. Conformidad con configuración de notificaciones registrada. Aprobación expresa D-073 a D-077 recibida; fase 2 autorizada. Crear esquema privado y validar permisos, serialización e idempotencia con datos ficticios antes de ingesta real. No iniciar fases 3–5 ni contratar servicios sin autorización.
 
 ## Retomar el proyecto en otra conversación
 Empezar siempre por [continuidad/ESTADO-ACTUAL.md](continuidad/ESTADO-ACTUAL.md), [continuidad/REGISTRO-DE-SESIONES.md](continuidad/REGISTRO-DE-SESIONES.md) y [continuidad/MENSAJE-REANUDACION.md](continuidad/MENSAJE-REANUDACION.md). El responsable puede copiar el mensaje de reanudación a un chat nuevo; el agente debe leer la rama main vigente, no asumir que conserva la conversación anterior. Actualizar continuidad con cada cambio sustantivo.

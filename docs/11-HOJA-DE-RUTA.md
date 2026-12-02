@@ -1,6 +1,6 @@
 # 11 — Hoja de ruta
 
-## Fase 1 — Documentación (EN CURSO)
+## Fase 1 — Documentación (CERRADA, 2026-12-02)
 - [x] Definir objetivo y herramientas previstas.
 - [x] Revisar primera lista y ticket, detectar casos especiales.
 - [x] Crear repositorio y documentación inicial.
@@ -30,10 +30,10 @@
 - [ ] Validar equivalencias y decisiones pendientes.
 - [ ] Aprobar requisitos, datos, privacidad y experiencia.
 - [x] Preparar propuesta consolidada de cierre, doc 13 (v0.25).
-- [ ] Aprobar propuesta consolidada D-073 a D-077 y autorización explícita de cierre/fase 2.
+- [x] Aprobar propuesta consolidada D-073 a D-077 y autorización explícita de cierre/fase 2.
 
-## Fase 2 — Base de datos (PENDIENTE)
-Organizar Drive, crear Sheets, ingestar tickets, validar datos y equivalencias.
+## Fase 2 — Base de datos (EN CURSO)
+Organizar Drive sin mover/borrar originales, definir columnas, crear Sheets privado, validar permisos y concurrencia con datos ficticios. Ingestar tickets únicamente tras superar G2. Pruebas pendientes de fase 1 se trasladan a las fases correspondientes; no se consideran ejecutadas.
 
 ## Fase 3 — Diseño (PENDIENTE)
 Prototipo móvil, validar con usuarios, fijar diseño y reglas de interacción.

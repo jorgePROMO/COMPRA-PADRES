@@ -1,7 +1,7 @@
-# Estado actual del proyecto — v0.25
+# Estado actual del proyecto — v0.26
 
 Última actualización: 2026-12-02. Rama de referencia: main.
-**Fase 1: DOCUMENTACIÓN ABIERTA.** No iniciar código, infraestructura, Google Sheets, Vercel ni procesamiento operativo sin autorización expresa.
+**Fase 1: CERRADA. Fase 2: BASE DE DATOS EN CURSO.** Autorización expresa recibida. Diseñar y crear base privada, validar permisos y concurrencia con datos ficticios antes de ingesta real. No iniciar fases 3–5 ni añadir servicios/costes sin aprobación.
 
 ## Leer primero
 1. [AGENTS.md](../AGENTS.md)
@@ -68,7 +68,8 @@ Consultar los documentos específicos antes de modificarlos y verificar el estad
 - En v0.22: diez tablas lógicas aprobadas (commit a507fe7); arquitectura D-067 pendiente.
 - En v0.23: PWA y Web Push (commit 12488cb).
 - En v0.24: tipos push y configuración seleccionable (commit e2fb7b2).
-- En v0.25: conformidad con configuración D-072; preparado doc 13 de cierre con parámetros, arquitectura y puertas de aceptación D-073 a D-077. Pendiente aprobación conjunta y autorización de fase 2. No implementación ni pruebas de infraestructura. Verificar main.
+- En v0.25: propuesta consolidada (commit f615162).
+- En v0.26: aprobación expresa D-073 a D-077, cierre fase 1 e inicio fase 2. G1 superada por autorización; G2 pendiente de pruebas. No se ha creado base todavía al registrar transición.
 
 ## Pendientes / propuestas no aprobadas
 - Estudio de siete tickets completado; validar especificación del lector, clasificación de formatos y equivalencias, casos no observados (OCR, descuentos, devoluciones) y muestras independientes cuando se implemente.
@@ -81,7 +82,7 @@ Consultar los documentos específicos antes de modificarlos y verificar el estad
 - Cerrar requisitos, diseño y privacidad antes de aprobar cambio de fase. No hay app operativa ni pruebas de software ejecutadas.
 
 ## Próximo paso concreto
-Solicitar aprobación conjunta doc 13 (D-073 a D-076) y autorización expresa cierre y fase 2 (D-077). Si autoriza, registrar aprobación y transición en main antes de crear hojas o ingestar tickets. Primero diseñar diccionario físico de columnas y validar permisos/serialización/idempotencia con datos ficticios; no asumir viabilidad Sheets, acceso Drive ni plan Vercel. No pedir más listas antiguas. Si no hay autorización, continuar solo documentación.
+Crear diccionario físico de diez tablas y base privada de Google Sheets en carpeta compartida del proyecto. Validar permisos de lectura/escritura y pruebas ficticias de serialización, idempotencia y cierre; no ingestar tickets reales hasta superar G2. Si herramientas no permiten probar la ruta de escritura concurrente, registrar bloqueo sin simular éxito. No solicitar más listas antiguas.
 
 ## Bloqueos
 Ninguno de acceso a GitHub detectado al inicio de esta sesión; las propuestas técnicas aún no están verificadas. No se han creado hojas, servicios ni despliegues. Si falta un ticket o acceso privado, pedir solo ese dato; no reconstruirlo ni exponer enlaces privados.
