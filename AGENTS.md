@@ -27,6 +27,9 @@ Al aceptar un cambio de precio vigente y comparable, actualizar referencia y rec
 ## Precio provisional en tienda (aprobado v0.15)
 Permitir editar voluntariamente el precio en el desplegable del producto durante la compra. Confirmar y recalcular estimación de esa compra en ambos móviles, sin alterar catálogo ni compras anteriores. Respetar base de venta (unidad/kg/paquete); no confundir importe total con tarifa. No tratar precio manual como observación validada de ticket. El precio definitivo de referencia existente solo cambia por alerta de ticket validado y aceptación explícita. Propuesta: conservar provisional explícito frente a cambios de catálogo en esa compra, mostrar su procedencia y permitir restaurar referencia; confirmar precedencia y alcance exacto antes de implementar. Los provisionales no se trasladan automáticamente a la siguiente compra.
 
+## Edición de carro (aprobada v0.16)
+Permitir editar cantidades por destino en EN EL CARRO con el mismo desplegable que en pendientes. Confirmar cambios explícitos de cantidades o reparto. Si se retiran unidades, elegir si no se compran o si vuelven a pendientes con destino y modalidad conservados; devolver no aumenta cantidad total, eliminar reduce presupuesto (si el resto no cambia). No confundir reasignación explícita de destino con devolución física ni duplicar unidades. Recalcular estimaciones y sincronizar ambos móviles sin alterar catálogo ni históricos cerrados. Diseño de transiciones mixtas, control concurrente y tratamiento de diferencia en recogida inicial pendientes.
+
 ## Datos
 - Transcribir literalmente las denominaciones de ticket en el catálogo privado y conservar la fuente y fecha allí.
 - No inventar precios, cantidades, pesos, formatos, identificadores de comercio ni equivalencias.

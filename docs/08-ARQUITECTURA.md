@@ -46,3 +46,6 @@ Propuesta: tras aceptación confirmada, publicar referencia y versión de catál
 
 ## Ajuste provisional de precio (v0.15)
 Propuesta: operación autorizada sobre compra activa y referencia/modalidad, con versión y validación de precio/base; recalcular presupuesto y sincronizar desde servidor. Almacenar ajuste separado de catálogo e histórico de observaciones; no permitir modificación de referencia por esta ruta. Resolver concurrencia con cierre, edición y aceptación de alertas, y precedencia de provisional frente a catálogo. No requiere IA ni infraestructura adicional necesariamente.
+
+## Edición de carro (v0.16)
+Propuesta: confirmar operación de cantidades/reparto y traslado o descarte desde EN EL CARRO en servidor, con control de versión e idempotencia. Garantizar coherencia de cantidades, estados, destinos y estimaciones en ambos móviles, incluso ante cambios concurrentes. No usar mera diferencia de cantidades por destino como retirada física cuando hay reasignación explícita. Requisito aprobado; mecanismo por validar.

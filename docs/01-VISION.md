@@ -37,3 +37,6 @@ Aceptar un cambio de precio actualiza automáticamente presupuesto de lista acti
 
 ## Precio provisional en tienda (aprobado v0.15)
 Durante la compra, permitir introducir voluntariamente precio de estantería en el desplegable del producto. Recalcular estimación de esa compra, sin modificar catálogo general; verificar posteriormente con ticket y gestionar cambios definitivos por avisos y aceptación.
+
+## Edición de productos recogidos (aprobada v0.16)
+Durante compra abierta, permitir modificar cantidades y reparto desde EN EL CARRO mediante desplegables; si se retira producto, decidir devolución a pendientes o eliminación de esa compra. Recalcular presupuesto y sincronizar ambos móviles.

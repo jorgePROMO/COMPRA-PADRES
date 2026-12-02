@@ -90,3 +90,8 @@ Registro acumulativo. Añadir una entrada por avance sustantivo, no borrar el hi
 - Aprobado D-054: edición opcional de precio en desplegable durante compra; afecta solo a estimación de esa compra, no al catálogo. Ticket validado y aceptación de alerta para cambio definitivo.
 - Propuestas D-055: etiqueta, reversión, base, precedencia, alcance y no trasladar ajuste temporal a otra compra. No se modifica gasto real ni histórico.
 - Documentación, pruebas y continuidad actualizadas. No implementación. Siguiente: validar diferencia de cantidades durante recogida y devolución; revisar promociones/lector con tickets adicionales.
+
+## 2026-12-02 — v0.16 — Edición de cantidades desde carro
+- Aprobado D-056: editar cantidades y destinos desde EN EL CARRO mediante desplegable; al retirar unidades, elegir devolver a pendientes o no comprarlas. Recalcular importes, sincronizar y conservar destinos/modalidades.
+- Propuestas D-057: distinguir reasignaciones y retiradas físicas, aumentos de pendientes y extras; cancelación y control de concurrencia. La reducción en primera recogida D-027 sigue pendiente de confirmación específica.
+- Documentación, pruebas y continuidad actualizadas. No implementación. Siguiente: validar diferencia no recogida inicialmente y consolidar requisitos antes de analizar nuevas muestras.

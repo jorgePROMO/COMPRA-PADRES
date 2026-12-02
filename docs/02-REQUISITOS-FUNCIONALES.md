@@ -31,7 +31,7 @@ Estado: borrador. R = requisito expresado; P = propuesta pendiente.
 
 | RF-24 | R | Al seleccionar un producto para recogerlo, poder aumentar o disminuir la cantidad efectivamente recogida de CASA y ABUELA, incluida asignación nueva a un destino con cero. Confirmar las cantidades elegidas, no las originalmente previstas. Recalcular importes y sincronizar el resultado. |
 | RF-25 | R/P | R: controles de cantidades y confirmación desplegables dentro de fila compacta; P: panel precargado con cantidades pendientes por destino y controles +/− independientes; permitir cancelar sin cambios. Para cantidades inferiores, elegir si descartar el resto (no se compra) o mantenerlo pendiente si se recogerá después; cero recogido no genera línea en el carro. |
-| RF-26 | P | Editar cantidades ya recogidas desde EN EL CARRO y, en granel, ajustar kg o piezas respetando la modalidad y el precio de referencia. |
+| RF-26 | R | Editar cantidades ya recogidas desde EN EL CARRO mediante desplegable por CASA/ABUELA; respetar modalidad de venta y precio aplicable, confirmar y sincronizar. |
 
 | RF-27 | R | Por defecto mostrar nombre, precio unitario si consta y cantidad prevista, con controles de recogida ocultos. Pulsar fila despliega las cantidades por destino y confirmación; colapsar sin perder datos confirmados. |
 | RF-28 | R | Durante la compra, ofrecer + AÑADIR PRODUCTO; buscar catálogo y añadir un producto no previsto con destino/cantidad. Si no existe, permitir escribir nombre libre y conservarlo para identificarlo tras el ticket. |
@@ -74,5 +74,8 @@ Estado: borrador. R = requisito expresado; P = propuesta pendiente.
 | RF-57 | R | Permitir introducir voluntariamente precio provisional en tienda desde desplegable de producto; confirmarlo, recalcular presupuesto de esa compra y sincronizar ambos móviles, sin alterar referencia del catálogo. |
 | RF-58 | R | Diferenciar precio de catálogo, provisional de compra y real observado en ticket. Verificar con ticket y generar alerta comparable si difiere de referencia aceptada; publicar cambio definitivo solo al aceptar. |
 | RF-59 | P | Mostrar base de precio y etiqueta de provisional; permitir restaurar referencia, validar entrada, resolver precedencia frente a cambios de catálogo y alcance por producto/destino. No arrastrar provisional a siguiente compra. |
+
+| RF-60 | R | En EN EL CARRO, aumentar/reducir cantidades y corregir reparto CASA/ABUELA; elegir si las unidades retiradas se eliminan de la compra o se devuelven a pendientes. Conservar destino/modalidad al devolver y recalcular presupuesto. |
+| RF-61 | P | Definir confirmación de transiciones mixtas (reasignación frente a retirada física, nuevas cantidades frente a pendientes existentes), consistencia concurrente y cancelación sin cambios. |
 
 No hay compra, pago ni pedido en línea. Las funciones P requieren validación.

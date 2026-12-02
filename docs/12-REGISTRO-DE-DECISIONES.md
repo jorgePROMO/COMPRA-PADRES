@@ -72,4 +72,7 @@ Fecha de arranque documental: 2026-12-02. Estados: APROBADA (expresada por respo
 | D-054 | APROBADA | Permitir introducir voluntariamente precio de estantería en desplegable durante compra; afecta solo al presupuesto de esa compra, se sincroniza y no cambia catálogo. Verificar con ticket y exigir aceptación de aviso para cambio definitivo. |
 | D-055 | PROPUESTA | Etiquetar provisional, restaurar referencia, validar precio/base, conservar ajuste explícito frente a cambios de catálogo, definir alcance por producto/destino y no trasladarlo a nueva compra. |
 
+| D-056 | APROBADA | Editar cantidades y reparto CASA/ABUELA desde EN EL CARRO con desplegables. Al retirar unidades elegir devolver a pendientes o no comprarlas; recalcular importes y sincronizar ambos móviles. |
+| D-057 | PROPUESTA | Distinguir reasignación de destino, retirada física, recogida de pendientes y extras; definir confirmación de operaciones mixtas, cancelación y concurrencia. D-027 sobre reducción en primera recogida sigue pendiente. |
+
 El registro se actualiza al recibir instrucciones explícitas; no interpretar el silencio como aprobación.

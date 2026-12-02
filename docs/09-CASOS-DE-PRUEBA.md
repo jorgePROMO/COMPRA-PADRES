@@ -138,4 +138,12 @@ Escenarios documentales de aceptación futura. No ejecutados contra una aplicaci
 | CP-120 | Iniciar siguiente compra tras cierre con provisional | No arrastrar precio temporal; usar referencia aceptada (propuesta) |
 | CP-121 | Aceptar alerta de catálogo mientras hay ajuste provisional | Resolver precedencia explícita sin perder ajuste ni alterar histórico (propuesta) |
 
+| CP-122 | Editar desde carro 3 CASA y 1 ABUELA, retirar 2 CASA y descartar | Carro 1 CASA y 1 ABUELA; total de estos artículos 2,20 EUR a 1,10 EUR/ud. |
+| CP-123 | Mismo ejemplo, devolver 2 CASA a pendientes | Carro 2,20 EUR, pendientes 2,20 EUR CASA; total 4,40 EUR; sin duplicados |
+| CP-124 | Cambiar reparto de una unidad del carro de CASA a ABUELA | Mantener cantidad total, recalcular subtotales sin crear pendiente por mera reasignación |
+| CP-125 | Retirar todas las unidades del carro | No mostrar fila vacía; conservar pendientes si se elige devolver |
+| CP-126 | Aumentar cantidad recogida desde carro | Actualizar presupuesto y destinos; distinguir pendientes existentes de extras (detalle propuesto) |
+| CP-127 | Ambos móviles editan el mismo producto simultáneamente | Evitar pérdida/duplicación; control de conflicto propuesto |
+| CP-128 | Cancelar edición sin confirmar | Mantener estado, cantidades y presupuesto (propuesta) |
+
 Los precios usados en ejemplos no garantizan la tarifa vigente. Revisión privada de la primera fuente: 49 líneas de producto, 45 descripciones distintas, varias unidades y productos a peso. No se incluye el original.
