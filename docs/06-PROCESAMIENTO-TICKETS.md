@@ -39,3 +39,6 @@ Después de validar ticket, identificar líneas respecto a catálogo y, cuando s
 
 ## Efecto de aceptación de cambios (v0.14)
 La aceptación explícita de alerta válida actualiza referencia y recalcula automáticamente presupuesto activo y subtotales de ambos destinos. No lo hace la mera recepción o lectura del ticket. Importes reales observados e histórico cerrado permanecen independientes.
+
+## Conciliar precio provisional de tienda (v0.15)
+El precio introducido manualmente sirve para estimar la compra concreta; no constituye observación verificada ni sustituye referencia del catálogo. Al validar ticket, registrar precio real y comparar contra referencia aceptada del catálogo (no solo contra provisional). Si difiere y es comparable, generar aviso de cambio conforme D-046, aunque coincida con provisional. El ticket no obliga a modificar referencia ni reescribir estimación histórica. Diferencias de formato/base o lectura dudosa requieren revisión.

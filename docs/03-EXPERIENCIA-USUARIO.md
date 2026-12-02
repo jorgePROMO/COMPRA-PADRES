@@ -59,3 +59,6 @@ Aprobado: un apartado AVISOS para cambios de precios y nuevos productos. Conserv
 
 ## Actualización automática del presupuesto (v0.14)
 Al aceptar aviso de precio, actualizar referencias del catálogo y habituales, lista activa (incluidos pendientes), total y subtotales por destino en ambos móviles. No exigir borrar ni reincorporar productos. Compras anteriores intactas. Propuesta: aviso breve de actualización confirmada y concretar estimaciones de artículos ya en carro.
+
+## Precio de estantería (v0.15)
+Aprobado: campo opcional en desplegable de producto, oculto al cerrar fila; mostrar referencia de catálogo y permitir introducir precio visto en tienda, con unidad/base correspondiente. Al confirmar, recalcular estimación de esa compra en ambos móviles; nunca publicar ese precio en catálogo. Propuesta: etiqueta Precio provisional, acción Usar precio del catálogo para revertir, controles de entrada decimal y subtotal, advertencia si base no comparable. Al subir ticket se registra precio observado y, si difiere de referencia aceptada, se tramita aviso habitual. No exigir que los padres lo introduzcan para recoger productos. Diseño detallado y precedencia pendientes.

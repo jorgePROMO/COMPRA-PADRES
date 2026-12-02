@@ -67,6 +67,9 @@ Fecha de arranque documental: 2026-12-02. Estados: APROBADA (expresada por respo
 | D-051 | PROPUESTA | Campana con contador conjunto, clasificación de avisos, candidatos de alias a referencias existentes, precio inicial válido al aceptar alta, revisión de ambigüedades e idempotencia. |
 
 | D-052 | APROBADA | Al aceptar cambio de precio, recalcular automáticamente presupuesto de lista activa y subtotales CASA/ABUELA en ambos móviles, conservar cantidades/destinos y compras finalizadas. |
-| D-053 | PROPUESTA | Aplicar nueva referencia también a estimaciones de unidades ya recogidas mientras la compra siga abierta, distinguir precios reales conocidos y resolver precio de estantería y sincronización consistente. |
+| D-053 | PROPUESTA | Aplicar nueva referencia también a estimaciones de unidades ya recogidas mientras la compra siga abierta, distinguir precios reales conocidos y resolver precedencia de precio de estantería (edición aprobada en D-054) y sincronización consistente. |
+
+| D-054 | APROBADA | Permitir introducir voluntariamente precio de estantería en desplegable durante compra; afecta solo al presupuesto de esa compra, se sincroniza y no cambia catálogo. Verificar con ticket y exigir aceptación de aviso para cambio definitivo. |
+| D-055 | PROPUESTA | Etiquetar provisional, restaurar referencia, validar precio/base, conservar ajuste explícito frente a cambios de catálogo, definir alcance por producto/destino y no trasladarlo a nueva compra. |
 
 El registro se actualiza al recibir instrucciones explícitas; no interpretar el silencio como aprobación.

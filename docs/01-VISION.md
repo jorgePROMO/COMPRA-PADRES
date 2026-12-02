@@ -34,3 +34,6 @@ El apartado AVISOS centraliza cambios de precios y nuevos productos pendientes d
 
 ## Presupuesto activo (aprobado v0.14)
 Aceptar un cambio de precio actualiza automáticamente presupuesto de lista activa y subtotales CASA/ABUELA en ambos móviles. Las compras finalizadas y precios reales observados permanecen intactos.
+
+## Precio provisional en tienda (aprobado v0.15)
+Durante la compra, permitir introducir voluntariamente precio de estantería en el desplegable del producto. Recalcular estimación de esa compra, sin modificar catálogo general; verificar posteriormente con ticket y gestionar cambios definitivos por avisos y aceptación.

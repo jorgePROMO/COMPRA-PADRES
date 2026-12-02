@@ -85,3 +85,8 @@ Registro acumulativo. Añadir una entrada por avance sustantivo, no borrar el hi
 - Aprobado D-052: aceptar variación de precio recalcula automáticamente presupuesto de lista activa y subtotales por destino en ambos móviles, sin reincorporar productos ni alterar compras finalizadas.
 - Propuesta D-053: resolver estimaciones de unidades en carro mientras compra abierta, precios de estantería y consistencia concurrente; distinguir importes reales de estimados.
 - Documentos, pruebas y continuidad actualizados. Ninguna implementación. Siguiente: promociones y diferencias de cantidad durante recogida/devolución; estudiar tickets adicionales cuando se aporten.
+
+## 2026-12-02 — v0.15 — Precio provisional en tienda
+- Aprobado D-054: edición opcional de precio en desplegable durante compra; afecta solo a estimación de esa compra, no al catálogo. Ticket validado y aceptación de alerta para cambio definitivo.
+- Propuestas D-055: etiqueta, reversión, base, precedencia, alcance y no trasladar ajuste temporal a otra compra. No se modifica gasto real ni histórico.
+- Documentación, pruebas y continuidad actualizadas. No implementación. Siguiente: validar diferencia de cantidades durante recogida y devolución; revisar promociones/lector con tickets adicionales.

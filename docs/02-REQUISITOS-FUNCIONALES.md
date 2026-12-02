@@ -71,4 +71,8 @@ Estado: borrador. R = requisito expresado; P = propuesta pendiente.
 | RF-55 | R | Aceptar un cambio de precio recalcula automáticamente presupuesto de lista activa y subtotales CASA/ABUELA en ambos móviles; mantener cantidades, destinos y estados, no alterar compras cerradas ni importes de ticket. |
 | RF-56 | P | Aplicar también nueva referencia a estimaciones de productos ya en el carro durante compra abierta, distinguiendo importes reales conocidos y estimados; definir política exacta. |
 
+| RF-57 | R | Permitir introducir voluntariamente precio provisional en tienda desde desplegable de producto; confirmarlo, recalcular presupuesto de esa compra y sincronizar ambos móviles, sin alterar referencia del catálogo. |
+| RF-58 | R | Diferenciar precio de catálogo, provisional de compra y real observado en ticket. Verificar con ticket y generar alerta comparable si difiere de referencia aceptada; publicar cambio definitivo solo al aceptar. |
+| RF-59 | P | Mostrar base de precio y etiqueta de provisional; permitir restaurar referencia, validar entrada, resolver precedencia frente a cambios de catálogo y alcance por producto/destino. No arrastrar provisional a siguiente compra. |
+
 No hay compra, pago ni pedido en línea. Las funciones P requieren validación.

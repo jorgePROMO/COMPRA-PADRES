@@ -130,4 +130,12 @@ Escenarios documentales de aceptación futura. No ejecutados contra una aplicaci
 | CP-113 | Ticket leído pero alerta aún no aceptada | Presupuesto sigue usando referencia aceptada anterior |
 | CP-114 | Aceptación durante cierre o edición simultánea | No perder cambios ni modificar compras cerradas; consistencia de versiones (propuesta técnica) |
 
+| CP-115 | Introducir precio provisional 1,20 para 4 envases con referencia 1,10 | Estimado de esa compra 4,80 EUR; referencia de catálogo sigue 1,10 (datos ficticios) |
+| CP-116 | No introducir precio en tienda | Usar referencia aceptada o precio pendiente; no impedir recogida |
+| CP-117 | A confirma precio provisional mientras B consulta lista | Ambos ven estimación actualizada; catálogo intacto |
+| CP-118 | Ticket validado coincide con provisional y difiere de referencia | Registrar gasto real y generar alerta frente al precio aceptado; no publicar sin aceptación |
+| CP-119 | Precio provisional con modalidad kg | Validar base y calcular con peso; no confundir precio/kg con importe de línea |
+| CP-120 | Iniciar siguiente compra tras cierre con provisional | No arrastrar precio temporal; usar referencia aceptada (propuesta) |
+| CP-121 | Aceptar alerta de catálogo mientras hay ajuste provisional | Resolver precedencia explícita sin perder ajuste ni alterar histórico (propuesta) |
+
 Los precios usados en ejemplos no garantizan la tarifa vigente. Revisión privada de la primera fuente: 49 líneas de producto, 45 descripciones distintas, varias unidades y productos a peso. No se incluye el original.

@@ -43,3 +43,6 @@ Propuesta: lectura conjunta de avisos pendientes de precios y altas/alias; opera
 
 ## Sincronización de precio y presupuesto (v0.14)
 Propuesta: tras aceptación confirmada, publicar referencia y versión de catálogo coherentes; derivar o recalcular estimaciones activas en servidor y actualizar ambos clientes. Evitar nuevo precio con total antiguo; manejar concurrencia con cierre, edición y alertas. No modificar snapshots cerrados ni precios observados. Requisito aprobado, mecanismo por validar.
+
+## Ajuste provisional de precio (v0.15)
+Propuesta: operación autorizada sobre compra activa y referencia/modalidad, con versión y validación de precio/base; recalcular presupuesto y sincronizar desde servidor. Almacenar ajuste separado de catálogo e histórico de observaciones; no permitir modificación de referencia por esta ruta. Resolver concurrencia con cierre, edición y aceptación de alertas, y precedencia de provisional frente a catálogo. No requiere IA ni infraestructura adicional necesariamente.

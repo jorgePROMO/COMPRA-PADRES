@@ -24,6 +24,9 @@ Centralizar cambios de precio y productos nuevos en AVISOS. Mostrar literal de t
 ## Recálculo de presupuesto aprobado (v0.14)
 Al aceptar un cambio de precio vigente y comparable, actualizar referencia y recalcular automáticamente el presupuesto estimado de la compra activa, incluidas las cantidades pendientes de ambos destinos, sin exigir nueva incorporación ni confirmación adicional. Sincronizar ambos móviles; conservar cantidades, destinos y estados de recogida. No recalcular compras cerradas ni alterar importes reales de tickets. Propuesta: usar nueva referencia también para estimaciones de unidades ya recogidas mientras la compra siga abierta, salvo precio real conocido; resolver este detalle antes de implementar.
 
+## Precio provisional en tienda (aprobado v0.15)
+Permitir editar voluntariamente el precio en el desplegable del producto durante la compra. Confirmar y recalcular estimación de esa compra en ambos móviles, sin alterar catálogo ni compras anteriores. Respetar base de venta (unidad/kg/paquete); no confundir importe total con tarifa. No tratar precio manual como observación validada de ticket. El precio definitivo de referencia existente solo cambia por alerta de ticket validado y aceptación explícita. Propuesta: conservar provisional explícito frente a cambios de catálogo en esa compra, mostrar su procedencia y permitir restaurar referencia; confirmar precedencia y alcance exacto antes de implementar. Los provisionales no se trasladan automáticamente a la siguiente compra.
+
 ## Datos
 - Transcribir literalmente las denominaciones de ticket en el catálogo privado y conservar la fuente y fecha allí.
 - No inventar precios, cantidades, pesos, formatos, identificadores de comercio ni equivalencias.
