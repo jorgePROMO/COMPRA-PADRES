@@ -68,3 +68,9 @@ Registro acumulativo. Añadir una entrada por avance sustantivo, no borrar el hi
 - Aprobado incorporar productos habituales a HACER LA COMPRA, basados en frecuencia de compras anteriores sin IA ni configurar favoritos, incorporación voluntaria al destino activo (D-044).
 - Propuestas D-045: conteo por compra distinta, recencia, lista corta, evitar duplicados e incluir solo productos comprados e identificados; ventana/umbral y presentación pendientes.
 - Actualizadas documentación, pruebas y continuidad. No se ha iniciado desarrollo ni infraestructura. Siguiente: cerrar reglas de pendientes al finalizar y apertura de siguiente compra; después excepciones, conciliación y muestras adicionales.
+
+## 2026-12-02 — v0.12 — Alertas de precios y pendientes al finalizar
+- Aprobado D-046: detectar diferencias de precio comparable en ticket validado, mostrar anterior/nuevo y actualizar referencia solo cuando los padres aceptan. Registro observado real separado del aceptado, histórico intacto.
+- Aprobado D-036: al finalizar elegir conservar pendientes para siguiente compra o eliminarlos, sin contarlos como comprados.
+- Propuestas D-047 y pendientes D-048: campana sin cuarto apartado principal, aceptar todos, alertas obsoletas/duplicadas, concurrencia, promociones, alta inicial y efecto en lista activa. Ejemplos ficticios.
+- Documentación, pruebas y continuidad actualizadas. No implementación ni infraestructura. Siguiente: conciliación de nombres libres con ticket y revisión de casos restantes; estudiar nuevas muestras cuando se aporten.

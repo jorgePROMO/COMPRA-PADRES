@@ -72,8 +72,8 @@ Escenarios documentales de aceptación futura. No ejecutados contra una aplicaci
 | CP-62 | Comprobar arquitectura de ingesta | Sin llamadas LLM ni agentes IA en ejecución; validar reglas con tickets de muestra |
 
 | CP-63 | Finalizar con todos los productos recogidos | Archivar una sola compra y abrir nueva lista vacía (propuesta) |
-| CP-64 | Finalizar con pendientes y elegir conservar | Trasladar solo pendientes a nueva lista con cantidades/destinos; excluirlos de compra cerrada (propuesta) |
-| CP-65 | Finalizar con pendientes y elegir descartar | No trasladar ni contabilizar pendientes como comprados (propuesta) |
+| CP-64 | Finalizar con pendientes y elegir conservar | Trasladar solo pendientes a nueva lista con cantidades/destinos; excluirlos de adquiridos de compra cerrada |
+| CP-65 | Finalizar con pendientes y elegir descartar | No trasladar ni contabilizar pendientes como comprados |
 | CP-66 | Ambos móviles intentan finalizar simultáneamente | Una sola compra cerrada y una nueva activa; no duplicar ni perder cambios (propuesta) |
 | CP-67 | Adjuntar ticket de compra anterior después de empezar otra | Analizar primero; elegir y confirmar compra realizada anterior; no alterar lista activa |
 | CP-68 | Ticket falla lectura | Original privado conservado, revisión pendiente, sin actualizar precios dudosos ni bloquear nueva lista (propuesta) |
@@ -103,5 +103,15 @@ Escenarios documentales de aceptación futura. No ejecutados contra una aplicaci
 | CP-89 | Abrir habituales sin pulsar ningún producto | Lista compartida no cambia |
 | CP-90 | Catálogo cambia precio de un habitual | Mostrar precio de referencia actual; histórico no se modifica |
 | CP-91 | Historial vacío o escaso | Estado vacío o sección oculta, buscador disponible (propuesta) |
+
+| CP-92 | Ticket validado registra 1,20 EUR frente a 1,10 aceptado (ejemplo ficticio) | Alerta anterior/nuevo; catálogo permanece 1,10 hasta aceptar; ticket registra 1,20 |
+| CP-93 | Aceptar alerta vigente | Precio de referencia pasa a 1,20; ambos móviles sincronizados; no altera histórico |
+| CP-94 | Observación igual a referencia aceptada | No generar nueva alerta de cambio |
+| CP-95 | Mango pesa más pero conserva EUR/kg | No generar alerta por cambio de importe total debido al peso |
+| CP-96 | Ticket antiguo o duplicado | No retroceder referencia ni duplicar alertas (propuesta técnica) |
+| CP-97 | Precio observado más reciente sustituye alerta previa | Impedir aceptar alerta obsoleta; revisar propuesta vigente (propuesta) |
+| CP-98 | Aceptar todos | Validar cada alerta vigente, informar resultado y mantener las no válidas sin actualización (propuesta) |
+| CP-99 | Cerrar compra sin pendientes | No preguntar qué hacer con pendientes; histórico conserva recogidos |
+| CP-100 | Reingestar ticket o ambos móviles aceptan misma alerta | No duplicar observaciones ni aplicar dos veces el cambio (propuesta técnica) |
 
 Los precios usados en ejemplos no garantizan la tarifa vigente. Revisión privada de la primera fuente: 49 líneas de producto, 45 descripciones distintas, varias unidades y productos a peso. No se incluye el original.

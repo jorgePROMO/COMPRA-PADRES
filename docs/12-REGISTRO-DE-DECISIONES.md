@@ -44,7 +44,7 @@ Fecha de arranque documental: 2026-12-02. Estados: APROBADA (expresada por respo
 | D-034 | PROPUESTA | PDF/foto, extracción texto u OCR convencional, parser determinista, validación, almacenamiento privado y revisión de excepciones; asociar ticket a compra, sin inferir destino. |
 | D-035 | PENDIENTE | Política de cierre/histórico, obligación temporal de adjuntar ticket, resolución de diferencias, revisión de imprevistos y elección técnica del lector tras muestras. |
 
-| D-036 | PROPUESTA | FINALIZAR COMPRA desde EN EL CARRO; confirmar si pendientes se trasladan o descartan; crear siguiente lista al archivar lo recogido. |
+| D-036 | APROBADA | Al finalizar compra, elegir conservar pendientes para la próxima compra o eliminarlos; archivar lo adquirido sin contabilizar pendientes. Detalles técnicos de apertura/cierre siguen pendientes. |
 | D-037 | APROBADA | Histórico privado de compras por fecha, consultar productos adquiridos y gastos, importes estimados y total real cuando verificado. Los filtros y sumas concretas quedan como propuesta D-043. |
 | D-038 | SUSTITUIDA | Propuesta anterior de adjuntar desde compra/histórico; sustituida por D-040. La recuperación de fallos y no bloquear nueva compra sigue como propuesta D-041. |
 | D-039 | PROPUESTA | Conciliar estimación con total de caja, separar diferencia e importes sin asignar; desglose real CASA/ABUELA únicamente cuando hay evidencia suficiente. |
@@ -57,5 +57,9 @@ Fecha de arranque documental: 2026-12-02. Estados: APROBADA (expresada por respo
 
 | D-044 | APROBADA | Mostrar productos habituales automáticamente dentro de HACER LA COMPRA, según frecuencia de compras anteriores, sin IA ni configurar favoritos; incorporación voluntaria al destino activo. |
 | D-045 | PROPUESTA | Ranking por compras distintas y recencia, deduplicación compra/ticket, lista corta desplegable, ventana temporal y umbral por definir; no contar no comprados ni referencias ambiguas. |
+
+| D-046 | APROBADA | Detectar cambios de precio comparable en tickets validados y ofrecer apartado de alertas mostrando precio anterior y nuevo. Actualizar precio de referencia solo al aceptar explícitamente; sincronizar catálogo, preservar precios reales e históricos. |
+| D-047 | PROPUESTA | Campana en cabecera manteniendo tres apartados principales; diferencias absoluta/porcentual, aceptación individual y conjunta, gestión de alertas obsoletas, duplicados y concurrencia. |
+| D-048 | PENDIENTE | Política de primera alta, promociones/formatos variables, momento de generar alerta respecto al vínculo del ticket y recálculo de lista activa tras aceptar. |
 
 El registro se actualiza al recibir instrucciones explícitas; no interpretar el silencio como aprobación.

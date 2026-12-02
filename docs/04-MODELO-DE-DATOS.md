@@ -11,7 +11,7 @@ Diseño lógico propuesto, todavía no se ha creado la hoja. Google Sheets priva
 | formato | Envase, presentación o variedad si se conoce |
 | categoria | Agrupación opcional |
 | tipo_venta | UNIDAD / KG / PAQUETE_VARIABLE / PENDIENTE |
-| precio_actual | Último precio utilizable, vacío si desconocido |
+| precio_actual | Precio de referencia aceptado para estimaciones; vacío si desconocido. No sustituir por observación nueva sin aceptación si existe diferencia. |
 | base_precio | EUR_UD / EUR_KG / EUR_PAQUETE_ESTIMADO / DESCONOCIDA |
 | fecha_precio | Fecha de observación |
 | peso_medio_pieza_kg | Peso medio documentado por pieza de granel; vacío si no hay evidencia |
@@ -45,3 +45,6 @@ Separar recepción/lectura de la vinculación. Propuesta: TICKETS incluye ticket
 
 ## Productos habituales (propuesta lógica v0.11)
 Derivar estadísticas de compras realizadas del detalle histórico y tickets validados vinculados, conciliados por producto_id. Propuesta: producto_id, numero_compras_distintas, ultima_compra, ventana de cálculo; utilizar destino solo si se decide ranking por destino y existen asignaciones fiables. No contabilizar dos veces una compra por existir en histórico y ticket, ni contar varias líneas o destinos del mismo producto como compras distintas. Excluir no comprados y referencias ambiguas hasta identificar. No crear tablas de usuarios ni favoritos; agregación calculada o caché reconstruible según diseño. No cambiar precios históricos; sugerencia usa último precio utilizable del catálogo.
+
+## Alertas de precios (propuesta lógica v0.12)
+Separar precio_actual aceptado, fecha_observacion_precio_aceptado, fecha_aceptacion y ultima_observacion comparable validada (derivable de HISTORICO_PRECIOS). Propuesta de entidad ALERTAS_PRECIOS: alerta_id, producto_id, observacion_id, precio_anterior, precio_nuevo, base_precio, fecha_observacion, estado (PENDIENTE/ACEPTADA/SUSTITUIDA), fecha_aceptacion, version. No duplicar observaciones o alertas por reingesta; comprobar que propuesta sigue vigente al aceptar, y actualizar referencia + estado de forma consistente. Guardar evidencia de ticket privado sin datos bancarios. Los totales reales de ticket y snapshots de compras cerradas no se recalculan por aceptar alertas. Tratamiento de primera referencia, promoción, paquete variable y recálculo de lista abierta pendiente. Al cerrar con pendientes, trasladarlos según decisión explícita, preservando cantidad/destino sin incluirlos en detalle de adquiridos.

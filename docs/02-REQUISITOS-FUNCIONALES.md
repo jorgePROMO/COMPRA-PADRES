@@ -40,8 +40,8 @@ Estado: borrador. R = requisito expresado; P = propuesta pendiente.
 | RF-31 | P | Subir PDF o foto, extracción de texto PDF y OCR convencional cuando sea necesario; validar suma, duplicados y correspondencias antes de actualizar catálogo; revisión de excepciones por responsable. |
 | RF-32 | P | Para imprevistos en tienda, permitir añadir directamente a EN EL CARRO si ya se cogió, o PENDIENTES si todavía no; precio de estantería voluntario, diferenciado de precio observado en ticket. |
 
-| RF-33 | P | FINALIZAR COMPRA desde EN EL CARRO; si hay pendientes, confirmar conservarlos para próxima compra o descartarlos, sin registrarlos como comprados. |
-| RF-34 | P | Archivar compra cerrada con identificador único y crear nueva lista activa; conservar destino, cantidades efectivamente recogidas y estimación de cierre. |
+| RF-33 | R | FINALIZAR COMPRA: si hay pendientes, elegir conservarlos para próxima compra o eliminarlos, sin registrarlos como comprados. |
+| RF-34 | R/P | R: conservar compra realizada en histórico y trasladar pendientes con destino y cantidad si se elige conservarlos; P: identificador, instantánea y apertura atómica de nueva lista (diseño técnico). |
 | RF-35 | R/P | R: permitir subir ticket después de la compra sin elegir compra previamente; analizarlo primero y permitir seleccionar y confirmar una compra realizada. P: no bloquear nueva lista por lectura fallida y definir recuperación de excepciones. |
 | RF-36 | R | Histórico privado de compras realizadas por fecha; consultar productos comprados y gastos, con estimación y total real cuando verificado, estado de ticket y desglose CASA/ABUELA confirmado o explícitamente estimado. |
 | RF-37 | P | Comparar importe estimado del carro al cierre con total real del ticket; no asignar diferencia no conciliada a un destino por defecto. |
@@ -57,5 +57,10 @@ Estado: borrador. R = requisito expresado; P = propuesta pendiente.
 | RF-44 | R | Mostrar productos habituales automáticamente dentro de HACER LA COMPRA, a partir de compras anteriores mediante conteo convencional, sin IA ni favoritos manuales. |
 | RF-45 | R | Incorporar voluntariamente un producto habitual al destino activo, usando precio de referencia, controles y modalidad de cantidad acordados; no añadirlo sin acción del usuario. |
 | RF-46 | P | Ordenar sugerencias por frecuencia en compras distintas y recencia, con un número reducido de resultados; excluir pendientes no comprados, referencias no identificadas y duplicados. Mostrar estado vacío si no hay historial suficiente. |
+
+| RF-47 | R | Tras validar ticket, detectar cambio de precio de una referencia existente comparable y mostrar alerta con precio anterior aceptado y nuevo observado. |
+| RF-48 | R | Mantener precio de referencia hasta aceptación explícita; aceptar actualiza catálogo compartido y siguientes estimaciones; no modificar precio real observado ni histórico cerrado. |
+| RF-49 | P | Campana de avisos en inicio, contador pendiente, variación absoluta/porcentual, aceptar individualmente o todos los cambios vigentes y comparables. |
+| RF-50 | P | Controlar observaciones antiguas, duplicadas, alertas sustituidas, promociones y discrepancias de formato; proteger aceptación concurrente y definir recálculo de lista abierta. |
 
 No hay compra, pago ni pedido en línea. Las funciones P requieren validación.

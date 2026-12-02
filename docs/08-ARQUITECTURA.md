@@ -34,3 +34,6 @@ Recepción con ticket_id y archivo privado, extracción/validación por ticket_i
 
 ## Sugerencias de habituales (v0.11)
 Requisito de sugerencias deterministas a partir de histórico. Propuesta: agregación por producto canónico y compra distinta en capa servidor, reutilizar catálogo y endpoint de incorporación existente; caché opcional invalidada al cambiar historial o reconciliar ticket. No servicios IA ni nuevas credenciales por esta función. Validar estrategia de almacenamiento y rendimiento en diseño.
+
+## Alertas de precios (v0.12)
+Propuesta técnica: generar candidatos de cambio desde observaciones validadas; persistir alertas y exponer lectura/aceptación autorizada en API de lista compartida. Actualizar precio de referencia y estado de alerta con control de versión/idempotencia; no aceptar observación desactualizada ni cambiar históricos. Aceptación masiva propuesta con validación individual y resultado por alerta. No agentes IA ni servicios adicionales necesariamente. Verificar consistencia de Sheets o almacén transaccional antes de implementación.

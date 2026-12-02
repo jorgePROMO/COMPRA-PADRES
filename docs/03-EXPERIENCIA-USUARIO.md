@@ -47,3 +47,9 @@ Aprobado: tres accesos grandes desde inicio, HACER LA COMPRA (lista compartida, 
 
 ## Productos habituales (v0.11)
 Dentro de HACER LA COMPRA, acceso compacto a productos comprados frecuentemente. Mostrar nombre familiar y precio registrado (o pendiente). El botón + respeta CASA/ABUELA activo; para productos a granel abrir modalidad y cantidad antes de confirmar. Mantener buscador accesible. No añadir sin pulsación ni pedir configuración de favoritos. Propuesta: lista corta y desplegable bajo buscador, ordenada por frecuencia y recencia; si no hay datos, ocultar sección o explicar brevemente. Ubicación y límites concretos pendientes de diseño.
+
+## Alertas de precios (v0.12)
+Requisito aprobado: apartado accesible de avisos al detectar cambio de precio comparable en ticket validado. Mostrar nombre, unidad/base, precio anterior aceptado y nuevo observado; pulsar aceptar para actualizar catálogo. No exigir aceptación para consultar el gasto real del ticket. Propuesta: campana con número de alertas en cabecera de inicio, conservando tres accesos principales; mostrar diferencias de subida/bajada con texto y color, fecha de observación y botones Aceptar precio / Aceptar todos los cambios vigentes. Permitir dejar pendiente sin cambio. No aceptar automáticamente ni ocultar estado de guardado; ambos móviles ven el estado compartido. Definir recálculo de la lista activa y tratamiento de promociones/alertas obsoletas antes de diseño final.
+
+## Pendientes al finalizar (aprobado v0.12)
+Si quedan productos por comprar, mostrar listado y elección Conservar para la próxima compra / Eliminar de la lista. Conservar destino y cantidad de pendientes si se trasladan; no trasladar recogidos ni contar pendientes como gasto. Si no quedan, no preguntar. Diseño concreto de confirmación, concurrencia y cancelación pendiente.

@@ -15,7 +15,7 @@ Catálogo personalizado a partir de tickets y nombres cotidianos, Google Sheets 
 Interfaz compacta: desplegar controles de cantidad únicamente al pulsar un producto. Durante la compra permitir añadir imprevistos por búsqueda o texto libre si no existe referencia. Tras cada compra, permitir subir el ticket desde la app para ampliar/actualizar el catálogo. Se estudiarán 4–5 tickets de muestra para definir reglas deterministas de lectura; no integrar agentes de IA en la aplicación. La lectura automática se validará antes de confiar en ella; no inferir destinatarios de un ticket.
 
 ## Propuestas a validar
-Precio opcional de estantería, revisión de equivalencias y tratamiento de errores de lectura; política de cierre.
+Precio opcional de estantería, revisión de equivalencias y tratamiento de errores de lectura; detalles técnicos de cierre y tratamiento de diferencias durante recogida.
 
 ## Fuera de alcance inicial
 Pago, pedidos a Mercadona, catálogo completo de la cadena, stock en tiempo real, IA incorporada, cuentas de usuario e inicio de sesión, otros supermercados. No se garantiza el precio vigente en tienda.
@@ -25,3 +25,6 @@ La pantalla principal tiene únicamente HACER LA COMPRA, SUBIR TICKET y MIS COMP
 
 ## Productos habituales (aprobado v0.11)
 Mostrar automáticamente productos frecuentes dentro de HACER LA COMPRA utilizando historial real, sin IA ni configurar favoritos. Facilitar su incorporación voluntaria a la lista con el destino seleccionado y los controles acordados. El método concreto de ranking queda por validar.
+
+## Avisos de precios y pendientes (aprobados v0.12)
+Al detectar variación comparable de precio en un ticket validado, mostrar aviso con precio de referencia anterior y nuevo observado. El usuario acepta el cambio antes de actualizar la referencia de catálogo. Los precios históricos y gastos reales no dependen de la aceptación. Al finalizar, elegir conservar pendientes para la siguiente compra o eliminarlos; nunca registrarlos como adquiridos. Mantener el manejo sencillo y la navegación de tres apartados; campana de alertas propuesta.
