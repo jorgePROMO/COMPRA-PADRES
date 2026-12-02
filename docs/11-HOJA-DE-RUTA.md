@@ -12,6 +12,7 @@
 - [x] Aprobar menú de tres apartados e histórico de productos y gastos.
 - [x] Aprobar productos habituales automáticos sin IA ni favoritos manuales.
 - [x] Aprobar alertas de cambios de precio con aceptación explícita y elección de pendientes al finalizar compra.
+- [x] Aprobar apartado AVISOS unificado y alta de nuevos productos con nombre familiar editable.
 - [x] Crear protocolo de continuidad entre conversaciones; mantenerlo actualizado durante todas las fases.
 - [ ] Validar equivalencias y decisiones pendientes.
 - [ ] Aprobar requisitos, datos, privacidad y experiencia.

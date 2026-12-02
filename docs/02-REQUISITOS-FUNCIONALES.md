@@ -63,4 +63,9 @@ Estado: borrador. R = requisito expresado; P = propuesta pendiente.
 | RF-49 | P | Campana de avisos en inicio, contador pendiente, variación absoluta/porcentual, aceptar individualmente o todos los cambios vigentes y comparables. |
 | RF-50 | P | Controlar observaciones antiguas, duplicadas, alertas sustituidas, promociones y discrepancias de formato; proteger aceptación concurrente y definir recálculo de lista abierta. |
 
+| RF-51 | R | Centralizar cambios de precios y nuevos productos pendientes de identificar/incorporar en un apartado AVISOS, accesible a ambos móviles. |
+| RF-52 | R | Mostrar producto nuevo detectado en ticket validado, denominación literal, precio observado y nombre familiar editable; aceptar y guardar incorporación/alias para búsqueda futura. |
+| RF-53 | P | Ofrecer candidatos de producto existente o alta nueva, dejar pendientes casos ambiguos, prevenir duplicados y conservar asignaciones de compra al resolver un provisional. |
+| RF-54 | P | Mostrar contador conjunto de avisos pendientes en campana de inicio; distinguir tipos y sincronizar resoluciones. |
+
 No hay compra, pago ni pedido en línea. Las funciones P requieren validación.

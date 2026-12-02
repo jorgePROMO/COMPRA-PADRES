@@ -53,3 +53,6 @@ Requisito aprobado: apartado accesible de avisos al detectar cambio de precio co
 
 ## Pendientes al finalizar (aprobado v0.12)
 Si quedan productos por comprar, mostrar listado y elección Conservar para la próxima compra / Eliminar de la lista. Conservar destino y cantidad de pendientes si se trasladan; no trasladar recogidos ni contar pendientes como gasto. Si no quedan, no preguntar. Diseño concreto de confirmación, concurrencia y cancelación pendiente.
+
+## Avisos unificados (v0.13)
+Aprobado: un apartado AVISOS para cambios de precios y nuevos productos. Conservar tres accesos principales; propuesta visual de campana en cabecera con contador conjunto, secciones CAMBIOS DE PRECIOS y PRODUCTOS NUEVOS. En nuevo producto mostrar nombre literal del ticket, precio observado con unidad/base si consta y nombre familiar editable (precargado desde texto libre si existe un candidato fiable). Botón Aceptar y guardar producto. Si no está clara la identidad, permitir elegir una referencia existente o dejar pendiente; no obligar a decidir. No ofrecer alta duplicada por sinónimo. Después de guardar, producto/alias disponible en buscador de ambos móviles. El diseño de campana, candidatos y resolución masiva de precios permanece como propuesta.

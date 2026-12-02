@@ -74,3 +74,9 @@ Registro acumulativo. Añadir una entrada por avance sustantivo, no borrar el hi
 - Aprobado D-036: al finalizar elegir conservar pendientes para siguiente compra o eliminarlos, sin contarlos como comprados.
 - Propuestas D-047 y pendientes D-048: campana sin cuarto apartado principal, aceptar todos, alertas obsoletas/duplicadas, concurrencia, promociones, alta inicial y efecto en lista activa. Ejemplos ficticios.
 - Documentación, pruebas y continuidad actualizadas. No implementación ni infraestructura. Siguiente: conciliación de nombres libres con ticket y revisión de casos restantes; estudiar nuevas muestras cuando se aporten.
+
+## 2026-12-02 — v0.13 — Avisos unificados y altas de catálogo
+- Aprobado D-049: centralizar cambios de precio y productos nuevos en AVISOS.
+- Aprobado D-050: incorporar productos mediante aviso de ticket validado, literal de caja, precio observado y nombre familiar editable, con aceptación y alias reutilizable.
+- Propuestas D-051: campana/contador, candidatos y resolución de identidad, precio inicial válido al aceptar, deduplicación y control de concurrencia. Mantener históricos y no inventar datos.
+- Documentación, pruebas y continuidad actualizadas. No implementación. Siguiente: efecto de aceptar nuevo precio en lista activa y promociones; revisar cantidades no recogidas y muestras de tickets.

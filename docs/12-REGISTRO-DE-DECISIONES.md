@@ -62,4 +62,8 @@ Fecha de arranque documental: 2026-12-02. Estados: APROBADA (expresada por respo
 | D-047 | PROPUESTA | Campana en cabecera manteniendo tres apartados principales; diferencias absoluta/porcentual, aceptación individual y conjunta, gestión de alertas obsoletas, duplicados y concurrencia. |
 | D-048 | PENDIENTE | Política de primera alta, promociones/formatos variables, momento de generar alerta respecto al vínculo del ticket y recálculo de lista activa tras aceptar. |
 
+| D-049 | APROBADA | Centralizar cambios de precios y productos nuevos pendientes de identificar/incorporar en un único apartado AVISOS. |
+| D-050 | APROBADA | Incorporar nuevos productos desde ticket validado: mostrar literal de caja, precio observado y nombre familiar editable, aceptar y guardar en catálogo/equivalencias reutilizables. |
+| D-051 | PROPUESTA | Campana con contador conjunto, clasificación de avisos, candidatos de alias a referencias existentes, precio inicial válido al aceptar alta, revisión de ambigüedades e idempotencia. |
+
 El registro se actualiza al recibir instrucciones explícitas; no interpretar el silencio como aprobación.

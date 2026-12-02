@@ -114,4 +114,13 @@ Escenarios documentales de aceptación futura. No ejecutados contra una aplicaci
 | CP-99 | Cerrar compra sin pendientes | No preguntar qué hacer con pendientes; histórico conserva recogidos |
 | CP-100 | Reingestar ticket o ambos móviles aceptan misma alerta | No duplicar observaciones ni aplicar dos veces el cambio (propuesta técnica) |
 
+| CP-101 | Existen alertas de precio y productos nuevos | Ambos tipos accesibles en un único apartado AVISOS |
+| CP-102 | Ticket validado contiene producto nuevo | Mostrar literal, precio observado/base y nombre familiar editable para confirmar alta |
+| CP-103 | Confirmar nombre familiar e incorporación | Producto/alias disponible en búsquedas de ambos móviles |
+| CP-104 | Nombre familiar nuevo corresponde a producto existente | Vincular alias confirmado sin crear referencia duplicada (propuesta) |
+| CP-105 | Coincidencia de nombre ambigua o precio no verificable | No inventar equivalencia ni precio; dejar pendiente (propuesta) |
+| CP-106 | Reintentar ticket o aceptar alta simultáneamente | No duplicar producto, alias ni observación (propuesta técnica) |
+| CP-107 | Resolver provisional de compra realizada | Conservar cantidades y destinos; no alterar histórico sin conciliación explícita (propuesta) |
+| CP-108 | Aceptar alta con precio inicial verificable | Registrar referencia inicial aceptada; cambios futuros requieren alerta (propuesta) |
+
 Los precios usados en ejemplos no garantizan la tarifa vigente. Revisión privada de la primera fuente: 49 líneas de producto, 45 descripciones distintas, varias unidades y productos a peso. No se incluye el original.

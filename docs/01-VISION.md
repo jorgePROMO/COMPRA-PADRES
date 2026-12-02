@@ -28,3 +28,6 @@ Mostrar automáticamente productos frecuentes dentro de HACER LA COMPRA utilizan
 
 ## Avisos de precios y pendientes (aprobados v0.12)
 Al detectar variación comparable de precio en un ticket validado, mostrar aviso con precio de referencia anterior y nuevo observado. El usuario acepta el cambio antes de actualizar la referencia de catálogo. Los precios históricos y gastos reales no dependen de la aceptación. Al finalizar, elegir conservar pendientes para la siguiente compra o eliminarlos; nunca registrarlos como adquiridos. Mantener el manejo sencillo y la navegación de tres apartados; campana de alertas propuesta.
+
+## Avisos unificados y catálogo creciente (aprobado v0.13)
+El apartado AVISOS centraliza cambios de precios y nuevos productos pendientes de incorporar/identificar. Los padres confirman el nombre familiar y la incorporación a partir de ticket validado; los nombres quedan reutilizables en buscador. Mantener literal de ticket y no duplicar productos conocidos. La app no exige administrar hojas ni usar IA.

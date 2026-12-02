@@ -1,4 +1,4 @@
-# Estado actual del proyecto — v0.12
+# Estado actual del proyecto — v0.13
 
 Última actualización: 2026-12-02. Rama de referencia: main.
 **Fase 1: DOCUMENTACIÓN ABIERTA.** No iniciar código, infraestructura, Google Sheets, Vercel ni procesamiento operativo sin autorización expresa.
@@ -28,6 +28,7 @@ Consultar los documentos específicos antes de modificarlos y verificar el estad
 - Productos habituales automáticos dentro de HACER LA COMPRA, basados en frecuencia del histórico, sin IA ni favoritos manuales; añadir voluntariamente al destino activo.
 - Alertas de cambios de precio: comparar precio aceptado y observación nueva válida/comparable; aceptar explícitamente para actualizar referencia compartida. Mantener gasto real e histórico independientes.
 - Al finalizar, elegir conservar pendientes para próxima compra o eliminarlos; no registrarlos como adquiridos.
+- AVISOS unificado para cambios de precios y productos nuevos. Alta confirmada con nombre de ticket, precio observado y nombre familiar editable; guardar equivalencias reutilizables.
 - Continuidad entre conversaciones: mantener esta carpeta al día con cada avance.
 
 ## Trabajo realizado
@@ -44,11 +45,12 @@ Consultar los documentos específicos antes de modificarlos y verificar el estad
 - En v0.9: subida, análisis y elección posterior de compra documentados (commit fc81824).
 - En v0.10: histórico y menú de tres apartados aprobados (commit d5083b3).
 - En v0.11: habituales automáticos (commit 0772e15).
-- En v0.12: alertas de precio con aceptación y elección de pendientes al finalizar aprobadas (D-046, D-036). Campana, aceptación masiva y controles específicos propuestos; no implementación. Verificar main.
+- En v0.12: alertas de precios y elección de pendientes (commit 9c06864).
+- En v0.13: avisos centralizados y alta de productos nuevos aprobados (D-049 y D-050). Diseño de campana, precio inicial, candidatos y controles pendientes (D-051); no implementación. Verificar main.
 
 ## Pendientes / propuestas no aprobadas
 - Recibir y estudiar 4–5 tickets de muestra (solo uno revisado hasta ahora); especificar parser, validar extracción/conciliación y excepciones. Confirmar equivalencias, formatos y productos sin identificar.
-- Definir conciliación de productos libres, precio pendiente/estantería, excepciones de subida/vínculo posterior, reparto de diferencias y flujo de cierre; no inferir destinatarios del ticket.
+- Definir detalles de conciliación de productos libres (alta desde AVISOS aprobada), precio pendiente/estantería, excepciones de subida/vínculo posterior, reparto de diferencias y flujo de cierre; no inferir destinatarios del ticket.
 - Definir fuente de pesos medios por pieza, paso de incremento de granel, tratamiento de paquetes variables; kg/piezas ya aprobado.
 - Definir detalles técnicos de cierre/nueva compra (elección de pendientes aprobada), devolución de carro a pendientes, tratamiento de diferencia no recogida (descartar o conservar pendiente), edición en carro y visualización exacta de importes y progreso; selector independiente por móvil, ubicación de subtotales, fila visual agrupada y botón − por destino activo son propuestas.
 - Definir alertas obsoletas, promociones, alta inicial, aceptación masiva, recálculo de lista abierta y momento de generar alerta respecto al vínculo de ticket.
@@ -57,7 +59,7 @@ Consultar los documentos específicos antes de modificarlos y verificar el estad
 - Cerrar requisitos, diseño y privacidad antes de aprobar cambio de fase. No hay app operativa ni pruebas de software ejecutadas.
 
 ## Próximo paso concreto
-Definir alta de productos desconocidos y conciliación con ticket, tratamiento de diferencias de cantidad durante recogida y alertas de precio (promociones y recálculo de lista activa). La elección de conservar o eliminar pendientes al finalizar ya está aprobada; concretar detalles técnicos de cierre y excepciones de ticket. El orden de subir, analizar y después elegir compra ya está decidido. Después validar cantidades restantes, devolución y conciliación de imprevistos. Cuando el responsable aporte los tickets adicionales, estudiar las muestras sin iniciar implementación. Registrar cada respuesta y decisión. Resolver fuentes de pesos medios, paquetes variables y demás pendientes antes de cerrar fase, salvo nueva prioridad del responsable.
+Definir efecto de aceptar nuevo precio sobre lista activa y tratamiento de promociones, después resolver diferencias de cantidad durante recogida y devolución. Alta de productos nuevos y avisos unificados ya aprobados; detalles de conciliación con ticket aún pendientes. La elección de conservar o eliminar pendientes al finalizar ya está aprobada; concretar detalles técnicos de cierre y excepciones de ticket. El orden de subir, analizar y después elegir compra ya está decidido. Después validar cantidades restantes, devolución y conciliación de imprevistos. Cuando el responsable aporte los tickets adicionales, estudiar las muestras sin iniciar implementación. Registrar cada respuesta y decisión. Resolver fuentes de pesos medios, paquetes variables y demás pendientes antes de cerrar fase, salvo nueva prioridad del responsable.
 
 ## Bloqueos
 Ninguno de acceso a GitHub detectado al inicio de esta sesión; las propuestas técnicas aún no están verificadas. No se han creado hojas, servicios ni despliegues. Si falta un ticket o acceso privado, pedir solo ese dato; no reconstruirlo ni exponer enlaces privados.

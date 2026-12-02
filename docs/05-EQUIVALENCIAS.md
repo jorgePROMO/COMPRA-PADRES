@@ -31,3 +31,6 @@ Los nombres idénticos o casi idénticos (p. ej. mango, manteca de cerdo y mante
 
 ## Nombres nuevos escritos durante la compra
 Conservar literalmente el nombre libre y su referencia provisional. Buscar candidatos entre líneas del ticket asociado y catálogo. Normalización y coincidencias deterministas pueden sugerir un vínculo, no demostrarlo. Si el producto y formato son inequívocos, validar conforme al protocolo; ante varias opciones o cantidades ambiguas dejar pendiente para el responsable. Una vez validado, incorporar el alias reutilizable al buscador. No deducir destino de una descripción de caja.
+
+## Confirmar desde AVISOS (aprobado v0.13)
+Al detectar nuevo producto en ticket validado, mostrar literal de caja, precio/base observada y nombre familiar editable. Confirmar para guardar producto/alias y reutilizar en búsqueda. Si el producto ya existe, añadir alias a la referencia correcta, no otra fila de producto; si existen varias alternativas, conservar candidato pendiente hasta identificar formato/variante. Mantener nombre libre original como evidencia, no fusionar sin confirmación. Si el ticket no contiene detalle suficiente, no inventar formato, cantidad, precio ni peso. Propuesta: sugerir coincidencias deterministas y permitir dejar aviso pendiente; no resolver automáticamente por simple parecido.

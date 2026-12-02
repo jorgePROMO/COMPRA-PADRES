@@ -18,6 +18,9 @@ Incluir recomendaciones de productos frecuentes dentro de HACER LA COMPRA, deriv
 ## Alertas de precio y cierre aprobados (v0.12)
 Detectar cambios de precio de la misma referencia, formato y base de venta después de validar ticket. Separar observaciones reales de precios aceptados para estimaciones: un ticket nuevo no cambia automáticamente el precio de referencia existente; crear alerta, mostrar anterior/nuevo y publicar solo tras aceptación explícita. Sincronizar aceptación entre móviles; no reescribir históricos ni retroceder a observaciones antiguas. No comparar importes de paquetes variables como tarifas unitarias. Campana y aceptación masiva son propuestas. Al finalizar compra, preguntar si pendientes se conservan para la siguiente o se eliminan; no contarlos como comprados ni perder destino/cantidad si se conservan. Detalles de cierre técnico y ajuste de restos durante recogida por concretar.
 
+## Avisos y alta de catálogo aprobados (v0.13)
+Centralizar cambios de precio y productos nuevos en AVISOS. Mostrar literal de ticket, precio observado comparable y nombre habitual editable; confirmar incorporación explícitamente para que se encuentre en búsquedas futuras. Conservar nombre original y evidencia privada; si la equivalencia no es inequívoca, ofrecer revisión sin forzar vínculo. No crear duplicado de referencia existente; si ya existe, vincular alias al producto correcto tras confirmación. Sincronizar catálogo/avisos en ambos móviles. No exigir administración de Sheets ni usar IA. Campana y detalle de interfaz son propuestas; preservar tres apartados principales.
+
 ## Datos
 - Transcribir literalmente las denominaciones de ticket en el catálogo privado y conservar la fuente y fecha allí.
 - No inventar precios, cantidades, pesos, formatos, identificadores de comercio ni equivalencias.

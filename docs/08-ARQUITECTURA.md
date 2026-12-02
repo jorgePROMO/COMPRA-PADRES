@@ -37,3 +37,6 @@ Requisito de sugerencias deterministas a partir de histórico. Propuesta: agrega
 
 ## Alertas de precios (v0.12)
 Propuesta técnica: generar candidatos de cambio desde observaciones validadas; persistir alertas y exponer lectura/aceptación autorizada en API de lista compartida. Actualizar precio de referencia y estado de alerta con control de versión/idempotencia; no aceptar observación desactualizada ni cambiar históricos. Aceptación masiva propuesta con validación individual y resultado por alerta. No agentes IA ni servicios adicionales necesariamente. Verificar consistencia de Sheets o almacén transaccional antes de implementación.
+
+## Avisos unificados (v0.13)
+Propuesta: lectura conjunta de avisos pendientes de precios y altas/alias; operación de aceptación autorizada y consistente en servidor, con control de versión, deduplicación y validación de referencia/observación. Reutilizar catálogo, histórico y provisionales. No confiar en nombres libres como identificadores ni permitir sobreescritura silenciosa de producto existente. No requiere servicios IA. Interfaz de tres apartados con acceso auxiliar a avisos.
