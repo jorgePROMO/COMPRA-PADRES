@@ -17,3 +17,6 @@ Propuesta: endpoint autorizado sin login cotidiano, limitar tamaños/tipos, vali
 
 ## Organización v0.22
 CONFIGURACION guarda solo parámetros funcionales no secretos. Las credenciales y sesiones técnicas no se almacenan en hojas ni en GitHub. Propuesta de acceso por dispositivo configurado inicialmente por responsable, revocable; todas las operaciones privadas requieren autorización servidor. Revisar lectura, edición, carga y aceptación de avisos, recuperación y caducidad; no hay mecanismo implementado.
+
+## Privacidad de notificaciones push (v0.23)
+Propuesta: permiso explícito por instalación, suscripción asociada a acceso autorizado del dispositivo y revocada al retirar dicho acceso. Claves privadas VAPID y endpoints/credenciales de suscripción protegidos en servidor, nunca GitHub, CONFIGURACION, URL pública ni logs. Notificaciones genéricas sin precios, productos, identificadores ni datos de pago por defecto; al pulsar, volver a validar acceso antes de mostrar información. Limitar frecuencia y envío duplicado; fallo de entrega no borra avisos internos. No se ha implementado ni verificado seguridad push.

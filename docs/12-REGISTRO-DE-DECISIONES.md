@@ -9,7 +9,7 @@ Fecha de arranque documental: 2026-12-02. Estados: APROBADA (expresada por respo
 | D-003 | APROBADA | Usar Google Sheets como base inicial y Vercel como destino. |
 | D-004 | APROBADA | Trabajar documentación en GitHub público COMPRA-PADRES. |
 | D-005 | APROBADA | Permanecer en fase documental hasta nueva autorización. |
-| D-006 | PROPUESTA | PWA móvil instalable; caché local auxiliar, no fuente de verdad. |
+| D-006 | APROBADA | PWA móvil instalable (confirmado v0.23); capacidad Web Push en D-068. Caché local auxiliar y detalles técnicos pendientes. |
 | D-007 | APROBADA | Una única lista persistente y sincronizada automáticamente entre ambos móviles. |
 | D-008 | APROBADA | CASA y ABUELA como destinos en una única lista compartida; subtotales de ambos y total general. Selector de destino antes de añadir, activo hasta cambiarlo. |
 | D-009 | APROBADA | Productos a granel: permitir kg o piezas con peso medio documentado e importe aproximado. |
@@ -90,5 +90,8 @@ Fecha de arranque documental: 2026-12-02. Estados: APROBADA (expresada por respo
 
 | D-066 | APROBADA | Organización lógica de diez tablas: PRODUCTOS, EQUIVALENCIAS, HISTORICO_PRECIOS, LISTA_ACTIVA, COMPRAS, DETALLE_COMPRAS, TICKETS, DETALLE_TICKETS, AVISOS y CONFIGURACION. Habituales derivados del histórico, sin tabla independiente. Google Sheets inicial previsto, sin acceso cotidiano de padres; almacenamiento concurrente físico pendiente. |
 | D-067 | PROPUESTA | PWA y API privada en Vercel, Drive privado, Sheets inicial; validar serialización, versiones, idempotencia, cierre, refresco periódico y acceso por dispositivo. Si Sheets no garantiza integridad, proponer almacén transaccional con fuente de verdad única y aprobación previa. No introducir servicios ni costes sin autorización. |
+
+| D-068 | APROBADA | La aplicación será una PWA móvil instalable con capacidad de recibir notificaciones push, condicionada a compatibilidad y permiso del dispositivo. No depender de push para funciones principales. |
+| D-069 | PROPUESTA | Web Push estándar con service worker y claves VAPID, suscripciones privadas por dispositivo, permiso en instalación, resumen de avisos relevantes, apertura autorizada de sección, contenido genérico y deduplicación. Tipos, destinatarios, cadencia y almacenamiento técnico pendientes. |
 
 El registro se actualiza al recibir instrucciones explícitas; no interpretar el silencio como aprobación.

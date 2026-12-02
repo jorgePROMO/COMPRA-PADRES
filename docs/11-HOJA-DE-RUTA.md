@@ -23,6 +23,8 @@
 - [x] Aprobar fuentes fiables de peso medio por pieza y afinado con peso/recuento real sin datos adicionales obligatorios.
 - [x] Aprobar organización lógica de diez tablas y habituales derivados del histórico.
 - [ ] Aprobar arquitectura propuesta y plan de validación de concurrencia/seguridad antes de crear almacenamiento operativo.
+- [x] Aprobar PWA instalable con soporte Web Push.
+- [ ] Aprobar eventos, agrupación, destinatarios y política de notificaciones; validar permisos/compatibilidad en los dos móviles durante pruebas.
 - [x] Crear protocolo de continuidad entre conversaciones; mantenerlo actualizado durante todas las fases.
 - [ ] Validar equivalencias y decisiones pendientes.
 - [ ] Aprobar requisitos, datos, privacidad y experiencia.

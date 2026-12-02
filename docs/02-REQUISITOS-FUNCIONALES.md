@@ -89,4 +89,8 @@ Estado: borrador. R = requisito expresado; P = propuesta pendiente.
 | RF-67 | R | Para granel por piezas, usar peso medio aproximado de fuente fiable documentada y afinar con peso real y recuento real de piezas correspondientes cuando estén disponibles. No exigir pesaje individual ni entrada adicional obligatoria; permitir añadir piezas sin importe estimado si falta referencia fiable. |
 | RF-68 | P | Definir fuentes específicas, validación de variedad/formato, cálculo ponderado, mínimo de observaciones, ventana, redondeo, actualización y pasos de kg; conservar trazabilidad y estimaciones cerradas. |
 
+| RF-69 | R | La aplicación será una PWA móvil instalable con soporte de notificaciones push, también cuando no esté abierta en dispositivos compatibles y con permiso. |
+| RF-70 | R | Mantener acceso y funciones principales, incluidos AVISOS, cuando el permiso push no esté concedido o el dispositivo no sea compatible. |
+| RF-71 | P | Solicitar permiso en configuración inicial mediante acción explícita; agrupar notificaciones de novedades relevantes, abrir la sección correspondiente, evitar exposición de datos privados y gestionar suscripciones por dispositivo. Tipos y cadencia por aprobar. |
+
 No hay compra, pago ni pedido en línea. Las funciones P requieren validación.

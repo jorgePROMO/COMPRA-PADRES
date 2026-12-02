@@ -126,3 +126,8 @@ Registro acumulativo. Añadir una entrada por avance sustantivo, no borrar el hi
 - Aprobado D-066: diez tablas propuestas y habituales calculados del histórico; padres no acceden a las hojas. D-011 sustituida. El esquema físico y columnas exactas no se han cerrado.
 - D-067 propuesta: PWA/API Vercel, Drive y Sheets privados; validar serialización, idempotencia, versiones, cierre, sincronización y acceso por dispositivo. Almacén transaccional alternativo solo si se justifica y aprueba. CP-160 a CP-164 documentados, no ejecutados.
 - Actualizados documentos y continuidad. No creación de hojas, infraestructura, ingesta ni implementación. Siguiente: validar arquitectura y agrupar decisiones pendientes antes de autorización de cierre.
+
+## 2026-12-02 — v0.23 — PWA y notificaciones push
+- Aprobado D-006/D-068: PWA instalable con capacidad Web Push. Se contrastó documentación pública WebKit/MDN: iOS/iPadOS desde 16.4, PWA en inicio y permiso solicitado por interacción. Entrega no garantizada; funciones y avisos internos independientes del permiso.
+- Propuesta D-069: Web Push estándar, service worker, VAPID, suscripciones privadas por dispositivo, resumen de novedades y contenido genérico, revocación y deduplicación. Tipos, destinatarios, frecuencia y almacén técnico pendientes. D-067 sigue pendiente, no se interpreta aprobación de arquitectura completa.
+- Documentos, casos CP-165 a CP-171 y continuidad actualizados. No código, hojas, despliegues ni pruebas push. Siguiente: cerrar política de notificaciones y arquitectura antes de autorización expresa de fase 2.

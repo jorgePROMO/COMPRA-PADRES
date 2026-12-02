@@ -45,6 +45,9 @@ Usar pesos medios iniciales de fuentes fiables y compatibles con la variedad, do
 ## Organización aprobada (v0.22)
 Mantener diez entidades lógicas: PRODUCTOS, EQUIVALENCIAS, HISTORICO_PRECIOS, LISTA_ACTIVA, COMPRAS, DETALLE_COMPRAS, TICKETS, DETALLE_TICKETS, AVISOS y CONFIGURACION. No añadir tablas visibles ni servicios sin justificar y aprobar cambios. Los habituales se derivan de compras anteriores, no de favoritos manuales. Las diez entidades no obligan a almacenar toda operación concurrente en Sheets si las pruebas demuestran que no resulta fiable; no cambiar arquitectura sin aprobación. CONFIGURACION contiene parámetros no secretos, nunca credenciales. No crear hojas hasta autorización de fase.
 
+## PWA con Web Push (aprobado v0.23)
+PWA instalable y capacidad Web Push son requisitos. No exigir tienda de aplicaciones ni login cotidiano. En dispositivos compatibles, solicitar permiso explícito desde una acción del usuario; iOS requiere PWA añadida a pantalla de inicio y versión compatible. Si se rechaza o revoca permiso, mantener todas las funciones y AVISOS internos. No prometer entrega garantizada ni sincronización mediante notificaciones. Propuesta: agrupar avisos relevantes, evitar contenido privado en pantalla bloqueada y revocar suscripciones por dispositivo. Proteger endpoints, claves y suscripciones; no publicarlos ni guardarlos en hojas de configuración. No aprobar otros servicios/costes ni iniciar código por este requisito.
+
 ## Datos
 - Transcribir literalmente las denominaciones de ticket en el catálogo privado y conservar la fuente y fecha allí.
 - No inventar precios, cantidades, pesos, formatos, identificadores de comercio ni equivalencias.

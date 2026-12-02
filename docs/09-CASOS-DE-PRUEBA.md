@@ -188,6 +188,14 @@ Escenarios documentales de aceptación futura. No ejecutados contra una aplicaci
 | CP-163 | Consultar habituales tras cargar ticket vinculado a compra existente | Contar referencia una vez por compra distinta; no duplicar histórico |
 | CP-164 | Solicitud de lista o subida sin autorización de dispositivo | Rechazar; no exponer datos ni credenciales |
 
+| CP-165 | Instalar PWA en móvil compatible | Icono en pantalla de inicio y apertura como aplicación |
+| CP-166 | Activar notificaciones mediante acción y conceder permiso | Suscripción del dispositivo autorizada; recibir aviso de prueba incluso con app cerrada (pendiente de probar) |
+| CP-167 | Denegar o revocar permiso | Lista, histórico, subida y AVISOS internos siguen funcionando |
+| CP-168 | Pulsar notificación | Abrir destino autorizado; no exponer datos si acceso revocado (propuesta) |
+| CP-169 | Varias novedades o reintentos de envío | Agrupar y evitar duplicación según política aprobada; no perder avisos internos (propuesta) |
+| CP-170 | Dispositivo incompatible o suscripción caducada | Manejar indisponibilidad sin bloquear uso; recuperar suscripción con permiso cuando proceda |
+| CP-171 | Notificación visible en pantalla bloqueada | No mostrar información privada según política propuesta; claves y endpoints protegidos |
+
 Los precios usados en ejemplos no garantizan la tarifa vigente. Revisión privada de la primera fuente: 49 líneas de producto, 45 descripciones distintas, varias unidades y productos a peso. No se incluye el original.
 
 Estudio v0.19: siete PDF revisados, extracción local de estudio de 225 líneas de producto más cuatro servicios, siete sumatorios y 52 multiplicaciones explícitas correctas. Estos resultados no equivalen a ejecución de los casos CP ni a validación independiente de un lector de producción. Fotos/escaneos, descuentos, devoluciones, identidad de productos, concurrencia y seguridad no probados.

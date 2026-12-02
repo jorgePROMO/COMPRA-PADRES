@@ -52,3 +52,6 @@ Estimar su presupuesto a partir del importe medio de últimos paquetes comprados
 
 ## Peso aproximado por pieza (aprobado v0.21)
 Usar referencias fiables de peso medio para presupuestar piezas de granel; ajustar cuando haya pesos y recuentos reales compatibles. Permitir piezas sin valoración si falta dato fiable. No exigir pesaje individual ni registros adicionales obligatorios.
+
+## Aplicación web progresiva (v0.23)
+Aprobado: PWA instalable con notificaciones push en dispositivos compatibles y con autorización. Mantener sencillez y acceso sin login cotidiano; las funciones principales y avisos internos no dependen de permisos push. Tipos de notificación pendientes.
