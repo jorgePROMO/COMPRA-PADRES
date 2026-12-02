@@ -40,4 +40,10 @@ Estado: borrador. R = requisito expresado; P = propuesta pendiente.
 | RF-31 | P | Subir PDF o foto, extracción de texto PDF y OCR convencional cuando sea necesario; validar suma, duplicados y correspondencias antes de actualizar catálogo; revisión de excepciones por responsable. |
 | RF-32 | P | Para imprevistos en tienda, permitir añadir directamente a EN EL CARRO si ya se cogió, o PENDIENTES si todavía no; precio de estantería voluntario, diferenciado de precio observado en ticket. |
 
+| RF-33 | P | FINALIZAR COMPRA desde EN EL CARRO; si hay pendientes, confirmar conservarlos para próxima compra o descartarlos, sin registrarlos como comprados. |
+| RF-34 | P | Archivar compra cerrada con identificador único y crear nueva lista activa; conservar destino, cantidades efectivamente recogidas y estimación de cierre. |
+| RF-35 | P | Permitir adjuntar ticket al cierre o posteriormente desde compra pendiente de ticket; no bloquear la nueva lista por una lectura fallida. Subida sigue siendo el requisito aprobado RF-29. |
+| RF-36 | P | Histórico privado de compras por fecha con estado del ticket, total estimado y total real cuando verificado; desglose CASA/ABUELA confirmado o estimado explícitamente. |
+| RF-37 | P | Comparar importe estimado del carro al cierre con total real del ticket; no asignar diferencia no conciliada a un destino por defecto. |
+
 No hay compra, pago ni pedido en línea. Las funciones P requieren validación.

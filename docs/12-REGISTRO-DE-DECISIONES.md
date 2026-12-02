@@ -44,4 +44,9 @@ Fecha de arranque documental: 2026-12-02. Estados: APROBADA (expresada por respo
 | D-034 | PROPUESTA | PDF/foto, extracción texto u OCR convencional, parser determinista, validación, almacenamiento privado y revisión de excepciones; asociar ticket a compra, sin inferir destino. |
 | D-035 | PENDIENTE | Política de cierre/histórico, obligación temporal de adjuntar ticket, resolución de diferencias, revisión de imprevistos y elección técnica del lector tras muestras. |
 
+| D-036 | PROPUESTA | FINALIZAR COMPRA desde EN EL CARRO; confirmar si pendientes se trasladan o descartan; crear siguiente lista al archivar lo recogido. |
+| D-037 | PROPUESTA | Histórico privado por fecha con detalle, importes estimados de cierre y total real de ticket verificado; sumas sencillas semanales/mensuales. |
+| D-038 | PROPUESTA | Adjuntar ticket al finalizar o después desde histórico, manteniendo compra_id y estado pendiente; no bloquear nueva compra por fallo de lectura. |
+| D-039 | PROPUESTA | Conciliar estimación con total de caja, separar diferencia e importes sin asignar; desglose real CASA/ABUELA únicamente cuando hay evidencia suficiente. |
+
 El registro se actualiza al recibir instrucciones explícitas; no interpretar el silencio como aprobación.

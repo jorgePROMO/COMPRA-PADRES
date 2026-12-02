@@ -71,4 +71,14 @@ Escenarios documentales de aceptación futura. No ejecutados contra una aplicaci
 | CP-61 | Ticket sin reparto CASA/ABUELA | No atribuir destinatarios automáticamente; mantener asignaciones registradas |
 | CP-62 | Comprobar arquitectura de ingesta | Sin llamadas LLM ni agentes IA en ejecución; validar reglas con tickets de muestra |
 
+| CP-63 | Finalizar con todos los productos recogidos | Archivar una sola compra y abrir nueva lista vacía (propuesta) |
+| CP-64 | Finalizar con pendientes y elegir conservar | Trasladar solo pendientes a nueva lista con cantidades/destinos; excluirlos de compra cerrada (propuesta) |
+| CP-65 | Finalizar con pendientes y elegir descartar | No trasladar ni contabilizar pendientes como comprados (propuesta) |
+| CP-66 | Ambos móviles intentan finalizar simultáneamente | Una sola compra cerrada y una nueva activa; no duplicar ni perder cambios (propuesta) |
+| CP-67 | Adjuntar ticket de compra anterior después de empezar otra | Vincular a compra_id correcto; no alterar lista activa (propuesta) |
+| CP-68 | Ticket falla lectura | Original privado conservado, revisión pendiente, sin actualizar precios dudosos ni bloquear nueva lista (propuesta) |
+| CP-69 | Estimado 96,90 EUR y ticket verificado 98,15 EUR | Diferencia 1,25 EUR; no repartir diferencia sin evidencia (propuesta, datos ficticios) |
+| CP-70 | Cambiar precio del catálogo tras cierre | Histórico conserva instantánea de estimado y total real originales (propuesta) |
+| CP-71 | Ticket con destinos no conciliados | Mostrar total real global y desglose estimado/no asignado, sin inventar reparto (propuesta) |
+
 Los precios usados en ejemplos no garantizan la tarifa vigente. Revisión privada de la primera fuente: 49 líneas de producto, 45 descripciones distintas, varias unidades y productos a peso. No se incluye el original.

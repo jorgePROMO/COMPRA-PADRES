@@ -1,4 +1,4 @@
-# Estado actual del proyecto — v0.7
+# Estado actual del proyecto — v0.8
 
 Última actualización: 2026-12-02. Rama de referencia: main.
 **Fase 1: DOCUMENTACIÓN ABIERTA.** No iniciar código, infraestructura, Google Sheets, Vercel ni procesamiento operativo sin autorización expresa.
@@ -33,7 +33,8 @@ Consultar los documentos específicos antes de modificarlos y verificar el estad
 - En v0.4: incremento + por destino activo y granel por kg o piezas documentados (commit 1f40a8c).
 - En v0.5: sustitución de tachado por dos vistas (commit be3e723).
 - En v0.6: ajuste de cantidades por destino al recoger documentado (commit ca2dfdf).
-- En v0.7: fila desplegable, imprevistos por búsqueda/texto libre, subida de tickets y ausencia de agentes IA aprobados; propuestas de lector determinista, OCR convencional y revisión de excepciones. Demostraciones locales, no app. Verificar main.
+- En v0.7: fila desplegable, imprevistos, subida de tickets y ausencia de agentes IA documentados (commit f578545).
+- En v0.8: propuesta de cierre de compra, gestión de pendientes, histórico, ticket posterior y conciliación documentada (D-036 a D-039). No se ha aprobado todavía; demostración local, no app. Verificar main.
 
 ## Pendientes / propuestas no aprobadas
 - Recibir y estudiar 4–5 tickets de muestra (solo uno revisado hasta ahora); especificar parser, validar extracción/conciliación y excepciones. Confirmar equivalencias, formatos y productos sin identificar.
@@ -44,7 +45,7 @@ Consultar los documentos específicos antes de modificarlos y verificar el estad
 - Cerrar requisitos, diseño y privacidad antes de aprobar cambio de fase. No hay app operativa ni pruebas de software ejecutadas.
 
 ## Próximo paso concreto
-Definir cómo finalizar compra, asociar y subir ticket y guardar histórico o vaciar con confirmación; validar tratamiento de cantidades restantes y devolución, así como conciliación de productos imprevistos. Cuando el responsable aporte los tickets adicionales, estudiar las muestras sin iniciar implementación. Registrar cada respuesta y decisión. Resolver fuentes de pesos medios, paquetes variables y demás pendientes antes de cerrar fase, salvo nueva prioridad del responsable.
+Solicitar aprobación de propuesta v0.8: finalizar, archivar histórico, conservar o descartar pendientes y permitir ticket posterior sin bloquear nueva lista. Después validar tratamiento de cantidades restantes, devolución y conciliación de productos imprevistos. Cuando el responsable aporte los tickets adicionales, estudiar las muestras sin iniciar implementación. Registrar cada respuesta y decisión. Resolver fuentes de pesos medios, paquetes variables y demás pendientes antes de cerrar fase, salvo nueva prioridad del responsable.
 
 ## Bloqueos
 Ninguno de acceso a GitHub detectado al inicio de esta sesión; las propuestas técnicas aún no están verificadas. No se han creado hojas, servicios ni despliegues. Si falta un ticket o acceso privado, pedir solo ese dato; no reconstruirlo ni exponer enlaces privados.

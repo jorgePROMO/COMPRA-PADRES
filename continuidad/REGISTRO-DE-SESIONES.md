@@ -47,3 +47,9 @@ Registro acumulativo. Añadir una entrada por avance sustantivo, no borrar el hi
 - Propuestas: directo al carro o pendientes, precio opcional de estantería y total parcial, PDF/foto, extracción de texto/OCR convencional, parser determinista, revisión de excepciones y vínculo privado compra-ticket. No inferir destinos de ticket.
 - Documentación y continuidad actualizadas. No hay código ni infraestructura.
 - Siguiente: cierre/subida/histórico, cantidades restantes, conciliación de imprevistos y estudio de nuevas muestras.
+
+## 2026-12-02 — v0.8 — Propuesta de cierre e histórico
+- Se retomó desde continuidad. El responsable pidió seguir, sin aprobar todavía decisiones nuevas.
+- Documentadas D-036 a D-039 como propuestas: finalizar compra desde carro, conservar o descartar pendientes, archivar lo recogido y abrir nueva lista; histórico sencillo, ticket al cierre o posterior, conciliación con importe real y reparto por destino solo con evidencia.
+- Requisitos, experiencia, datos, arquitectura, reglas, pruebas y continuidad actualizados. Datos de demostración ficticios. No se ha iniciado desarrollo ni infraestructura.
+- Siguiente: validar estas propuestas con el responsable; continuar con tratamiento de diferencias y nuevas muestras de tickets.
