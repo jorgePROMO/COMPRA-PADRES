@@ -95,4 +95,13 @@ Escenarios documentales de aceptación futura. No ejecutados contra una aplicaci
 | CP-82 | Consultar gastos de un periodo | Resumen sin duplicar compra y ticket; separar importes estimados/no asignados (filtros propuestos) |
 | CP-83 | Actualizar precio de catálogo de un artículo ya comprado | Detalle histórico conserva precio de referencia y datos conciliados originales |
 
+| CP-84 | Producto adquirido en varias compras realizadas | Aparece en sugerencias habituales según frecuencia, sin configuración manual |
+| CP-85 | Pulsar + de habitual con ABUELA activa | Añadir al destino ABUELA, conservar CASA |
+| CP-86 | Habitual vendido al peso | Respetar modalidad kg/piezas y cantidad confirmada |
+| CP-87 | Compra y ticket vinculado contienen el mismo producto | No duplicar frecuencia (propuesta de conteo por compra distinta) |
+| CP-88 | Producto previsto pero no comprado | No incrementar frecuencia |
+| CP-89 | Abrir habituales sin pulsar ningún producto | Lista compartida no cambia |
+| CP-90 | Catálogo cambia precio de un habitual | Mostrar precio de referencia actual; histórico no se modifica |
+| CP-91 | Historial vacío o escaso | Estado vacío o sección oculta, buscador disponible (propuesta) |
+
 Los precios usados en ejemplos no garantizan la tarifa vigente. Revisión privada de la primera fuente: 49 líneas de producto, 45 descripciones distintas, varias unidades y productos a peso. No se incluye el original.

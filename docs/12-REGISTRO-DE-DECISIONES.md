@@ -55,4 +55,7 @@ Fecha de arranque documental: 2026-12-02. Estados: APROBADA (expresada por respo
 | D-042 | APROBADA | Menú principal con tres apartados: HACER LA COMPRA, SUBIR TICKET y MIS COMPRAS; sin perfiles ni administración para los padres. |
 | D-043 | PROPUESTA | Histórico con filtros semana/mes/año, detalle desplegable y subtotales CASA/ABUELA, separando gasto verificado de estimación y no asignado. |
 
+| D-044 | APROBADA | Mostrar productos habituales automáticamente dentro de HACER LA COMPRA, según frecuencia de compras anteriores, sin IA ni configurar favoritos; incorporación voluntaria al destino activo. |
+| D-045 | PROPUESTA | Ranking por compras distintas y recencia, deduplicación compra/ticket, lista corta desplegable, ventana temporal y umbral por definir; no contar no comprados ni referencias ambiguas. |
+
 El registro se actualiza al recibir instrucciones explícitas; no interpretar el silencio como aprobación.

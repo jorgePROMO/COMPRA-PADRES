@@ -10,6 +10,7 @@
 - [x] Aprobar desplegables, productos imprevistos de nombre libre y subida de tickets sin agentes IA.
 - [ ] Estudiar 4–5 tickets de muestra para especificación y validación del lector; falta material adicional.
 - [x] Aprobar menú de tres apartados e histórico de productos y gastos.
+- [x] Aprobar productos habituales automáticos sin IA ni favoritos manuales.
 - [x] Crear protocolo de continuidad entre conversaciones; mantenerlo actualizado durante todas las fases.
 - [ ] Validar equivalencias y decisiones pendientes.
 - [ ] Aprobar requisitos, datos, privacidad y experiencia.

@@ -12,6 +12,9 @@ La fila del producto es compacta por defecto; desplegar controles de recogida y 
 ## Navegación e histórico aprobados
 Tres apartados principales: HACER LA COMPRA, SUBIR TICKET y MIS COMPRAS. No añadir perfiles, login, ajustes de administración ni más secciones principales sin autorización. Histórico privado de compras realizadas, productos adquiridos y gastos consultables; conservar cantidades y precios de referencia históricos. Mostrar gasto real solo con ticket validado, desglose por destino cuando pueda conciliarse; no confundir estimación con gasto real. Filtros concretos, cierre y tratamiento de pendientes siguen por definir.
 
+## Productos habituales aprobados
+Incluir recomendaciones de productos frecuentes dentro de HACER LA COMPRA, derivadas de compras anteriores mediante conteos deterministas. No crear un cuarto apartado principal, ni IA, ni exigir marcar favoritos. No añadir automáticamente. Cada incorporación respeta destino activo, modalidad de cantidad y precio de referencia; no inventar cantidades/pesos. Evitar doble conteo compra/ticket y excluir pendientes no comprados. El algoritmo exacto sigue pendiente.
+
 ## Datos
 - Transcribir literalmente las denominaciones de ticket en el catálogo privado y conservar la fuente y fecha allí.
 - No inventar precios, cantidades, pesos, formatos, identificadores de comercio ni equivalencias.

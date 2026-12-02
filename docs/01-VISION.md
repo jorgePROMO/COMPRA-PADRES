@@ -15,10 +15,13 @@ Catálogo personalizado a partir de tickets y nombres cotidianos, Google Sheets 
 Interfaz compacta: desplegar controles de cantidad únicamente al pulsar un producto. Durante la compra permitir añadir imprevistos por búsqueda o texto libre si no existe referencia. Tras cada compra, permitir subir el ticket desde la app para ampliar/actualizar el catálogo. Se estudiarán 4–5 tickets de muestra para definir reglas deterministas de lectura; no integrar agentes de IA en la aplicación. La lectura automática se validará antes de confiar en ella; no inferir destinatarios de un ticket.
 
 ## Propuestas a validar
-Favoritos; precio opcional de estantería, revisión de equivalencias y tratamiento de errores de lectura; política de cierre.
+Precio opcional de estantería, revisión de equivalencias y tratamiento de errores de lectura; política de cierre.
 
 ## Fuera de alcance inicial
 Pago, pedidos a Mercadona, catálogo completo de la cadena, stock en tiempo real, IA incorporada, cuentas de usuario e inicio de sesión, otros supermercados. No se garantiza el precio vigente en tienda.
 
 ## Menú e histórico (aprobados v0.10)
 La pantalla principal tiene únicamente HACER LA COMPRA, SUBIR TICKET y MIS COMPRAS. Histórico privado para consultar compras anteriores, productos adquiridos y gastos, sin tareas de administración para los usuarios. El diseño visual, filtros exactos y política de cierre no se han cerrado.
+
+## Productos habituales (aprobado v0.11)
+Mostrar automáticamente productos frecuentes dentro de HACER LA COMPRA utilizando historial real, sin IA ni configurar favoritos. Facilitar su incorporación voluntaria a la lista con el destino seleccionado y los controles acordados. El método concreto de ranking queda por validar.

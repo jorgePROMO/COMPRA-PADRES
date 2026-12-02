@@ -31,3 +31,6 @@ Operación de cierre con compra_id, version y clave idempotente; snapshot de can
 
 ## Separación de operaciones de ticket (propuesta técnica v0.9)
 Recepción con ticket_id y archivo privado, extracción/validación por ticket_id, consulta de candidatas a partir de datos validados y operación explícita de vinculación ticket_id + compra_id + control de versión/idempotencia. Confirmar que la compra existe y fue realizada; evitar duplicados o sobrescrituras concurrentes. Conciliación por separado; no asumir que el enlace valida todas las líneas. No requiere IA ni elección de compra previa a la subida. Las tecnologías y controles concretos permanecen pendientes.
+
+## Sugerencias de habituales (v0.11)
+Requisito de sugerencias deterministas a partir de histórico. Propuesta: agregación por producto canónico y compra distinta en capa servidor, reutilizar catálogo y endpoint de incorporación existente; caché opcional invalidada al cambiar historial o reconciliar ticket. No servicios IA ni nuevas credenciales por esta función. Validar estrategia de almacenamiento y rendimiento en diseño.

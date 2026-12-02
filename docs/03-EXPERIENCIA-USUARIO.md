@@ -44,3 +44,6 @@ Propuesta de interfaz: resumen del ticket con fecha/hora/importe y número de l�
 
 ## Menú principal e histórico (v0.10)
 Aprobado: tres accesos grandes desde inicio, HACER LA COMPRA (lista compartida, pendientes/carro), SUBIR TICKET (analizar y elegir compra después) y MIS COMPRAS (compras anteriores y gastos). No añadir cuarto apartado principal, perfiles ni administración. Propuesta de histórico: listado cronológico de compras, fecha, total y estado del ticket; pulsar para abrir detalle de productos, cantidades, precios registrados y destinos. Mostrar gastos verificados y estimaciones claramente diferenciados. Filtros semana/mes/año y subtotales CASA/ABUELA son propuesta de presentación; no atribuir importes ambiguos. Diseño visual final pendiente.
+
+## Productos habituales (v0.11)
+Dentro de HACER LA COMPRA, acceso compacto a productos comprados frecuentemente. Mostrar nombre familiar y precio registrado (o pendiente). El botón + respeta CASA/ABUELA activo; para productos a granel abrir modalidad y cantidad antes de confirmar. Mantener buscador accesible. No añadir sin pulsación ni pedir configuración de favoritos. Propuesta: lista corta y desplegable bajo buscador, ordenada por frecuencia y recencia; si no hay datos, ocultar sección o explicar brevemente. Ubicación y límites concretos pendientes de diseño.

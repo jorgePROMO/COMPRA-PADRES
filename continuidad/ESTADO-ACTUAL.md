@@ -1,4 +1,4 @@
-# Estado actual del proyecto — v0.10
+# Estado actual del proyecto — v0.11
 
 Última actualización: 2026-12-02. Rama de referencia: main.
 **Fase 1: DOCUMENTACIÓN ABIERTA.** No iniciar código, infraestructura, Google Sheets, Vercel ni procesamiento operativo sin autorización expresa.
@@ -25,6 +25,7 @@ Consultar los documentos específicos antes de modificarlos y verificar el estad
 - Subida posterior de ticket independiente de compra: analizar y validar primero; después preguntar cuál de las compras realizadas corresponde y vincular solo tras elección confirmada. Conservar compras realizadas seleccionables.
 - Menú principal con tres apartados: HACER LA COMPRA, SUBIR TICKET y MIS COMPRAS.
 - Histórico privado aprobado: consultar compras anteriores, productos adquiridos y gastos, distinguir total real y estimado.
+- Productos habituales automáticos dentro de HACER LA COMPRA, basados en frecuencia del histórico, sin IA ni favoritos manuales; añadir voluntariamente al destino activo.
 - Continuidad entre conversaciones: mantener esta carpeta al día con cada avance.
 
 ## Trabajo realizado
@@ -39,13 +40,15 @@ Consultar los documentos específicos antes de modificarlos y verificar el estad
 - En v0.7: fila desplegable, imprevistos, subida de tickets y ausencia de agentes IA documentados (commit f578545).
 - En v0.8: propuesta de cierre e histórico (commit a2d7c4c).
 - En v0.9: subida, análisis y elección posterior de compra documentados (commit fc81824).
-- En v0.10: histórico y menú de tres apartados aprobados (D-037 y D-042); filtros concretos propuestos (D-043). Cierre y conciliación pendientes. Verificar main.
+- En v0.10: histórico y menú de tres apartados aprobados (commit d5083b3).
+- En v0.11: habituales automáticos aprobados (D-044); algoritmo y presentación propuestos (D-045). Cierre y conciliación siguen pendientes; no implementación. Verificar main.
 
 ## Pendientes / propuestas no aprobadas
 - Recibir y estudiar 4–5 tickets de muestra (solo uno revisado hasta ahora); especificar parser, validar extracción/conciliación y excepciones. Confirmar equivalencias, formatos y productos sin identificar.
 - Definir conciliación de productos libres, precio pendiente/estantería, excepciones de subida/vínculo posterior, reparto de diferencias y flujo de cierre; no inferir destinatarios del ticket.
 - Definir fuente de pesos medios por pieza, paso de incremento de granel, tratamiento de paquetes variables; kg/piezas ya aprobado.
 - Definir cierre/nueva compra, devolución de carro a pendientes, tratamiento de diferencia no recogida (descartar o conservar pendiente), edición en carro y visualización exacta de importes y progreso; selector independiente por móvil, ubicación de subtotales, fila visual agrupada y botón − por destino activo son propuestas.
+- Concretar ranking y presentación de habituales, ventana temporal y tratamiento de compras sin ticket o muestras iniciales.
 - Validar arquitectura: Google Sheets como catálogo, posible pestaña de lista compartida o almacenamiento transaccional alternativo, sincronización y concurrencia; protección transparente sin login cotidiano.
 - Cerrar requisitos, diseño y privacidad antes de aprobar cambio de fase. No hay app operativa ni pruebas de software ejecutadas.
 

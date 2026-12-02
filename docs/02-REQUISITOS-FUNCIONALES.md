@@ -54,4 +54,8 @@ Estado: borrador. R = requisito expresado; P = propuesta pendiente.
 | RF-42 | R | Abrir una compra anterior y consultar productos adquiridos y gasto registrado; conservar cantidades, fecha e importes históricos, sin sustituirlos por precios actuales. |
 | RF-43 | P | Filtros sencillos de semana, mes y año y resumen por destino; diferenciar gastos verificados de estimaciones y evitar dobles contabilizaciones. |
 
+| RF-44 | R | Mostrar productos habituales automáticamente dentro de HACER LA COMPRA, a partir de compras anteriores mediante conteo convencional, sin IA ni favoritos manuales. |
+| RF-45 | R | Incorporar voluntariamente un producto habitual al destino activo, usando precio de referencia, controles y modalidad de cantidad acordados; no añadirlo sin acción del usuario. |
+| RF-46 | P | Ordenar sugerencias por frecuencia en compras distintas y recencia, con un número reducido de resultados; excluir pendientes no comprados, referencias no identificadas y duplicados. Mostrar estado vacío si no hay historial suficiente. |
+
 No hay compra, pago ni pedido en línea. Las funciones P requieren validación.
