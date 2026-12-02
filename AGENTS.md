@@ -68,3 +68,6 @@ Actualizar documentación y registro de decisiones juntos cuando proceda. En cad
 
 ## Transición autorizada v0.26
 El responsable aprobó expresamente doc 13 y cerró fase 1 el 2026-12-02. Las instrucciones anteriores de no iniciar fase 2 quedan sustituidas por esta autorización limitada: diseñar y crear base privada, comprobar permisos y consistencia con datos ficticios; ingesta de tickets reales solo después de superar G2. No iniciar fases 3–5, contratar servicios, publicar datos privados ni cambiar arquitectura sin nueva aprobación. No pedir más listas antiguas. Registrar avances en continuidad y verificar main.
+
+## Base física v0.27
+BASE DE DATOS - MERCADONA existe en carpeta autorizada COMPRA PADRES; 10 pestañas, esquema 0.1 y 14 parámetros comprobados. No crear duplicado. Consultar doc 14 para cabeceras, buscar por título dentro de carpeta privada. Prueba ficticia reversible correcta solo con conector; no G2. ingesta_habilitada=false; no cargar tickets reales hasta validar ruta serializada, idempotencia, cierre y recuperación. No almacenar IDs privados, credenciales ni enlaces en repo público.

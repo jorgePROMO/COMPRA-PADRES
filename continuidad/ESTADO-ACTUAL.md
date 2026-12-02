@@ -1,4 +1,4 @@
-# Estado actual del proyecto — v0.26
+# Estado actual del proyecto — v0.27
 
 Última actualización: 2026-12-02. Rama de referencia: main.
 **Fase 1: CERRADA. Fase 2: BASE DE DATOS EN CURSO.** Autorización expresa recibida. Diseñar y crear base privada, validar permisos y concurrencia con datos ficticios antes de ingesta real. No iniciar fases 3–5 ni añadir servicios/costes sin aprobación.
@@ -69,7 +69,8 @@ Consultar los documentos específicos antes de modificarlos y verificar el estad
 - En v0.23: PWA y Web Push (commit 12488cb).
 - En v0.24: tipos push y configuración seleccionable (commit e2fb7b2).
 - En v0.25: propuesta consolidada (commit f615162).
-- En v0.26: aprobación expresa D-073 a D-077, cierre fase 1 e inicio fase 2. G1 superada por autorización; G2 pendiente de pruebas. No se ha creado base todavía al registrar transición.
+- En v0.26: aprobación expresa y transición a fase 2 (commit 73aaef6), G1 superada.
+- En v0.27: creada base Sheets privada en carpeta COMPRA PADRES, 10 pestañas y 14 parámetros, doc 14. TICKETS RECIBIDOS creada, originales intactos. Permisos, cabeceras, escritura/lectura ficticia agrupada y limpieza verificados. G2 pendiente. Ingesta false; no tickets reales cargados.
 
 ## Pendientes / propuestas no aprobadas
 - Estudio de siete tickets completado; validar especificación del lector, clasificación de formatos y equivalencias, casos no observados (OCR, descuentos, devoluciones) y muestras independientes cuando se implemente.
@@ -82,10 +83,10 @@ Consultar los documentos específicos antes de modificarlos y verificar el estad
 - Cerrar requisitos, diseño y privacidad antes de aprobar cambio de fase. No hay app operativa ni pruebas de software ejecutadas.
 
 ## Próximo paso concreto
-Crear diccionario físico de diez tablas y base privada de Google Sheets en carpeta compartida del proyecto. Validar permisos de lectura/escritura y pruebas ficticias de serialización, idempotencia y cierre; no ingestar tickets reales hasta superar G2. Si herramientas no permiten probar la ruta de escritura concurrente, registrar bloqueo sin simular éxito. No solicitar más listas antiguas.
+Configurar y probar ruta de escritura única serializada en entorno aislado con Apps Script LockService candidato, idempotencia, versiones, cierre y recuperación; documentar resultados y permisos del futuro backend. Base ya creada, no duplicar. Localizar por nombre en carpeta privada autorizada. No cargar tickets reales ni habilitar ingesta hasta G2. Si Sheets no supera pruebas, proponer alternativa y solicitar aprobación. No pedir más listas antiguas.
 
 ## Bloqueos
-Ninguno de acceso a GitHub detectado al inicio de esta sesión; las propuestas técnicas aún no están verificadas. No se han creado hojas, servicios ni despliegues. Si falta un ticket o acceso privado, pedir solo ese dato; no reconstruirlo ni exponer enlaces privados.
+Importación XLSX falló dos veces por argumentos; resuelto por creación nativa y batchUpdate. No hay herramienta directa disponible para crear/ejecutar proyecto Apps Script ni ruta de servidor configurada. Escritura básica verificada con conector, no concurrencia; G2 pendiente. Permisos de backend, almacenamiento técnico de operaciones/sesiones y plan Vercel no verificados. No hay despliegues ni costes añadidos. Revisión de formato por metadatos, no navegador.
 
 ## Regla de actualización
 Actualizar este archivo y añadir entrada en REGISTRO-DE-SESIONES.md junto con cualquier cambio sustantivo de requisitos, documentos, implementación o estado, en el mismo commit cuando sea posible. Registrar resultados verificados, límites y siguiente paso. No registrar información personal ni credenciales.

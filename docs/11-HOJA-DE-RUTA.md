@@ -35,6 +35,12 @@
 ## Fase 2 — Base de datos (EN CURSO)
 Organizar Drive sin mover/borrar originales, definir columnas, crear Sheets privado, validar permisos y concurrencia con datos ficticios. Ingestar tickets únicamente tras superar G2. Pruebas pendientes de fase 1 se trasladan a las fases correspondientes; no se consideran ejecutadas.
 
+- [x] Definir y crear esquema físico inicial (10 pestañas, 14 parámetros).
+- [x] Comprobar permisos de carpeta y base y lectura/escritura reversible con datos ficticios.
+- [x] Crear TICKETS RECIBIDOS sin alterar originales.
+- [ ] Configurar y probar ruta serializada, idempotencia, cierre y recuperación (G2).
+- [ ] Ingestar siete tickets de referencia tras G2 y validar catálogo.
+
 ## Fase 3 — Diseño (PENDIENTE)
 Prototipo móvil, validar con usuarios, fijar diseño y reglas de interacción.
 

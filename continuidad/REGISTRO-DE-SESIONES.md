@@ -145,3 +145,8 @@ Registro acumulativo. Añadir una entrada por avance sustantivo, no borrar el hi
 ## 2026-12-02 — v0.26 — Cierre fase 1, inicio fase 2
 - Autorización expresa del responsable: propuesta consolidada aprobada, fase documental cerrada y fase 2 autorizada. D-073 a D-077 aprobadas. G1 superada.
 - Fase 2 limitada a base de datos y comprobaciones; ingesta real tras G2. No infraestructura adicional ni fases posteriores sin autorización. Pendiente diccionario físico, creación privada y pruebas de permisos/concurrencia.
+
+## 2026-12-02 — v0.27 — Base física creada
+- Base nativa BASE DE DATOS - MERCADONA creada en carpeta autorizada, privada; 10 pestañas, esquema 0.1, 14 parámetros y zona Europe/Madrid. Carpeta TICKETS RECIBIDOS privada creada; 7 originales intactos. Doc 14 documenta columnas y evidencia, no IDs privados.
+- Importación XLSX devolvió INVALID_ARGUMENT dos veces; alternativa nativa verificada. 279 peticiones batchUpdate correctas; lectura de cabeceras/config, permisos y formatos de cabeceras comprobados. Escritura agrupada de dos filas ficticias en LISTA_ACTIVA/COMPRAS, readback correcto y limpieza verificada. No registros reales ni ficticios persistentes en tablas de negocio.
+- G2 no superada: falta configurar ruta serializada, idempotencia, cierre, recuperación y autorización del futuro backend. No herramienta directa para Apps Script disponible. ingesta_habilitada=false, no importar tickets reales ni comenzar fase 3. Siguiente: preparar y ejecutar pruebas de G2 en entorno aislado.

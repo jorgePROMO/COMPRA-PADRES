@@ -26,3 +26,6 @@ Autorizar lectura/escritura de preferencias solo para instalación correspondien
 
 ## Puertas de seguridad v0.25
 Doc 13 propone alta única revocable, autorización servidor, CSRF, privacidad de caché, endpoints y uploads, permisos mínimos de Drive/Sheets, límites y recuperación. Pendiente aprobación y pruebas. No se han solicitado credenciales ni creado sesiones.
+
+## Verificación inicial v0.27
+Permisos de carpeta principal, base y TICKETS RECIBIDOS: propietario único, no compartidos. No se modificaron permisos. Autorización del conector no demuestra autorización del futuro servidor; no hay credenciales de PWA ni permisos de backend configurados. No publicar enlace/ID privado.

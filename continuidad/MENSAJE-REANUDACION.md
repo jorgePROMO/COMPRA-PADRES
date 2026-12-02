@@ -7,3 +7,5 @@ Copia el texto siguiente en una conversación nueva de ChatGPT, con la conexión
 Este mensaje apunta a rutas estables, por lo que sirve también en fases posteriores. El estado vigente está en ESTADO-ACTUAL.md, no en esta plantilla.
 
 Actualización v0.26: fase 1 cerrada y fase 2 expresamente autorizada. Consultar ESTADO-ACTUAL vigente; crear base privada y validar G2 antes de ingesta. No interpretar mensajes anteriores de fase 1 como bloqueo de fase 2.
+
+Actualización v0.27: base Sheets privada ya creada, no duplicar. Doc 14 para esquema exacto; ingesta deshabilitada. G2 pendiente de ruta serializada y pruebas reales; continuar fase 2.

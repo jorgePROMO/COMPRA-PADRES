@@ -1,7 +1,7 @@
 # COMPRA-PADRES
 Aplicación familiar para gestionar la lista de la compra de Mercadona, con catálogo personalizado, equivalencias de productos y estimación del gasto.
 
-**Estado:** fase 1 cerrada; fase 2 — base de datos autorizada (v0.26, 2026-12-02). No existe todavía una aplicación operativa.
+**Estado:** fase 1 cerrada; fase 2 — base de datos autorizada (v0.27, 2026-12-02). No existe todavía una aplicación operativa.
 
 ## Objetivo
 Que los usuarios puedan escribir los nombres que utilizan habitualmente, elegir un producto, indicar su cantidad y conocer el importe aproximado antes y durante la compra.
@@ -64,6 +64,9 @@ La aplicación será una PWA móvil instalable con capacidad de recibir notifica
 ## Propuesta consolidada de cierre (v0.25)
 Consultar [13 — Propuesta de cierre documental](docs/13-PROPUESTA-CIERRE-DOCUMENTAL.md): arquitectura condicionada a pruebas, parámetros iniciales, interacción, excepciones y puertas de aceptación. Conformidad con configuración de notificaciones registrada. Aprobación expresa D-073 a D-077 recibida; fase 2 autorizada. Crear esquema privado y validar permisos, serialización e idempotencia con datos ficticios antes de ingesta real. No iniciar fases 3–5 ni contratar servicios sin autorización.
 
+## Base física creada (v0.27)
+Google Sheets privado BASE DE DATOS - MERCADONA con diez pestañas y 14 parámetros, en carpeta autorizada COMPRA PADRES. Carpeta TICKETS RECIBIDOS creada; originales TICKETS REFERENCIA intactos. Escritura/lectura y limpieza de datos ficticios verificadas; no se ha probado ruta concurrente de servidor. Ingesta deshabilitada hasta G2. Ver [14 — Esquema físico](docs/14-ESQUEMA-FISICO-SHEETS.md).
+
 ## Retomar el proyecto en otra conversación
 Empezar siempre por [continuidad/ESTADO-ACTUAL.md](continuidad/ESTADO-ACTUAL.md), [continuidad/REGISTRO-DE-SESIONES.md](continuidad/REGISTRO-DE-SESIONES.md) y [continuidad/MENSAJE-REANUDACION.md](continuidad/MENSAJE-REANUDACION.md). El responsable puede copiar el mensaje de reanudación a un chat nuevo; el agente debe leer la rama main vigente, no asumir que conserva la conversación anterior. Actualizar continuidad con cada cambio sustantivo.
 
@@ -85,5 +88,7 @@ Empezar siempre por [continuidad/ESTADO-ACTUAL.md](continuidad/ESTADO-ACTUAL.md)
 | [12 - Registro de decisiones](docs/12-REGISTRO-DE-DECISIONES.md) | Aprobadas y pendientes |
 
 | [13 - Propuesta de cierre documental](docs/13-PROPUESTA-CIERRE-DOCUMENTAL.md) | Parámetros iniciales, arquitectura y puertas de aceptación |
+
+| [14 - Esquema físico Sheets](docs/14-ESQUEMA-FISICO-SHEETS.md) | Columnas creadas, configuración y evidencia de pruebas iniciales |
 
 El repositorio no almacena tickets, listas familiares completas, identificadores de transacción ni credenciales. Los ejemplos documentales no constituyen el catálogo operativo.

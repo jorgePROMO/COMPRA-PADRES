@@ -221,3 +221,6 @@ Escenarios documentales de aceptación futura. No ejecutados contra una aplicaci
 Los precios usados en ejemplos no garantizan la tarifa vigente. Revisión privada de la primera fuente: 49 líneas de producto, 45 descripciones distintas, varias unidades y productos a peso. No se incluye el original.
 
 Estudio v0.19: siete PDF revisados, extracción local de estudio de 225 líneas de producto más cuatro servicios, siete sumatorios y 52 multiplicaciones explícitas correctas. Estos resultados no equivalen a ejecución de los casos CP ni a validación independiente de un lector de producción. Fotos/escaneos, descuentos, devoluciones, identidad de productos, concurrencia y seguridad no probados.
+
+## Evidencia ejecutada v0.27 (alcance limitado)
+Base nativa: 10 cabeceras y 14 parámetros comprobados, permisos propietario, escritura agrupada de dos filas ficticias LISTA_ACTIVA/COMPRAS, lectura y limpieza verificada. Prueba de infraestructura básica, no ejecución de CP-160/161/162/181/182 de concurrencia, cierre o idempotencia. G2 pendiente; no declarar casos de software superados.

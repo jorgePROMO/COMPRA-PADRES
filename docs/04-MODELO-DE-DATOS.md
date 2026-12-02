@@ -99,3 +99,6 @@ Requisito de configuración de tipos seleccionables. Propuesta de persistencia p
 
 ## Consolidación v0.25
 Doc 13 propone parámetros iniciales y puertas de aceptación; diez tablas lógicas aprobadas permanecen. Diccionario físico de columnas, IDs, estados, restricciones, versionado y almacenamiento técnico en fase 2 autorizada. No crear hojas todavía; no guardar credenciales en CONFIGURACION.
+
+## Implementación física inicial v0.27
+La base Sheets nativa y diez pestañas existen; doc 14 contiene orden exacto de columnas y formatos. Cabeceras y configuración verificados. No se han importado tickets ni productos reales. IDs y restricciones requieren implementación en ruta de escritura; Sheets no impone claves/relaciones por sí mismo. Almacenamiento técnico de idempotencia y acceso pendiente de G2.

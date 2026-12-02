@@ -75,3 +75,6 @@ Tipos aprobados y configuración seleccionable. Propuesta: persistir preferencia
 
 ## Consolidación técnica v0.25
 Ver doc 13: Sheets primera opción condicionada a prueba de ruta única de escritura, serialización e idempotencia; Apps Script LockService candidato, no garantía sin validación; API Vercel y polling 10 s en primer plano propuestos. Validar permisos Drive mediante autorización humana o equivalente; no asumir propiedad de cuenta de servicio. Validar límites, cron, plan y costes. No servicios alternativos ni implementación sin aprobación. Fuentes oficiales y criterios en doc 13.
+
+## Evidencia fase 2 v0.27
+Creación, lectura y escritura agrupada reversible verificadas con conector Google autorizado; no equivalen a ruta única autenticada de futura PWA ni prueba de concurrencia. Doc 14 define puerta G2. No hay acceso directo de herramientas a creación/ejecución Apps Script; configurar proyecto de prueba autorizado, comprobar bloqueo, idempotencia y fallos antes de ingesta. No crear otra fuente de verdad.
