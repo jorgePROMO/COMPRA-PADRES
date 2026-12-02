@@ -1,4 +1,4 @@
-# Estado actual del proyecto — v0.8
+# Estado actual del proyecto — v0.9
 
 Última actualización: 2026-12-02. Rama de referencia: main.
 **Fase 1: DOCUMENTACIÓN ABIERTA.** No iniciar código, infraestructura, Google Sheets, Vercel ni procesamiento operativo sin autorización expresa.
@@ -22,6 +22,7 @@ Consultar los documentos específicos antes de modificarlos y verificar el estad
 - Filas compactas con cantidades/recogida desplegables al seleccionar producto.
 - Añadir imprevistos durante compra: buscar producto o escribir nombre libre si no existe. Mantener destino y cantidad.
 - Subir ticket desde la app tras cada compra. No integrar agentes IA en runtime; estudiar 4–5 tickets para reglas de extracción y búsqueda.
+- Subida posterior de ticket independiente de compra: analizar y validar primero; después preguntar cuál de las compras realizadas corresponde y vincular solo tras elección confirmada. Conservar compras realizadas seleccionables.
 - Continuidad entre conversaciones: mantener esta carpeta al día con cada avance.
 
 ## Trabajo realizado
@@ -34,18 +35,19 @@ Consultar los documentos específicos antes de modificarlos y verificar el estad
 - En v0.5: sustitución de tachado por dos vistas (commit be3e723).
 - En v0.6: ajuste de cantidades por destino al recoger documentado (commit ca2dfdf).
 - En v0.7: fila desplegable, imprevistos, subida de tickets y ausencia de agentes IA documentados (commit f578545).
-- En v0.8: propuesta de cierre de compra, gestión de pendientes, histórico, ticket posterior y conciliación documentada (D-036 a D-039). No se ha aprobado todavía; demostración local, no app. Verificar main.
+- En v0.8: propuesta de cierre e histórico (commit a2d7c4c).
+- En v0.9: subida posterior, análisis primero y elección de compra después aprobados (D-040); sugerencia y excepciones propuestas (D-041). El resto de cierre/histórico detallado y conciliación no está aprobado aún. Demostración local, no app. Verificar main.
 
 ## Pendientes / propuestas no aprobadas
 - Recibir y estudiar 4–5 tickets de muestra (solo uno revisado hasta ahora); especificar parser, validar extracción/conciliación y excepciones. Confirmar equivalencias, formatos y productos sin identificar.
-- Definir conciliación de productos libres, precio pendiente/estantería, subida y asociación del ticket con compra, reparto de diferencias y flujo de cierre; no inferir destinatarios del ticket.
+- Definir conciliación de productos libres, precio pendiente/estantería, excepciones de subida/vínculo posterior, reparto de diferencias y flujo de cierre; no inferir destinatarios del ticket.
 - Definir fuente de pesos medios por pieza, paso de incremento de granel, tratamiento de paquetes variables; kg/piezas ya aprobado.
 - Definir cierre/nueva compra, devolución de carro a pendientes, tratamiento de diferencia no recogida (descartar o conservar pendiente), edición en carro y visualización exacta de importes y progreso; selector independiente por móvil, ubicación de subtotales, fila visual agrupada y botón − por destino activo son propuestas.
 - Validar arquitectura: Google Sheets como catálogo, posible pestaña de lista compartida o almacenamiento transaccional alternativo, sincronización y concurrencia; protección transparente sin login cotidiano.
 - Cerrar requisitos, diseño y privacidad antes de aprobar cambio de fase. No hay app operativa ni pruebas de software ejecutadas.
 
 ## Próximo paso concreto
-Solicitar aprobación de propuesta v0.8: finalizar, archivar histórico, conservar o descartar pendientes y permitir ticket posterior sin bloquear nueva lista. Después validar tratamiento de cantidades restantes, devolución y conciliación de productos imprevistos. Cuando el responsable aporte los tickets adicionales, estudiar las muestras sin iniciar implementación. Registrar cada respuesta y decisión. Resolver fuentes de pesos medios, paquetes variables y demás pendientes antes de cerrar fase, salvo nueva prioridad del responsable.
+Validar reglas del cierre: qué hacer con pendientes no comprados y cuándo iniciar nueva compra; aprobar histórico detallado y gestión de excepciones del ticket. El orden de subir, analizar y después elegir compra ya está decidido. Después validar cantidades restantes, devolución y conciliación de imprevistos. Cuando el responsable aporte los tickets adicionales, estudiar las muestras sin iniciar implementación. Registrar cada respuesta y decisión. Resolver fuentes de pesos medios, paquetes variables y demás pendientes antes de cerrar fase, salvo nueva prioridad del responsable.
 
 ## Bloqueos
 Ninguno de acceso a GitHub detectado al inicio de esta sesión; las propuestas técnicas aún no están verificadas. No se han creado hojas, servicios ni despliegues. Si falta un ticket o acceso privado, pedir solo ese dato; no reconstruirlo ni exponer enlaces privados.

@@ -62,7 +62,7 @@ Escenarios documentales de aceptación futura. No ejecutados contra una aplicaci
 | CP-52 | Añadir producto conocido no previsto durante la compra | Incorporación con cantidad y destino, precio de catálogo; opción de carro directo propuesta |
 | CP-53 | Buscar nombre inexistente y escribirlo libremente | Registrar provisional con literal, cantidad y destino; no inventar precio ni SKU |
 | CP-54 | Producto de precio desconocido | Total conocido marcado parcial; no contabilizar precio cero como confirmado (propuesta) |
-| CP-55 | Subir ticket al acabar la compra | Original privado asociado a compra, confirmación de recepción; estado de lectura separado |
+| CP-55 | Subir ticket al acabar la compra | Original privado recibido sin compra previa; lectura y validación antes de elegir y confirmar compra |
 | CP-56 | Subir otra vez mismo ticket | Detectar duplicado; no repetir observaciones de precio (propuesta) |
 | CP-57 | PDF digital con líneas a granel y varias unidades | Extraer con reglas y validar importes/total; pendiente probar muestras |
 | CP-58 | Foto borrosa o ticket no conciliado | Conservar original y dejar revisión; no actualizar catálogo dudoso (propuesta) |
@@ -75,10 +75,18 @@ Escenarios documentales de aceptación futura. No ejecutados contra una aplicaci
 | CP-64 | Finalizar con pendientes y elegir conservar | Trasladar solo pendientes a nueva lista con cantidades/destinos; excluirlos de compra cerrada (propuesta) |
 | CP-65 | Finalizar con pendientes y elegir descartar | No trasladar ni contabilizar pendientes como comprados (propuesta) |
 | CP-66 | Ambos móviles intentan finalizar simultáneamente | Una sola compra cerrada y una nueva activa; no duplicar ni perder cambios (propuesta) |
-| CP-67 | Adjuntar ticket de compra anterior después de empezar otra | Vincular a compra_id correcto; no alterar lista activa (propuesta) |
+| CP-67 | Adjuntar ticket de compra anterior después de empezar otra | Analizar primero; elegir y confirmar compra realizada anterior; no alterar lista activa |
 | CP-68 | Ticket falla lectura | Original privado conservado, revisión pendiente, sin actualizar precios dudosos ni bloquear nueva lista (propuesta) |
 | CP-69 | Estimado 96,90 EUR y ticket verificado 98,15 EUR | Diferencia 1,25 EUR; no repartir diferencia sin evidencia (propuesta, datos ficticios) |
 | CP-70 | Cambiar precio del catálogo tras cierre | Histórico conserva instantánea de estimado y total real originales (propuesta) |
 | CP-71 | Ticket con destinos no conciliados | Mostrar total real global y desglose estimado/no asignado, sin inventar reparto (propuesta) |
+
+| CP-72 | Subir ticket sin indicar compra | Guardar recibido con ticket_id, analizar; no asociar aún a compra |
+| CP-73 | Lectura correcta y validada | Preguntar a qué compra realizada corresponde; permitir elección y confirmación |
+| CP-74 | Hay dos compras del mismo día | Permitir elegir la correcta; sugerencia por hora/importe solo orientativa (propuesta) |
+| CP-75 | Lectura no validada | Conservar sin vincular definitivamente; revisión/reintento (propuesta) |
+| CP-76 | Usuario no confirma vínculo o ninguna coincide | No modificar compras; conservar ticket pendiente (propuesta) |
+| CP-77 | Ticket ya vinculado o compra ya tiene ticket | No duplicar ni sobrescribir silenciosamente; resolver excepción (propuesta) |
+| CP-78 | Selección de una compra antigua y confirmación | Guardar vínculo explícito; no modificar la lista activa; preservar asignaciones |
 
 Los precios usados en ejemplos no garantizan la tarifa vigente. Revisión privada de la primera fuente: 49 líneas de producto, 45 descripciones distintas, varias unidades y productos a peso. No se incluye el original.

@@ -46,7 +46,10 @@ Fecha de arranque documental: 2026-12-02. Estados: APROBADA (expresada por respo
 
 | D-036 | PROPUESTA | FINALIZAR COMPRA desde EN EL CARRO; confirmar si pendientes se trasladan o descartan; crear siguiente lista al archivar lo recogido. |
 | D-037 | PROPUESTA | Histórico privado por fecha con detalle, importes estimados de cierre y total real de ticket verificado; sumas sencillas semanales/mensuales. |
-| D-038 | PROPUESTA | Adjuntar ticket al finalizar o después desde histórico, manteniendo compra_id y estado pendiente; no bloquear nueva compra por fallo de lectura. |
+| D-038 | SUSTITUIDA | Propuesta anterior de adjuntar desde compra/histórico; sustituida por D-040. La recuperación de fallos y no bloquear nueva compra sigue como propuesta D-041. |
 | D-039 | PROPUESTA | Conciliar estimación con total de caja, separar diferencia e importes sin asignar; desglose real CASA/ABUELA únicamente cuando hay evidencia suficiente. |
+
+| D-040 | APROBADA | Subir ticket tras la compra, también al llegar a casa, sin elegir compra primero. Analizar y validar todos los productos/datos; preguntar a qué compra realizada corresponde; el usuario elige y confirma vínculo. Requiere conservar compras realizadas para selección. |
+| D-041 | PROPUESTA | Sugerir compra por fecha/hora/importe, mostrar candidatas y permitir dejar ticket sin vincular. Mantener estados separados, detectar duplicados/vínculos previos, gestionar error o corrección sin bloquear nueva lista. |
 
 El registro se actualiza al recibir instrucciones explícitas; no interpretar el silencio como aprobación.

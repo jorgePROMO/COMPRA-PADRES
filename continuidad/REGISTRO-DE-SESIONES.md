@@ -53,3 +53,8 @@ Registro acumulativo. Añadir una entrada por avance sustantivo, no borrar el hi
 - Documentadas D-036 a D-039 como propuestas: finalizar compra desde carro, conservar o descartar pendientes, archivar lo recogido y abrir nueva lista; histórico sencillo, ticket al cierre o posterior, conciliación con importe real y reparto por destino solo con evidencia.
 - Requisitos, experiencia, datos, arquitectura, reglas, pruebas y continuidad actualizados. Datos de demostración ficticios. No se ha iniciado desarrollo ni infraestructura.
 - Siguiente: validar estas propuestas con el responsable; continuar con tratamiento de diferencias y nuevas muestras de tickets.
+
+## 2026-12-02 — v0.9 — Subir, analizar y vincular ticket
+- Aprobado: subir ticket después de comprar (p. ej., al llegar a casa), sin seleccionar compra previamente. Analizar y validar datos y productos primero; después preguntar qué compra realizada corresponde y confirmar elección. D-040 reemplaza propuesta D-038; conservar compras seleccionables.
+- Propuestas D-041: sugerir por fecha/hora/importe, sin asociación automática; gestionar tickets no vinculados, duplicados, errores y correcciones sin perder datos. Cierre detallado, histórico de gastos y conciliación siguen pendientes de aprobación explícita.
+- Actualizadas reglas, requisitos, experiencia, datos, arquitectura, ingesta, pruebas y continuidad. No implementación ni servicios. Siguiente: cerrar reglas de pendientes/nueva compra e histórico, excepciones y estudio de muestras.
