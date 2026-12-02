@@ -40,3 +40,6 @@ Durante la compra, permitir introducir voluntariamente precio de estantería en 
 
 ## Edición de productos recogidos (aprobada v0.16)
 Durante compra abierta, permitir modificar cantidades y reparto desde EN EL CARRO mediante desplegables; si se retira producto, decidir devolución a pendientes o eliminación de esa compra. Recalcular presupuesto y sincronizar ambos móviles.
+
+## Cantidades no recogidas (aprobado v0.17)
+Unificar el comportamiento al recoger menos de lo previsto y al retirar cantidades del carro: elegir conservar la diferencia pendiente o no comprarla. Mantener destinos y cantidades realmente recogidas; recalcular y sincronizar.

@@ -16,6 +16,7 @@
 - [x] Aprobar recálculo automático del presupuesto activo tras aceptar cambios de precio.
 - [x] Aprobar edición opcional de precio provisional durante compra, separada del catálogo.
 - [x] Aprobar edición de cantidades desde EN EL CARRO, devolución a pendientes o descarte.
+- [x] Aprobar elección unificada de mantener o descartar diferencia al recoger menos o retirar del carro.
 - [x] Crear protocolo de continuidad entre conversaciones; mantenerlo actualizado durante todas las fases.
 - [ ] Validar equivalencias y decisiones pendientes.
 - [ ] Aprobar requisitos, datos, privacidad y experiencia.

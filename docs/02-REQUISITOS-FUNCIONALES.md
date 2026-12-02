@@ -19,7 +19,7 @@ Estado: borrador. R = requisito expresado; P = propuesta pendiente.
 | RF-14 | R | Sincronizar automáticamente las incorporaciones de ambos móviles; ambos muestran la misma lista y total sin acción manual. |
 | RF-15 | P | Gestionar cambios simultáneos sin pérdidas ni duplicaciones por reintento; informar cuando una operación no se haya guardado. |
 | RF-16 | R | Antes de añadir productos, elegir CASA o ABUELA en un selector persistente durante la incorporación. Todos los nuevos artículos se asignan al destino seleccionado hasta que se cambie; el selector no filtra por destino ninguna vista. |
-| RF-17 | P | Permitir devolver un producto del carro a pendientes en caso de error, sincronizando la operación. Al añadir nuevas cantidades de un producto recogido, conservar las recogidas y añadir solo las nuevas a pendientes; detalle de recogida parcial por validar. |
+| RF-17 | R/P | R: devolver cantidades del carro a pendientes o descartarlas según elección, sincronizar; al recoger menos, mantener la diferencia pendiente o descartarla (v0.16/v0.17). P: al añadir nuevas cantidades de un producto recogido, conservar las recogidas y añadir solo las nuevas a pendientes; concretar transiciones mixtas. |
 | RF-18 | P | Mantener selección de destino independiente en cada móvil, para que ambos puedan añadir a destinos diferentes sin interferirse. |
 
 | RF-19 | R | Pulsar + en un producto existente añade una unidad (o cantidad en su modalidad de venta) al destino activo. Si no había asignación en ese destino, crearla; nunca modificar la cantidad del otro destino. No requiere buscar el producto otra vez. |
@@ -30,7 +30,7 @@ Estado: borrador. R = requisito expresado; P = propuesta pendiente.
 | RF-23 | P | Mostrar importe estimado pendiente, importe estimado en el carro y presupuesto global constante al cambiar de estado sin modificar cantidades o precios, con contador de progreso; distinguir coste estimado de importe pagado. |
 
 | RF-24 | R | Al seleccionar un producto para recogerlo, poder aumentar o disminuir la cantidad efectivamente recogida de CASA y ABUELA, incluida asignación nueva a un destino con cero. Confirmar las cantidades elegidas, no las originalmente previstas. Recalcular importes y sincronizar el resultado. |
-| RF-25 | R/P | R: controles de cantidades y confirmación desplegables dentro de fila compacta; P: panel precargado con cantidades pendientes por destino y controles +/− independientes; permitir cancelar sin cambios. Para cantidades inferiores, elegir si descartar el resto (no se compra) o mantenerlo pendiente si se recogerá después; cero recogido no genera línea en el carro. |
+| RF-25 | R/P | R: controles de cantidades y confirmación desplegables, elegir si descartar el resto o mantenerlo pendiente al recoger menos; cero recogido no genera línea en el carro. P: panel precargado y cancelación sin cambios; detalles de interfaz y operaciones mixtas. |
 | RF-26 | R | Editar cantidades ya recogidas desde EN EL CARRO mediante desplegable por CASA/ABUELA; respetar modalidad de venta y precio aplicable, confirmar y sincronizar. |
 
 | RF-27 | R | Por defecto mostrar nombre, precio unitario si consta y cantidad prevista, con controles de recogida ocultos. Pulsar fila despliega las cantidades por destino y confirmación; colapsar sin perder datos confirmados. |
@@ -77,5 +77,7 @@ Estado: borrador. R = requisito expresado; P = propuesta pendiente.
 
 | RF-60 | R | En EN EL CARRO, aumentar/reducir cantidades y corregir reparto CASA/ABUELA; elegir si las unidades retiradas se eliminan de la compra o se devuelven a pendientes. Conservar destino/modalidad al devolver y recalcular presupuesto. |
 | RF-61 | P | Definir confirmación de transiciones mixtas (reasignación frente a retirada física, nuevas cantidades frente a pendientes existentes), consistencia concurrente y cancelación sin cambios. |
+
+| RF-62 | R | Aplicar la misma elección de conservar pendientes o no comprar al recoger inicialmente menos de lo previsto y al retirar cantidades del carro; conservar destinos y modalidad de la diferencia, recalcular importes y sincronizar. |
 
 No hay compra, pago ni pedido en línea. Las funciones P requieren validación.

@@ -33,7 +33,7 @@ Fecha de arranque documental: 2026-12-02. Estados: APROBADA (expresada por respo
 | D-025 | PROPUESTA | Importes estimados pendientes y en carro, contador, progreso, devolución por error, nuevas unidades pendientes sin alterar recogidas; confirmar tratamiento de cantidades restantes tras ajuste (ver D-027). |
 
 | D-026 | APROBADA | Ajustar cantidades efectivamente recogidas por CASA y ABUELA al seleccionar un producto para el carro; permitir más, menos y asignación nueva a otro destino. Recalcular importes según cantidades efectivas. |
-| D-027 | PROPUESTA | Panel precargado con +/− por destino y confirmación (desplegable aprobado en D-029); al recoger menos, distinguir resto descartado del que seguirá pendiente; cero recogido sin línea de carro; cancelar sin cambios. |
+| D-027 | PROPUESTA | Panel precargado con +/− por destino y cancelación sin cambios. Desplegable aprobado D-029; elección de conservar/descartar diferencia y cero recogido aprobados D-058. |
 | D-028 | PROPUESTA | Editar cantidades ya recogidas, ajustes de granel en recogida y protección contra conflictos concurrentes en la confirmación. |
 
 | D-029 | APROBADA | Fila compacta de producto por defecto; desplegar controles de recogida y cantidades al seleccionarla. |
@@ -73,6 +73,8 @@ Fecha de arranque documental: 2026-12-02. Estados: APROBADA (expresada por respo
 | D-055 | PROPUESTA | Etiquetar provisional, restaurar referencia, validar precio/base, conservar ajuste explícito frente a cambios de catálogo, definir alcance por producto/destino y no trasladarlo a nueva compra. |
 
 | D-056 | APROBADA | Editar cantidades y reparto CASA/ABUELA desde EN EL CARRO con desplegables. Al retirar unidades elegir devolver a pendientes o no comprarlas; recalcular importes y sincronizar ambos móviles. |
-| D-057 | PROPUESTA | Distinguir reasignación de destino, retirada física, recogida de pendientes y extras; definir confirmación de operaciones mixtas, cancelación y concurrencia. D-027 sobre reducción en primera recogida sigue pendiente. |
+| D-057 | PROPUESTA | Distinguir reasignación de destino, retirada física, recogida de pendientes y extras; definir confirmación de operaciones mixtas, cancelación y concurrencia. Reducción en primera recogida aprobada D-058; operaciones mixtas siguen pendientes. |
+
+| D-058 | APROBADA | Al recoger inicialmente menos de lo previsto, elegir conservar la diferencia pendiente o no comprarla, igual que al retirar del carro. Conservar destino/modalidad, recalcular y sincronizar; cero recogido no crea línea de carro. |
 
 El registro se actualiza al recibir instrucciones explícitas; no interpretar el silencio como aprobación.

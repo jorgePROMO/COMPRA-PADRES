@@ -60,3 +60,6 @@ Separar precio_referencia aceptado, precio_provisional manual opcional y precio_
 
 ## Edición de carro (v0.16)
 Requisito de editar recogidas por destino, devolver o descartar. Propuesta: transición por compra_id, producto_id/provisional_id, destino, modalidad, cantidades recogidas y pendientes, versión e identificador idempotente. Al devolver una cantidad, restarla de recogida y sumarla a pendiente del mismo destino/modalidad; al descartar, restar de recogida y registrar ajuste sin incluirlo en adquiridos. Reasignación explícita transfiere entre destinos sin crear unidades. Al aumentar, consumir pendientes correspondientes si se están recogiendo, o registrar extra si procede; política exacta pendiente. Mantener precio aplicable y trazabilidad sin modificar catálogo ni compras cerradas.
+
+## Recogida parcial (v0.17)
+Al confirmar recogida parcial, separar cantidad efectivamente recogida de diferencia conservada pendiente o descartada por destino y modalidad. No duplicar unidades ni generar línea de carro vacía. Propuesta técnica: una transición idempotente por compra y producto con control de versión; mantener recogidas anteriores si existen. Conservar la elección y estimaciones coherentes.

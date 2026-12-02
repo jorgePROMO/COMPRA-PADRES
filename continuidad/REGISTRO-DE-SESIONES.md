@@ -95,3 +95,8 @@ Registro acumulativo. Añadir una entrada por avance sustantivo, no borrar el hi
 - Aprobado D-056: editar cantidades y destinos desde EN EL CARRO mediante desplegable; al retirar unidades, elegir devolver a pendientes o no comprarlas. Recalcular importes, sincronizar y conservar destinos/modalidades.
 - Propuestas D-057: distinguir reasignaciones y retiradas físicas, aumentos de pendientes y extras; cancelación y control de concurrencia. La reducción en primera recogida D-027 sigue pendiente de confirmación específica.
 - Documentación, pruebas y continuidad actualizadas. No implementación. Siguiente: validar diferencia no recogida inicialmente y consolidar requisitos antes de analizar nuevas muestras.
+
+## 2026-12-02 — v0.17 — Recogida parcial unificada
+- Aprobado D-058: al recoger menos de lo previsto, elegir mantener diferencia pendiente o descartarla, igual que al retirar del carro. Conservar destino/modalidad, recalcular y sincronizar; no crear recogida de cero.
+- Actualizados requisitos, reglas, experiencia, datos, pruebas y continuidad. Operaciones mixtas y concurrencia pendientes de diseño; no implementación.
+- Siguiente: consolidar decisiones y revisar pendientes agrupados; estudiar muestras adicionales de tickets cuando se aporten. Mantener fase documental.

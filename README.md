@@ -1,7 +1,7 @@
 # COMPRA-PADRES
 Aplicación familiar para gestionar la lista de la compra de Mercadona, con catálogo personalizado, equivalencias de productos y estimación del gasto.
 
-**Estado:** fase documental abierta (v0.16, 2026-12-02). No existe todavía una aplicación operativa.
+**Estado:** fase documental abierta (v0.17, 2026-12-02). No existe todavía una aplicación operativa.
 
 ## Objetivo
 Que los usuarios puedan escribir los nombres que utilizan habitualmente, elegir un producto, indicar su cantidad y conocer el importe aproximado antes y durante la compra.
@@ -41,7 +41,7 @@ Un único apartado AVISOS reúne cambios de precio y nuevos productos/equivalenc
 Permitir introducir voluntariamente el precio de estantería dentro del desplegable de producto. Afecta exclusivamente al presupuesto de esa compra, no al catálogo general ni a compras cerradas. El ticket validado registra el importe real y genera alerta si difiere del precio aceptado del catálogo; el cambio definitivo requiere aceptación explícita. Distinguir referencia aceptada, precio provisional y precio real. Ver D-054/D-055.
 
 ## Edición desde el carro (aprobada v0.16)
-Permitir desplegar un producto en EN EL CARRO y aumentar o reducir cantidades por CASA/ABUELA, corregir reparto y decidir si unidades retiradas se devuelven a pendientes o se eliminan de esta compra. Recalcular importes y sincronizar ambos móviles. Conservar destino y modalidad de las devueltas. No alterar catálogo ni compras cerradas. Ver D-056; la diferencia no recogida en la confirmación inicial sigue pendiente de aprobación específica.
+Permitir desplegar un producto en EN EL CARRO y aumentar o reducir cantidades por CASA/ABUELA, corregir reparto y decidir si unidades retiradas se devuelven a pendientes o se eliminan de esta compra. Recalcular importes y sincronizar ambos móviles. Conservar destino y modalidad de las devueltas. No alterar catálogo ni compras cerradas. Ver D-056. Desde v0.17 se aplica la misma elección al recoger inicialmente menos que lo previsto: mantener la diferencia pendiente o descartarla. Conservar destino/modalidad, recalcular y sincronizar (D-058).
 
 ## Retomar el proyecto en otra conversación
 Empezar siempre por [continuidad/ESTADO-ACTUAL.md](continuidad/ESTADO-ACTUAL.md), [continuidad/REGISTRO-DE-SESIONES.md](continuidad/REGISTRO-DE-SESIONES.md) y [continuidad/MENSAJE-REANUDACION.md](continuidad/MENSAJE-REANUDACION.md). El responsable puede copiar el mensaje de reanudación a un chat nuevo; el agente debe leer la rama main vigente, no asumir que conserva la conversación anterior. Actualizar continuidad con cada cambio sustantivo.

@@ -49,3 +49,6 @@ Propuesta: operación autorizada sobre compra activa y referencia/modalidad, con
 
 ## Edición de carro (v0.16)
 Propuesta: confirmar operación de cantidades/reparto y traslado o descarte desde EN EL CARRO en servidor, con control de versión e idempotencia. Garantizar coherencia de cantidades, estados, destinos y estimaciones en ambos móviles, incluso ante cambios concurrentes. No usar mera diferencia de cantidades por destino como retirada física cuando hay reasignación explícita. Requisito aprobado; mecanismo por validar.
+
+## Recogida parcial unificada (v0.17)
+Requisito de conservar o descartar diferencia en primera recogida y retirada desde carro. Propuesta: confirmar cantidades, decisión y destino/modalidad en una sola operación consistente; evitar duplicados, pérdida de recogidas previas y sobrescritura concurrente. Mecanismo por validar.

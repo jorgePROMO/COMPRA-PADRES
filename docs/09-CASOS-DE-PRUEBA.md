@@ -146,4 +146,11 @@ Escenarios documentales de aceptación futura. No ejecutados contra una aplicaci
 | CP-127 | Ambos móviles editan el mismo producto simultáneamente | Evitar pérdida/duplicación; control de conflicto propuesto |
 | CP-128 | Cancelar edición sin confirmar | Mantener estado, cantidades y presupuesto (propuesta) |
 
+| CP-129 | 4 botellas a 0,83 EUR, recoger 2 y conservar diferencia | Carro 1,66 EUR, pendientes 1,66 EUR, total 3,32 EUR |
+| CP-130 | Mismo ejemplo y descartar diferencia | Carro 1,66 EUR, pendientes cero, total 1,66 EUR |
+| CP-131 | Recoger cero y conservar o descartar | No crear línea de carro; mantener o retirar pendientes según elección |
+| CP-132 | Recogida parcial con CASA/ABUELA | Conservar destinos y modalidad de las diferencias; no duplicar unidades; sincronizar |
+| CP-133 | Recoger cantidad prevista completa sin faltantes | No preguntar qué hacer con diferencia inexistente |
+| CP-134 | Recogida parcial de producto con recogidas anteriores | Conservar recogidas previas y cantidades pendientes correspondientes, sin doble conteo |
+
 Los precios usados en ejemplos no garantizan la tarifa vigente. Revisión privada de la primera fuente: 49 líneas de producto, 45 descripciones distintas, varias unidades y productos a peso. No se incluye el original.
