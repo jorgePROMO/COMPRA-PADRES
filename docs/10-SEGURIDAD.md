@@ -20,3 +20,6 @@ CONFIGURACION guarda solo parámetros funcionales no secretos. Las credenciales 
 
 ## Privacidad de notificaciones push (v0.23)
 Propuesta: permiso explícito por instalación, suscripción asociada a acceso autorizado del dispositivo y revocada al retirar dicho acceso. Claves privadas VAPID y endpoints/credenciales de suscripción protegidos en servidor, nunca GitHub, CONFIGURACION, URL pública ni logs. Notificaciones genéricas sin precios, productos, identificadores ni datos de pago por defecto; al pulsar, volver a validar acceso antes de mostrar información. Limitar frecuencia y envío duplicado; fallo de entrega no borra avisos internos. No se ha implementado ni verificado seguridad push.
+
+## Preferencias por instalación (v0.24, propuesta)
+Autorizar lectura/escritura de preferencias solo para instalación correspondiente; no exponer identificadores de suscripción ni claves. Revocar acceso y envíos al retirar autorización. Respetar preferencias vigentes y permisos del sistema; desactivar avisos push no elimina datos internos. Notificaciones genéricas por defecto, sin precios ni contenido privado. No añadir cuentas ni perfiles. Validar aislamiento entre dispositivos y fallos de guardado.

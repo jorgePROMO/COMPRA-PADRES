@@ -55,3 +55,6 @@ Usar referencias fiables de peso medio para presupuestar piezas de granel; ajust
 
 ## Aplicación web progresiva (v0.23)
 Aprobado: PWA instalable con notificaciones push en dispositivos compatibles y con autorización. Mantener sencillez y acceso sin login cotidiano; las funciones principales y avisos internos no dependen de permisos push. Tipos de notificación pendientes.
+
+## Preferencias de notificaciones (v0.24)
+Aprobado: apartado de configuración donde elegir notificaciones push. Tipos: cambios de precios, nuevos productos, ticket pendiente y compra finalizada desde otro teléfono. No notificar cada edición de lista. Propuesta: ajustes por instalación sin cuentas, manteniendo tres accesos principales y acceso auxiliar de configuración.

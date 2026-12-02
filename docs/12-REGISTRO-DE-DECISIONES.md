@@ -92,6 +92,10 @@ Fecha de arranque documental: 2026-12-02. Estados: APROBADA (expresada por respo
 | D-067 | PROPUESTA | PWA y API privada en Vercel, Drive privado, Sheets inicial; validar serialización, versiones, idempotencia, cierre, refresco periódico y acceso por dispositivo. Si Sheets no garantiza integridad, proponer almacén transaccional con fuente de verdad única y aprobación previa. No introducir servicios ni costes sin autorización. |
 
 | D-068 | APROBADA | La aplicación será una PWA móvil instalable con capacidad de recibir notificaciones push, condicionada a compatibilidad y permiso del dispositivo. No depender de push para funciones principales. |
-| D-069 | PROPUESTA | Web Push estándar con service worker y claves VAPID, suscripciones privadas por dispositivo, permiso en instalación, resumen de avisos relevantes, apertura autorizada de sección, contenido genérico y deduplicación. Tipos, destinatarios, cadencia y almacenamiento técnico pendientes. |
+| D-069 | PROPUESTA | Web Push estándar con service worker y claves VAPID, suscripciones privadas por dispositivo, permiso en instalación, resumen de avisos relevantes, apertura autorizada de sección, contenido genérico y deduplicación. Tipos aprobados D-070; destinatarios concretos, cadencia y almacenamiento técnico pendientes. |
+
+| D-070 | APROBADA | Notificaciones de cambios de precios, nuevos productos, tickets pendientes y compra finalizada desde otro teléfono; no notificar cada incorporación a lista ni modificación de cantidad. |
+| D-071 | APROBADA | Apartado de CONFIGURACION para que los padres seleccionen qué tipos de notificación quieren recibir. Mantener avisos internos independientemente de preferencias push. |
+| D-072 | PROPUESTA | Acceso auxiliar por rueda dentada, preferencias independientes por instalación, interruptores por tipo y maestro, guardado automático confirmado, sin perfiles. Excluir iniciador en aviso de cierre, agrupar novedades, cancelar recordatorios resueltos, definir defaults, frecuencia y persistencia segura. |
 
 El registro se actualiza al recibir instrucciones explícitas; no interpretar el silencio como aprobación.

@@ -1,7 +1,7 @@
 # COMPRA-PADRES
 Aplicación familiar para gestionar la lista de la compra de Mercadona, con catálogo personalizado, equivalencias de productos y estimación del gasto.
 
-**Estado:** fase documental abierta (v0.23, 2026-12-02). No existe todavía una aplicación operativa.
+**Estado:** fase documental abierta (v0.24, 2026-12-02). No existe todavía una aplicación operativa.
 
 ## Objetivo
 Que los usuarios puedan escribir los nombres que utilizan habitualmente, elegir un producto, indicar su cantidad y conocer el importe aproximado antes y durante la compra.
@@ -59,7 +59,7 @@ Para productos a granel, permitir elegir kg o piezas. Inicializar pesos medios a
 Diez tablas: PRODUCTOS, EQUIVALENCIAS, HISTORICO_PRECIOS, LISTA_ACTIVA, COMPRAS, DETALLE_COMPRAS, TICKETS, DETALLE_TICKETS, AVISOS y CONFIGURACION. Google Sheets privado como base inicial prevista; nombres técnicos sin tildes y con guiones bajos como convención propuesta. Habituales calculados desde histórico sin tabla independiente. Padres no acceden a hojas. El almacenamiento físico de operaciones concurrentes, esquema exacto y mecanismo de sincronización requieren validación técnica; no se ha creado ninguna hoja.
 
 ## PWA y notificaciones push (aprobado v0.23)
-La aplicación será una PWA móvil instalable con capacidad de recibir notificaciones push en dispositivos compatibles, con permiso del usuario. Mantener acceso cotidiano sin login y avisos internos aunque el permiso esté denegado. En iOS/iPadOS desde 16.4, Web Push requiere añadir la aplicación web a la pantalla de inicio y solicitar permiso mediante interacción del usuario. Propuesta: notificar novedades relevantes de AVISOS (precios y productos nuevos), agruparlas, evitar datos sensibles en pantalla bloqueada y no notificar cada edición de lista. Tipos, destinatarios, cadencia y almacenamiento técnico de suscripciones pendientes de aprobación; no implica aprobar el resto de D-067 ni iniciar implementación.
+La aplicación será una PWA móvil instalable con capacidad de recibir notificaciones push en dispositivos compatibles, con permiso del usuario. Mantener acceso cotidiano sin login y avisos internos aunque el permiso esté denegado. En iOS/iPadOS desde 16.4, Web Push requiere añadir la aplicación web a la pantalla de inicio y solicitar permiso mediante interacción del usuario. Propuesta: notificar novedades relevantes de AVISOS (precios y productos nuevos), agruparlas, evitar datos sensibles en pantalla bloqueada y no notificar cada edición de lista. Tipos aprobados v0.24: cambios de precio, nuevos productos, recordatorio de ticket pendiente y compra finalizada desde el otro dispositivo; no notificar incorporaciones individuales ni modificaciones de cantidad. Apartado CONFIGURACION para elegir tipos de notificación. Propuesta: acceso auxiliar mediante rueda dentada, preferencias independientes por instalación, interruptores individuales y generales, guardado automático, sin login. Cadencia, valores iniciales y almacenamiento técnico pendientes; no implica aprobar el resto de D-067 ni iniciar implementación.
 
 ## Retomar el proyecto en otra conversación
 Empezar siempre por [continuidad/ESTADO-ACTUAL.md](continuidad/ESTADO-ACTUAL.md), [continuidad/REGISTRO-DE-SESIONES.md](continuidad/REGISTRO-DE-SESIONES.md) y [continuidad/MENSAJE-REANUDACION.md](continuidad/MENSAJE-REANUDACION.md). El responsable puede copiar el mensaje de reanudación a un chat nuevo; el agente debe leer la rama main vigente, no asumir que conserva la conversación anterior. Actualizar continuidad con cada cambio sustantivo.

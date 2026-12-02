@@ -196,6 +196,15 @@ Escenarios documentales de aceptación futura. No ejecutados contra una aplicaci
 | CP-170 | Dispositivo incompatible o suscripción caducada | Manejar indisponibilidad sin bloquear uso; recuperar suscripción con permiso cuando proceda |
 | CP-171 | Notificación visible en pantalla bloqueada | No mostrar información privada según política propuesta; claves y endpoints protegidos |
 
+| CP-172 | Cambiar preferencia de un tipo en configuración | Guardar elección y filtrar futuros envíos de ese tipo; avisos internos intactos |
+| CP-173 | Desactivar cambios de precio en A y mantenerlos en B | A no recibe nuevos push de ese tipo, B puede recibirlos; lista compartida intacta (diseño por dispositivo) |
+| CP-174 | Desactivar todos los tipos | No enviar nuevos push; mantener lista, histórico, subida y AVISOS |
+| CP-175 | Cerrar compra desde A | Avisar a B si habilitado, no a iniciador (propuesta de destinatario) |
+| CP-176 | Añadir producto a lista o modificar cantidad | No generar push por esas acciones |
+| CP-177 | Ticket pendiente se vincula antes de recordatorio | No enviar recordatorio obsoleto (propuesta) |
+| CP-178 | Preferencia habilitada, permiso del sistema denegado | No prometer entrega; funciones internas intactas |
+| CP-179 | Falla guardado de preferencias o se reabre app | No afirmar persistencia hasta confirmación; recuperar preferencias guardadas (propuesta) |
+
 Los precios usados en ejemplos no garantizan la tarifa vigente. Revisión privada de la primera fuente: 49 líneas de producto, 45 descripciones distintas, varias unidades y productos a peso. No se incluye el original.
 
 Estudio v0.19: siete PDF revisados, extracción local de estudio de 225 líneas de producto más cuatro servicios, siete sumatorios y 52 multiplicaciones explícitas correctas. Estos resultados no equivalen a ejecución de los casos CP ni a validación independiente de un lector de producción. Fotos/escaneos, descuentos, devoluciones, identidad de productos, concurrencia y seguridad no probados.

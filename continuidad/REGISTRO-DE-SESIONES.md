@@ -131,3 +131,8 @@ Registro acumulativo. Añadir una entrada por avance sustantivo, no borrar el hi
 - Aprobado D-006/D-068: PWA instalable con capacidad Web Push. Se contrastó documentación pública WebKit/MDN: iOS/iPadOS desde 16.4, PWA en inicio y permiso solicitado por interacción. Entrega no garantizada; funciones y avisos internos independientes del permiso.
 - Propuesta D-069: Web Push estándar, service worker, VAPID, suscripciones privadas por dispositivo, resumen de novedades y contenido genérico, revocación y deduplicación. Tipos, destinatarios, frecuencia y almacén técnico pendientes. D-067 sigue pendiente, no se interpreta aprobación de arquitectura completa.
 - Documentos, casos CP-165 a CP-171 y continuidad actualizados. No código, hojas, despliegues ni pruebas push. Siguiente: cerrar política de notificaciones y arquitectura antes de autorización expresa de fase 2.
+
+## 2026-12-02 — v0.24 — Configuración de notificaciones
+- Aprobados D-070/D-071: cuatro tipos push (precios, nuevos productos, ticket pendiente, cierre desde otro teléfono), no avisar cada edición de lista; apartado de configuración para seleccionar tipos.
+- Propuestas D-072: rueda dentada auxiliar, preferencias independientes por instalación, control general e individual y persistencia confirmada; defaults, cadencia, destinatarios y almacenamiento por concretar. No perfiles, avisos internos intactos, permiso del sistema adicional.
+- Actualizados documentos, casos CP-172 a CP-179 y continuidad. No implementación, servicios ni pruebas. Arquitectura D-067 sigue pendiente. Siguiente: cerrar arquitectura y agrupar parámetros restantes antes de autorización expresa de fase 2.

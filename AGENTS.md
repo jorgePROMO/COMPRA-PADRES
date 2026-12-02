@@ -48,6 +48,9 @@ Mantener diez entidades lógicas: PRODUCTOS, EQUIVALENCIAS, HISTORICO_PRECIOS, L
 ## PWA con Web Push (aprobado v0.23)
 PWA instalable y capacidad Web Push son requisitos. No exigir tienda de aplicaciones ni login cotidiano. En dispositivos compatibles, solicitar permiso explícito desde una acción del usuario; iOS requiere PWA añadida a pantalla de inicio y versión compatible. Si se rechaza o revoca permiso, mantener todas las funciones y AVISOS internos. No prometer entrega garantizada ni sincronización mediante notificaciones. Propuesta: agrupar avisos relevantes, evitar contenido privado en pantalla bloqueada y revocar suscripciones por dispositivo. Proteger endpoints, claves y suscripciones; no publicarlos ni guardarlos en hojas de configuración. No aprobar otros servicios/costes ni iniciar código por este requisito.
 
+## Configuración de notificaciones (aprobada v0.24)
+Permitir a los padres elegir qué notificaciones reciben. Tipos aprobados: cambios de precios, nuevos productos, ticket pendiente y compra finalizada desde el otro teléfono; no avisar cada incorporación o modificación de cantidad. Propuesta: configuración auxiliar con preferencias independientes por dispositivo, interruptores por tipo y control general, guardado automático; no introducir perfiles de usuario ni exponer parámetros técnicos. Las preferencias solo afectan a entregas push, nunca eliminan AVISOS ni cambian lista compartida. Comprobar permiso del sistema además de preferencia interna. Cadencia de recordatorios, defaults, agrupación, persistencia y controles de envío siguen pendientes. No confundir configuración visible de notificaciones con tabla CONFIGURACION interna ni almacenar secretos en ella.
+
 ## Datos
 - Transcribir literalmente las denominaciones de ticket en el catálogo privado y conservar la fuente y fecha allí.
 - No inventar precios, cantidades, pesos, formatos, identificadores de comercio ni equivalencias.

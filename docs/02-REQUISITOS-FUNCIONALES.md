@@ -91,6 +91,10 @@ Estado: borrador. R = requisito expresado; P = propuesta pendiente.
 
 | RF-69 | R | La aplicación será una PWA móvil instalable con soporte de notificaciones push, también cuando no esté abierta en dispositivos compatibles y con permiso. |
 | RF-70 | R | Mantener acceso y funciones principales, incluidos AVISOS, cuando el permiso push no esté concedido o el dispositivo no sea compatible. |
-| RF-71 | P | Solicitar permiso en configuración inicial mediante acción explícita; agrupar notificaciones de novedades relevantes, abrir la sección correspondiente, evitar exposición de datos privados y gestionar suscripciones por dispositivo. Tipos y cadencia por aprobar. |
+| RF-71 | P | Solicitar permiso en configuración inicial mediante acción explícita; agrupar notificaciones de novedades relevantes, abrir la sección correspondiente, evitar exposición de datos privados y gestionar suscripciones por dispositivo. Tipos aprobados RF-72; cadencia por aprobar. |
+
+| RF-72 | R | Soportar notificaciones de cambios de precios, nuevos productos, tickets pendientes y compra finalizada desde el otro teléfono; no notificar cada alta de producto en lista ni modificación de cantidad. |
+| RF-73 | R | Ofrecer apartado CONFIGURACION para elegir tipos de notificaciones que se desean recibir; mantener acceso sin cuentas y AVISOS internos independientes de preferencias push. |
+| RF-74 | P | Preferencias por dispositivo, interruptores individuales y maestro, persistencia automática tras confirmación del servidor, acceso auxiliar mediante rueda dentada; respetar permiso del sistema, definir valores iniciales y cadencia de recordatorios. |
 
 No hay compra, pago ni pedido en línea. Las funciones P requieren validación.
