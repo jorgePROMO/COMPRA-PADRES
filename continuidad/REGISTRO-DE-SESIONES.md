@@ -111,3 +111,8 @@ Registro acumulativo. Añadir una entrada por avance sustantivo, no borrar el hi
 - Ensayo local de extracción de texto y sumas: 225 líneas de producto, 133 denominaciones candidatas, 40 repetidas en compras distintas, 18 líneas de granel, 4 servicios; 7/7 sumas y 52/52 multiplicaciones explícitas correctas. No se verificó identidad individual ni lector operativo.
 - Documentadas propuestas D-060/D-061 y casos CP-139 a CP-147: granel sin cantidad, servicios, formatos variables, precio comparable, deduplicación y revisión de excepciones. Sin publicar originales ni cestas completas. No desarrollo, ingesta ni creación de Sheets.
 - Siguiente: decidir estimación de paquetes variables y peso medio, consolidar esquema, arquitectura y privacidad; cierre documental solo con autorización.
+
+## 2026-12-02 — v0.20 — Importe medio de paquetes variables
+- Aprobado D-062: estimar presupuesto de paquete variable con media de últimos paquetes adquiridos de misma referencia comparable, etiqueta de aproximación y ajuste provisional de etiqueta; no inferir tarifa/kg ni alertar por diferencias de importe sin peso.
+- Propuestas D-063: ventana, mínimo, cálculo ponderado, deduplicación, actualización, redondeo y representación de varios importes de etiqueta. No se ha iniciado catálogo operativo ni desarrollo.
+- Documentos, casos CP-148 a CP-153 y continuidad actualizados. Siguiente: peso medio por pieza, detalles pendientes y consolidación antes de cerrar fase documental.

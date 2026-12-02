@@ -71,3 +71,6 @@ Si se confirma una cantidad inferior a la prevista, preguntar qué hacer con la 
 
 ## Entrada libre también al preparar la lista (v0.18)
 Si no se encuentra el producto en el buscador, permitir añadir su nombre tal como lo escribe la familia, cantidad y destino, en cualquier momento de la compra abierta, incluido antes de salir de casa. Precio desconocido no impide añadir; aplicar reglas de estimación parcial y precio provisional. Tras ticket validado y vinculado, proponer equivalencias/altas en AVISOS; confirmarlas para que el nombre vuelva a encontrarse. No exigir administrar catálogo ni volver a escribir toda una lista.
+
+## Paquetes de peso variable (v0.20)
+Mostrar cantidad de paquetes e importe medio estimado por paquete, con total aproximado. En desplegable, permitir ajuste provisional al importe de etiqueta de la compra. Si varios paquetes tienen importes distintos, propuesta: introducir cada importe o suma explícita sin asumir todos iguales, conservando destino. Si no existen observaciones fiables, mostrar precio pendiente y no bloquear compra. No presentar cambios de media como subidas/bajadas de tarifa. Diseño concreto de actualización y entrada múltiple pendiente.

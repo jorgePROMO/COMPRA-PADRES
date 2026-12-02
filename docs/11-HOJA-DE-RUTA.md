@@ -19,6 +19,7 @@
 - [x] Aprobar edición de cantidades desde EN EL CARRO, devolución a pendientes o descarte.
 - [x] Aprobar elección unificada de mantener o descartar diferencia al recoger menos o retirar del carro.
 - [x] Confirmar arranque con tickets sin más listas antiguas y entrada libre durante preparación de lista y compra.
+- [x] Aprobar estimación de paquetes de peso variable con importe medio de últimos paquetes adquiridos.
 - [x] Crear protocolo de continuidad entre conversaciones; mantenerlo actualizado durante todas las fases.
 - [ ] Validar equivalencias y decisiones pendientes.
 - [ ] Aprobar requisitos, datos, privacidad y experiencia.

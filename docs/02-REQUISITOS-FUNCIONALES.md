@@ -83,4 +83,7 @@ Estado: borrador. R = requisito expresado; P = propuesta pendiente.
 | RF-63 | R | Permitir texto libre para añadir productos no encontrados tanto al preparar la lista como durante la compra, con cantidad y destino, incluso sin precio conocido; conservar provisional para conciliación posterior. |
 | RF-64 | R | Arrancar con catálogo parcial de tickets validados, sin exigir listas históricas adicionales; ampliarlo mediante confirmación de nuevas referencias/alias desde AVISOS. |
 
+| RF-65 | R | Para paquete de peso variable identificado, estimar importe por paquete con media de los últimos paquetes comprados de la misma referencia; mostrar aproximación y permitir precio provisional de etiqueta en compra actual. No inferir EUR/kg ni alertar por diferencias de importes sin base comparable. |
+| RF-66 | P | Definir ventana de muestras, mínimo, redondeo, deduplicación, actualización de media y representación de distintos importes manuales por paquete. |
+
 No hay compra, pago ni pedido en línea. Las funciones P requieren validación.

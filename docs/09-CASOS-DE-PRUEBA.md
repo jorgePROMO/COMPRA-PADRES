@@ -168,6 +168,13 @@ Escenarios documentales de aceptación futura. No ejecutados contra una aplicaci
 | CP-146 | Formato desconocido, descuento o devolución no soportados | Bloquear publicación dudosa; revisión conservando original |
 | CP-147 | Línea de peso agregado sin recuento de piezas | No estimar peso por pieza a partir del agregado |
 
+| CP-148 | Tres paquetes comparables de 3,31; 3,10; 3,25 EUR | Media aproximada 3,22 EUR/paquete; dos estimados 6,44 EUR si esas son las muestras elegidas |
+| CP-149 | Paquetes de peso variable con diferentes importes sin peso | No alertar por cambio de tarifa ni inventar EUR/kg |
+| CP-150 | Introducir importe provisional de etiqueta en paquete | Ajustar estimación de compra concreta; no cambiar tarifa general ni histórico |
+| CP-151 | No hay observaciones fiables o cantidades verificables | Precio pendiente; no inventar media; permitir añadir |
+| CP-152 | Observación duplicada, variante diferente o devolución | Excluir del cálculo según reglas propuestas; mantener evidencia |
+| CP-153 | Varios paquetes con distintos importes de etiqueta | Permitir representar importes diferentes sin duplicar cantidades ni alterar destino (propuesta) |
+
 Los precios usados en ejemplos no garantizan la tarifa vigente. Revisión privada de la primera fuente: 49 líneas de producto, 45 descripciones distintas, varias unidades y productos a peso. No se incluye el original.
 
 Estudio v0.19: siete PDF revisados, extracción local de estudio de 225 líneas de producto más cuatro servicios, siete sumatorios y 52 multiplicaciones explícitas correctas. Estos resultados no equivalen a ejecución de los casos CP ni a validación independiente de un lector de producción. Fotos/escaneos, descuentos, devoluciones, identidad de productos, concurrencia y seguridad no probados.

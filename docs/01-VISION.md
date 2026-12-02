@@ -46,3 +46,6 @@ Unificar el comportamiento al recoger menos de lo previsto y al retirar cantidad
 
 ## Arranque con catálogo parcial (v0.18)
 El responsable aportará tickets adicionales, no más listas antiguas, porque se borran. El catálogo inicial se construirá con los productos verificables de esos tickets, y se ampliará por uso familiar. Desde el primer día admitir productos escritos manualmente al preparar la compra y en tienda; las equivalencias confirmadas harán que cada vez haya menos entradas desconocidas. No prometer que nunca aparecerán productos nuevos.
+
+## Paquetes de peso variable (aprobado v0.20)
+Estimar su presupuesto a partir del importe medio de últimos paquetes comprados de la misma referencia; mostrar aproximación y permitir ajustar el importe provisional según etiqueta. No confundir variación de importe por peso con cambio de tarifa.

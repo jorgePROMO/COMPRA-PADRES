@@ -55,3 +55,6 @@ Requisito de conservar o descartar diferencia en primera recogida y retirada des
 
 ## Evidencia de viabilidad del lector (v0.19)
 Los siete PDF de muestra contienen texto extraíble y un ensayo local de extracción por reglas cuadró todos los totales y multiplicaciones explícitas. No existe lector desplegado ni se han ejecutado pruebas de la aplicación. Propuesta: priorizar PDF digital con extractor de texto preservando columnas; implementar parser de estados con continuaciones y revisión de desconocidos. OCR convencional queda por validar con fotos/escaneos reales. Preparar pruebas independientes y sintéticas de errores/variantes. No usar IA en ejecución. No modificar Drive/Sheets hasta autorización.
+
+## Media de paquetes variables (v0.20)
+Propuesta: cálculo determinista a partir de observaciones privadas validadas por referencia y base comparable, con ventana definida y deduplicación; no IA. Diferenciar estimación por paquete de precio de tarifa aceptado. Guardar versión y procedencia para estimaciones reproducibles y snapshots cerrados. Actualización del cálculo y sincronización de compra activa pendientes de definir.

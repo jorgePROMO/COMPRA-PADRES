@@ -80,6 +80,9 @@ Fecha de arranque documental: 2026-12-02. Estados: APROBADA (expresada por respo
 | D-059 | APROBADA | Arrancar con catálogo parcial de tickets, sin exigir más listas antiguas (se borran); permitir entrada libre tanto al preparar lista como en tienda, y ampliar catálogo/equivalencias con confirmaciones durante uso habitual. No garantizar cobertura total. |
 
 | D-060 | PROPUESTA | Especificación de lector derivada de siete PDF: delimitar bloque de artículos, separar líneas simples/múltiples/granel/servicios, admitir cantidad nula en granel, validar todos los importes y gestionar desconocidos. Evidencia de estudio registrada en doc 06, no implementación. |
-| D-061 | PROPUESTA | Diferenciar tarifa fija, granel, paquete de importe variable y base pendiente antes de alertar; no deducir peso por pieza ni precio/kg sin datos. Estimación de paquete variable y uso inicial de tickets en habituales por aprobar. |
+| D-061 | PROPUESTA | Diferenciar tarifa fija, granel, paquete de importe variable y base pendiente antes de alertar; no deducir peso por pieza ni precio/kg sin datos. Estimación de paquete variable aprobada D-062; clasificación técnica y uso inicial de tickets en habituales por aprobar. |
+
+| D-062 | APROBADA | Usar importe medio de últimos paquetes comprados de referencia de peso variable comparable como estimación por paquete; mostrar aproximación, permitir ajuste provisional de etiqueta y no generar falsas alertas de tarifa por diferencias de importe sin peso. |
+| D-063 | PROPUESTA | Calcular media con observaciones validadas, deduplicadas y ponderadas por cantidad de paquetes verificable; definir ventana, mínimo, redondeo, actualización y múltiples importes manuales. Sin datos fiables, precio pendiente. |
 
 El registro se actualiza al recibir instrucciones explícitas; no interpretar el silencio como aprobación.

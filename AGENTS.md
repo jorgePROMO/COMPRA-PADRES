@@ -36,6 +36,9 @@ No solicitar listas históricas adicionales: el responsable puede aportar ticket
 ## Evidencia de tickets (v0.19)
 Las muestras de PDF digital permiten extracción determinista; no asumir que fotos o formatos nuevos funcionarán igual. Separar bloque de artículos de encabezado, pago, IVA y pie; admitir líneas de granel con o sin cantidad impresa, y servicios como PARKING sin incluirlos en catálogo. No confundir número en descripción con cantidad de venta. Una línea con cantidad 1 e importe no demuestra tarifa fija por unidad; diferenciar peso/paquete variable y precios comparables antes de generar alertas. No deducir peso por pieza sin recuento real. Conservar evidencia privada y totales con precisión decimal. No publicar volcados ni datos de pago. No iniciar ingesta ni implementación sin autorización.
 
+## Paquetes variables (aprobado v0.20)
+Usar importe medio de últimos paquetes comprados de referencia confirmada y comparable como estimación por paquete. No equipararlo a precio fijo o EUR/kg; no inventar pesos. Admitir importe provisional de etiqueta para esa compra; no cambiar tarifa general ni histórico por importe manual. Diferencias de importes sin peso no generan alertas de tarifa. El criterio temporal, cantidad mínima, deduplicación, redondeo y tratamiento de múltiples etiquetas se concretarán antes de desarrollo. Sin observaciones fiables, mostrar precio pendiente; no inventar media.
+
 ## Datos
 - Transcribir literalmente las denominaciones de ticket en el catálogo privado y conservar la fuente y fecha allí.
 - No inventar precios, cantidades, pesos, formatos, identificadores de comercio ni equivalencias.
