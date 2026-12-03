@@ -1,4 +1,4 @@
-# Estado actual del proyecto — v0.34
+# Estado actual del proyecto — v0.35
 
 Última actualización: 2026-12-02. Rama de referencia: main.
 **Fase 1: CERRADA. Fase 2: BASE DE DATOS EN CURSO.** Autorización expresa recibida. Diseñar y crear base privada, validar permisos y concurrencia con datos ficticios antes de ingesta real. No iniciar fases 3–5 ni añadir servicios/costes sin aprobación.
@@ -83,10 +83,10 @@ Consultar los documentos específicos antes de modificarlos y verificar el estad
 - Cerrar requisitos, diseño y privacidad antes de aprobar cambio de fase. No hay app operativa ni pruebas de software ejecutadas.
 
 ## Próximo paso concreto
-Captura del responsable del registro de Apps Script del 2026-12-03: inicio 14:50:36, información 14:50:39 {"ok":true,"entorno":"PRUEBA","compra":"B","version":0,"pendientes":4,"carro":0}, ejecución completada 14:50:40. Preparación local correcta y lectura mediante servicio avanzado de Sheets, según evidencia de usuario. No acredita todavía ejecución externa con OAuth, permisos del backend, mutaciones remotas ni G2. Siguiente paso: revisar permisos OAuth del proyecto en Descripción general; crear implementación de tipo Ejecutable de API restringida a Solo yo (MYSELF), sin web app pública, con descripción PRUEBA CONEXION REMOTA. Registrar únicamente éxito y permisos requeridos, no IDs privados ni credenciales. Si opción Solo yo no disponible, detener configuración y revisar. Luego preparar ensayo local externo con cliente de escritorio y permisos de todo el proyecto, no solo función de lectura. Mantener ingesta deshabilitada.
+Captura del responsable confirma implementación correcta de tipo Ejecutable de API, versión 1 del 2026-12-03 a las 14:54. No se publica ID ni URL de implementación. La captura de éxito no muestra el nivel de acceso: verificar en Implementar > Administrar implementaciones que sea Solo yo. Consultar Descripción general del proyecto > permisos/alcances OAuth del proyecto; preparar cliente de escritorio local con todos los scopes requeridos por el script, sin añadir permisos no necesarios. Según referencia oficial vigente scripts.run usa POST /v1/scripts/{deploymentId}:run, con devMode=false para ejecutar versión implementada. Probar primero rechazo de solicitud sin token y luego llamada autorizada a pruebaConexionRemota con cliente OAuth del mismo proyecto Cloud. Mantener JSON y tokens locales, no solicitarlos ni guardarlos en GitHub. No se ha ejecutado todavía llamada externa ni verificado autorización, renovación, mutaciones remotas o G2. Ingesta deshabilitada.
 
 ## Bloqueos
-Pendiente revisión de scopes, implementación API privada, prueba externa OAuth y validación de ruta de mutaciones y renovación. No acceso directo a Apps Script por asistente. No ingesta real ni costes añadidos constatados.
+Pendiente comprobar acceso Solo yo, scopes exactos, prueba externa OAuth, renovación y ruta real de mutaciones. Sin ejecución directa Apps Script por asistente; no ingesta real ni costes añadidos constatados.
 
 ## Regla de actualización
 Actualizar este archivo y añadir entrada en REGISTRO-DE-SESIONES.md junto con cualquier cambio sustantivo de requisitos, documentos, implementación o estado, en el mismo commit cuando sea posible. Registrar resultados verificados, límites y siguiente paso. No registrar información personal ni credenciales.

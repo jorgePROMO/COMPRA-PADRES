@@ -23,3 +23,5 @@ Actualización v0.32: proyecto Cloud y consentimiento preparados, API y vinculac
 Actualización v0.33: cliente OAuth escritorio descargado por responsable; funciones de consulta remota preparadas, instalar y ejecutar preparación local antes del ejecutable API privado. G2 pendiente.
 
 Actualización v0.34: preparación local correcta según registro aportado. Revisar scopes y crear ejecutable API Solo yo; prueba externa pendiente, G2 no superada.
+
+Actualización v0.35: ejecutable API versión 1 creado; confirmar acceso Solo yo y scopes desde Descripción general, luego ensayo externo OAuth local. G2 pendiente.
