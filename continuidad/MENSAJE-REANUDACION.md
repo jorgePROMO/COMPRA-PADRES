@@ -11,3 +11,5 @@ Actualización v0.26: fase 1 cerrada y fase 2 expresamente autorizada. Consultar
 Actualización v0.27: base Sheets privada ya creada, no duplicar. Doc 14 para esquema exacto; ingesta deshabilitada. G2 pendiente de ruta serializada y pruebas reales; continuar fase 2.
 
 Actualización v0.28: hoja de prueba aislada creada, localizar por título en carpeta privada. Script pruebas/CONCURRENCIA.gs y guía doc 15 preparados; falta ejecución y evaluación. G2 pendiente.
+
+Actualización v0.29: primer piloto superado (captura 2026-12-03). Segundo piloto de integridad preparado en el mismo script actualizado; activar Google Sheets API y ejecutar menú correspondiente. G2 sigue pendiente.

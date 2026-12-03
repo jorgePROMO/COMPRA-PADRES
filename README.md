@@ -1,7 +1,7 @@
 # COMPRA-PADRES
 Aplicación familiar para gestionar la lista de la compra de Mercadona, con catálogo personalizado, equivalencias de productos y estimación del gasto.
 
-**Estado:** fase 1 cerrada; fase 2 — base de datos autorizada (v0.28, 2026-12-02). No existe todavía una aplicación operativa.
+**Estado:** fase 1 cerrada; fase 2 — base de datos autorizada (v0.29, 2026-12-03). No existe todavía una aplicación operativa.
 
 ## Objetivo
 Que los usuarios puedan escribir los nombres que utilizan habitualmente, elegir un producto, indicar su cantidad y conocer el importe aproximado antes y durante la compra.
@@ -95,3 +95,6 @@ El repositorio no almacena tickets, listas familiares completas, identificadores
 
 ## Banco de pruebas aislado v0.28
 Hoja privada PRUEBA COMPRA PADRES creada. [Guía](docs/15-BANCO-PRUEBAS-CONCURRENCIA.md) y [script de ensayo](pruebas/CONCURRENCIA.gs). Pendiente instalación y ejecución manual. No es G2 completa.
+
+## Resultado piloto v0.29
+Captura aportada por responsable: primer ensayo correcto con solapamiento observado, 8/8 incrementos únicos, 10/10 solicitudes, 2/2 reintentos, 0 fallos. Segundo ensayo de integridad preparado en script actualizado; aún no ejecutado. G2 pendiente; no ingesta.

@@ -154,3 +154,7 @@ Registro acumulativo. Añadir una entrada por avance sustantivo, no borrar el hi
 ## 2026-12-02 — v0.28 — Banco aislado de concurrencia
 - Creada y verificada hoja privada PRUEBA COMPRA PADRES. No se alteró base real.
 - Añadidos script piloto y guía doc 15. Instalación/ejecución manual pendiente; no se ha probado Apps Script ni superado G2. Siguiente: ejecutar y examinar resultados, después completar ruta autenticada y pruebas de integridad de producción.
+
+## 2026-12-03 — v0.29 — Primer ensayo superado
+- Captura del usuario acredita contador esperado y real 8, 10 solicitudes correctas, 2 reintentos, 0 fallos, solapamiento observado y 8 IDs únicos. Primer piloto Apps Script superado; no prueba de producción.
+- Script actualizado con segundo piloto aislado mediante servicio avanzado Sheets y batchUpdate atómico: 11 comprobaciones de incrementos, replay, ID reutilizado, versión, recogida, lote inválido, respuesta perdida, cierre y edición tardía. Preparado, no ejecutado. Sin alterar base real, sin despliegue. G2 pendiente.

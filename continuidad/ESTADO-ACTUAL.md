@@ -1,4 +1,4 @@
-# Estado actual del proyecto — v0.28
+# Estado actual del proyecto — v0.29
 
 Última actualización: 2026-12-02. Rama de referencia: main.
 **Fase 1: CERRADA. Fase 2: BASE DE DATOS EN CURSO.** Autorización expresa recibida. Diseñar y crear base privada, validar permisos y concurrencia con datos ficticios antes de ingesta real. No iniciar fases 3–5 ni añadir servicios/costes sin aprobación.
@@ -83,14 +83,14 @@ Consultar los documentos específicos antes de modificarlos y verificar el estad
 - Cerrar requisitos, diseño y privacidad antes de aprobar cambio de fase. No hay app operativa ni pruebas de software ejecutadas.
 
 ## Próximo paso concreto
-Primero ejecutar el banco aislado ya creado PRUEBA COMPRA PADRES siguiendo doc 15 y pruebas/CONCURRENCIA.gs. El responsable debe instalar código en Apps Script de esa hoja (no base real), autorizar y lanzar menú PRUEBAS. Revisar resultado y solapamiento; no dar G2 por superada solo por este ensayo.
-
-Configurar y probar ruta de escritura única serializada en entorno aislado con Apps Script LockService candidato, idempotencia, versiones, cierre y recuperación; documentar resultados y permisos del futuro backend. Base ya creada, no duplicar. Localizar por nombre en carpeta privada autorizada. No cargar tickets reales ni habilitar ingesta hasta G2. Si Sheets no supera pruebas, proponer alternativa y solicitar aprobación. No pedir más listas antiguas.
+Primer piloto superado según captura aportada el 2026-12-03: contador 8/8, 10/10 solicitudes, 2 reintentos, 0 fallos, solapamiento observado. Instalar versión actualizada de pruebas/CONCURRENCIA.gs en PRUEBA COMPRA PADRES, habilitar servicio avanzado Google Sheets API y ejecutar nuevo menú PRUEBAS > Abrir prueba de integridad. Revisar 11 comprobaciones y estado final. Doc 15 describe el ensayo. Luego completar ruta autenticada real y pruebas de integridad de producción, no iniciar ingesta hasta G2. Si no viable, proponer alternativa y solicitar aprobación. No pedir más listas antiguas.
 
 ## Bloqueos
-Importación XLSX falló dos veces por argumentos; resuelto por creación nativa y batchUpdate. No hay herramienta directa disponible para crear/ejecutar proyecto Apps Script ni ruta de servidor configurada. Escritura básica verificada con conector, no concurrencia; G2 pendiente. Permisos de backend, almacenamiento técnico de operaciones/sesiones y plan Vercel no verificados. No hay despliegues ni costes añadidos. Revisión de formato por metadatos, no navegador.
+No acceso directo a instalación/ejecución Apps Script; responsable ejecuta ensayos manualmente. Primer piloto superado, segundo preparado sin ejecutar; G2 pendiente por ruta autenticada, permisos, idempotencia y cierre de negocio reales. No se han cargado tickets ni desplegado servicios.
 
 ## Regla de actualización
 Actualizar este archivo y añadir entrada en REGISTRO-DE-SESIONES.md junto con cualquier cambio sustantivo de requisitos, documentos, implementación o estado, en el mismo commit cuando sea posible. Registrar resultados verificados, límites y siguiente paso. No registrar información personal ni credenciales.
 
 - v0.28: hoja privada de prueba creada y verificada. Script y guía preparados; pendientes instalación y ejecución por responsable. Base real intacta, ingesta deshabilitada.
+
+- v0.29 (2026-12-03): primer ensayo de concurrencia correcto con solapamiento, evidencia del usuario; segundo ensayo aislado preparado. G2 pendiente.

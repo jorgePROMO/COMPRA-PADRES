@@ -224,3 +224,6 @@ Estudio v0.19: siete PDF revisados, extracción local de estudio de 225 líneas 
 
 ## Evidencia ejecutada v0.27 (alcance limitado)
 Base nativa: 10 cabeceras y 14 parámetros comprobados, permisos propietario, escritura agrupada de dos filas ficticias LISTA_ACTIVA/COMPRAS, lectura y limpieza verificada. Prueba de infraestructura básica, no ejecución de CP-160/161/162/181/182 de concurrencia, cierre o idempotencia. G2 pendiente; no declarar casos de software superados.
+
+## Evidencia piloto 2026-12-03 v0.29
+Captura del responsable de la primera prueba Apps Script: CORRECTO — solapamiento observado, esperado 8, real 8, 10 solicitudes correctas, 2 reintentos detectados, 0 fallos y ocho identificadores únicos. Superado piloto de bloqueo y deduplicación de incrementos en una fila, no CP de producción ni G2. Segundo piloto preparado para 11 comprobaciones de integridad (incluye cierre, lote inválido, versión, respuesta perdida y reintentos), pendiente de ejecución. No confundir resultados de un ensayo aislado con autenticación y ruta de backend reales.
