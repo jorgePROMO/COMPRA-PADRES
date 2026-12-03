@@ -19,3 +19,5 @@ Actualización v0.30: segundo piloto funcional 11/11 correcto, persistencia veri
 Actualización v0.31: integridad 11/11 y solapamiento true en nueva ejecución; persistencia verificada. No repetir pilotos. Siguiente paso: acceso remoto privado, revisar configuración de proyecto Cloud en Apps Script de hoja de pruebas. G2 pendiente; ingesta deshabilitada.
 
 Actualización v0.32: proyecto Cloud y consentimiento preparados, API y vinculación confirmadas por responsable; siguiente cliente OAuth escritorio y prueba local segura. Ver doc 15. G2 pendiente.
+
+Actualización v0.33: cliente OAuth escritorio descargado por responsable; funciones de consulta remota preparadas, instalar y ejecutar preparación local antes del ejecutable API privado. G2 pendiente.
