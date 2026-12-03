@@ -1,4 +1,4 @@
-# Estado actual del proyecto — v0.30
+# Estado actual del proyecto — v0.31
 
 Última actualización: 2026-12-02. Rama de referencia: main.
 **Fase 1: CERRADA. Fase 2: BASE DE DATOS EN CURSO.** Autorización expresa recibida. Diseñar y crear base privada, validar permisos y concurrencia con datos ficticios antes de ingesta real. No iniciar fases 3–5 ni añadir servicios/costes sin aprobación.
@@ -83,10 +83,10 @@ Consultar los documentos específicos antes de modificarlos y verificar el estad
 - Cerrar requisitos, diseño y privacidad antes de aprobar cambio de fase. No hay app operativa ni pruebas de software ejecutadas.
 
 ## Próximo paso concreto
-Primer piloto de bloqueo superado con solapamiento; segundo piloto funcional superado 11/11 sin solapamiento. Captura y lectura de tres pestañas de ensayo contrastadas. Repetir hasta dos veces separadas la prueba de integridad en misma barra lateral sin cambiar código; comprobar 11/11 y solapamiento true. Si no ocurre, diseñar ensayo específico de coincidencia, sin insistir indefinidamente. Luego completar ruta autenticada real, permisos y pruebas de producción antes de G2. Base real ya creada; ingesta deshabilitada. No solicitar nuevas listas antiguas ni cambiar arquitectura sin aprobación.
+Pilotos de bloqueo y de integridad superados con solapamiento observado; segunda ejecución integridad 11/11, persistencia confirmada. No repetir ni modificar código de ensayo por ahora. Validar acceso seguro desde futuro backend: primero revisar Configuración del proyecto > Proyecto de Google Cloud Platform en Apps Script de hoja aislada. Propuesta preferente scripts.run con OAuth del responsable, proyecto estándar común y acceso restringido, sin endpoint anónimo. Revisar consentimiento, renovación, permisos y coste; preparar función remota separada de UI y probar exclusivamente con datos ficticios. Ver doc 15 v0.31. Después validar ruta común de escritura y operaciones reales antes de G2. No pedir secretos ni nuevas listas antiguas. No ingestar ni avanzar fase sin G2; no contratar ni desplegar aplicación pública.
 
 ## Bloqueos
-Segundo piloto funcional correcto, pero no observó concurrencia temporal de escrituras agrupadas. No hay acceso directo de las herramientas a ejecución Apps Script ni ruta de servidor configurada. G2 pendiente de validación técnica; no hay ingesta, despliegues ni costes añadidos.
+No acceso directo de herramientas a configuración/ejecución Apps Script ni ruta de servidor configurada. Pilotos superados, falta autenticación remota y validación de operaciones de negocio. Proyecto Cloud, permisos OAuth y renovación por verificar; no hay credenciales, despliegues nuevos, costes añadidos ni ingesta real.
 
 ## Regla de actualización
 Actualizar este archivo y añadir entrada en REGISTRO-DE-SESIONES.md junto con cualquier cambio sustantivo de requisitos, documentos, implementación o estado, en el mismo commit cuando sea posible. Registrar resultados verificados, límites y siguiente paso. No registrar información personal ni credenciales.
@@ -96,3 +96,5 @@ Actualizar este archivo y añadir entrada en REGISTRO-DE-SESIONES.md junto con c
 - v0.29 (2026-12-03): primer ensayo de concurrencia correcto con solapamiento, evidencia del usuario; segundo ensayo aislado preparado. G2 pendiente.
 
 - v0.30 (2026-12-03): segundo piloto 11/11, solapamiento false; lectura directa verifica estado final B (4 pendientes, 0 carro), cierre A (2 recogidos), cinco operaciones únicas. No G2 completa.
+
+- v0.31 (2026-12-03): repetición integridad 11/11, solapamiento true, persistencia verificada; no repetir. G2 pendiente de acceso backend autenticado y operaciones reales.

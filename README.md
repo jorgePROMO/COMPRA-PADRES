@@ -1,7 +1,7 @@
 # COMPRA-PADRES
 Aplicación familiar para gestionar la lista de la compra de Mercadona, con catálogo personalizado, equivalencias de productos y estimación del gasto.
 
-**Estado:** fase 1 cerrada; fase 2 — base de datos autorizada (v0.30, 2026-12-03). No existe todavía una aplicación operativa.
+**Estado:** fase 1 cerrada; fase 2 — base de datos autorizada (v0.31, 2026-12-03). No existe todavía una aplicación operativa.
 
 ## Objetivo
 Que los usuarios puedan escribir los nombres que utilizan habitualmente, elegir un producto, indicar su cantidad y conocer el importe aproximado antes y durante la compra.
@@ -97,4 +97,4 @@ El repositorio no almacena tickets, listas familiares completas, identificadores
 Hoja privada PRUEBA COMPRA PADRES creada. [Guía](docs/15-BANCO-PRUEBAS-CONCURRENCIA.md) y [script de ensayo](pruebas/CONCURRENCIA.gs). Pendiente instalación y ejecución manual. No es G2 completa.
 
 ## Resultado piloto v0.29
-Captura aportada por responsable: primer ensayo correcto con solapamiento observado, 8/8 incrementos únicos, 10/10 solicitudes, 2/2 reintentos, 0 fallos. Segundo ensayo de integridad ejecutado (v0.30): 11/11 comprobaciones correctas, estado persistido contrastado mediante lectura de las tres pestañas de prueba. En segundo ensayo no hubo solapamiento observado. Repetir para acreditar solapamiento con batchUpdate y validar ruta autenticada de backend. G2 pendiente; no ingesta.
+Captura aportada por responsable: primer ensayo correcto con solapamiento observado, 8/8 incrementos únicos, 10/10 solicitudes, 2/2 reintentos, 0 fallos. Segundo ensayo de integridad ejecutado (v0.30): 11/11 comprobaciones correctas, estado persistido contrastado mediante lectura de las tres pestañas de prueba. En segundo ensayo no hubo solapamiento observado. Nueva ejecución v0.31: 11/11 y solapamiento true, persistencia verificada; piloto de integridad con concurrencia superado. No repetirlo. Pendiente acceso autenticado desde backend y pruebas de operaciones reales; G2 pendiente, no ingesta.

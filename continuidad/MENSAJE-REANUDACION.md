@@ -15,3 +15,5 @@ Actualización v0.28: hoja de prueba aislada creada, localizar por título en ca
 Actualización v0.29: primer piloto superado (captura 2026-12-03). Segundo piloto de integridad preparado en el mismo script actualizado; activar Google Sheets API y ejecutar menú correspondiente. G2 sigue pendiente.
 
 Actualización v0.30: segundo piloto funcional 11/11 correcto, persistencia verificada; sin solapamiento. Repetir mismo ensayo para comprobar concurrencia agrupada; G2 pendiente.
+
+Actualización v0.31: integridad 11/11 y solapamiento true en nueva ejecución; persistencia verificada. No repetir pilotos. Siguiente paso: acceso remoto privado, revisar configuración de proyecto Cloud en Apps Script de hoja de pruebas. G2 pendiente; ingesta deshabilitada.
