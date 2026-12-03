@@ -233,3 +233,6 @@ Captura del responsable: resultado CORRECTO - sin solapamiento observado, 11/11 
 
 ## Evidencia piloto 2026-12-03 v0.31
 Nueva ejecución del segundo piloto, 2026-12-03: captura ampliada del responsable muestra CORRECTO - solapamiento observado, 11/11 comprobaciones correctas y solapamiento_observado=true. Lectura directa de TEST_G2_LISTA, TEST_G2_COMPRAS y TEST_G2_OPERACIONES confirma B, versión 0, 4 pendientes y carro 0; único cierre A con 2 recogidos, versión de cierre 5; cinco operaciones aceptadas (b, a, recoger, perdida, cerrar), sin duplicados. Orden de incrementos inverso al ensayo anterior, resultado idéntico. Superado piloto de integridad con solapamiento observado, no prueba de la futura API ni fallo de red real. No modificar código ni repetir piloto. G2 pendiente de acceso autenticado y operaciones de negocio reales. Base real intacta; ingesta deshabilitada.
+
+## Prueba local simulada v0.36
+Sintaxis Python validada y tres casos de flujo con respuestas de red y credenciales ficticias sustituidas por mocks: éxito esperado, falta de rechazo sin token y resultado distinto. No se ha ejecutado OAuth ni validado callback con Google real; no acreditar conexión ni G2.

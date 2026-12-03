@@ -1,7 +1,7 @@
 # COMPRA-PADRES
 Aplicación familiar para gestionar la lista de la compra de Mercadona, con catálogo personalizado, equivalencias de productos y estimación del gasto.
 
-**Estado:** fase 1 cerrada; fase 2 — base de datos autorizada (v0.35, 2026-12-03). No existe todavía una aplicación operativa.
+**Estado:** fase 1 cerrada; fase 2 — base de datos autorizada (v0.36, 2026-12-03). No existe todavía una aplicación operativa.
 
 ## Objetivo
 Que los usuarios puedan escribir los nombres que utilizan habitualmente, elegir un producto, indicar su cantidad y conocer el importe aproximado antes y durante la compra.
@@ -110,3 +110,6 @@ Ejecución local correcta según captura, estado ficticio B, versión 0, 4 pendi
 
 ## Ejecutable de API de prueba (v0.35)
 Implementación versión 1 creada según captura; pendiente confirmar acceso Solo yo y scopes, y ejecutar prueba OAuth externa. G2 pendiente.
+
+## Cliente de prueba local (v0.36)
+Scopes observados y [programa Python local](pruebas/PRUEBA_CONEXION_COMPRA_PADRES.py) preparado. Confirmar Solo yo antes de ejecutar. Sintaxis y tres escenarios simulados comprobados; prueba OAuth real pendiente. No G2 completa.

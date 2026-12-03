@@ -29,3 +29,6 @@ Doc 13 propone alta única revocable, autorización servidor, CSRF, privacidad d
 
 ## Verificación inicial v0.27
 Permisos de carpeta principal, base y TICKETS RECIBIDOS: propietario único, no compartidos. No se modificaron permisos. Autorización del conector no demuestra autorización del futuro servidor; no hay credenciales de PWA ni permisos de backend configurados. No publicar enlace/ID privado.
+
+## OAuth de ensayo (v0.36)
+El script instalado solicita drive de alcance amplio además de UI y spreadsheets.currentonly. Revisar y minimizar scopes antes de producción. Cliente de escritorio local de ensayo con PKCE y state; no guardar tokens ni pedir credenciales en chat. No conceder permisos si no se aceptan. Comprobación de acceso Solo yo todavía requiere confirmación. La prueba sin token no sustituye prueba de rechazo de otro usuario autenticado ni revocación.
