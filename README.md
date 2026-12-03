@@ -1,7 +1,7 @@
 # COMPRA-PADRES
 Aplicación familiar para gestionar la lista de la compra de Mercadona, con catálogo personalizado, equivalencias de productos y estimación del gasto.
 
-**Estado:** fase 1 cerrada; fase 2 — base de datos autorizada (v0.33, 2026-12-03). No existe todavía una aplicación operativa.
+**Estado:** fase 1 cerrada; fase 2 — base de datos autorizada (v0.34, 2026-12-03). No existe todavía una aplicación operativa.
 
 ## Objetivo
 Que los usuarios puedan escribir los nombres que utilizan habitualmente, elegir un producto, indicar su cantidad y conocer el importe aproximado antes y durante la compra.
@@ -104,3 +104,6 @@ Proyecto estándar de Google Cloud dedicado creado y seleccionado (captura del r
 
 ## Prueba remota preparada (v0.33)
 Cliente OAuth de escritorio descargado según responsable. [Funciones aisladas](pruebas/CONEXION_REMOTA.gs) preparadas, pendientes de ejecución y despliegue restringido. No G2 completa.
+
+## Preparación remota comprobada (v0.34)
+Ejecución local correcta según captura, estado ficticio B, versión 0, 4 pendientes, carro 0. Pendiente implementación API privada y prueba OAuth desde equipo externo. No G2 completa.

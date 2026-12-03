@@ -1,4 +1,4 @@
-# Estado actual del proyecto — v0.33
+# Estado actual del proyecto — v0.34
 
 Última actualización: 2026-12-02. Rama de referencia: main.
 **Fase 1: CERRADA. Fase 2: BASE DE DATOS EN CURSO.** Autorización expresa recibida. Diseñar y crear base privada, validar permisos y concurrencia con datos ficticios antes de ingesta real. No iniciar fases 3–5 ni añadir servicios/costes sin aprobación.
@@ -83,10 +83,10 @@ Consultar los documentos específicos antes de modificarlos y verificar el estad
 - Cerrar requisitos, diseño y privacidad antes de aprobar cambio de fase. No hay app operativa ni pruebas de software ejecutadas.
 
 ## Próximo paso concreto
-El responsable confirma creación del cliente OAuth de escritorio y descarga del JSON local; no recibido ni inspeccionado por asistente. Preparadas dos funciones en pruebas/CONEXION_REMOTA.gs: prepararConexionRemota se ejecuta una vez desde editor vinculado a hoja aislada, guarda su ID en propiedades privadas y llama a pruebaConexionRemota; esta consulta solo TEST_G2_LISTA mediante servicio avanzado Sheets, sin depender de getActiveSpreadsheet ni aceptar IDs externos. No escribe datos de compra. Pendiente instalación y ejecución manual, comprobación de scopes en descripción general y despliegue como ejecutable API restringido a propietario; después cliente local con OAuth PKCE y prueba remota autorizada/rechazo sin token. Código no ejecutado en Apps Script. No divulgar JSON/token ni IDs privados, no publicar como web app anónima. G2 pendiente, ingesta deshabilitada.
+Captura del responsable del registro de Apps Script del 2026-12-03: inicio 14:50:36, información 14:50:39 {"ok":true,"entorno":"PRUEBA","compra":"B","version":0,"pendientes":4,"carro":0}, ejecución completada 14:50:40. Preparación local correcta y lectura mediante servicio avanzado de Sheets, según evidencia de usuario. No acredita todavía ejecución externa con OAuth, permisos del backend, mutaciones remotas ni G2. Siguiente paso: revisar permisos OAuth del proyecto en Descripción general; crear implementación de tipo Ejecutable de API restringida a Solo yo (MYSELF), sin web app pública, con descripción PRUEBA CONEXION REMOTA. Registrar únicamente éxito y permisos requeridos, no IDs privados ni credenciales. Si opción Solo yo no disponible, detener configuración y revisar. Luego preparar ensayo local externo con cliente de escritorio y permisos de todo el proyecto, no solo función de lectura. Mantener ingesta deshabilitada.
 
 ## Bloqueos
-Pendiente instalación y ejecución de funciones remotas, scopes, despliegue API privado y prueba local externa. No ejecución directa de Apps Script por asistente; renovación y backend definitivo sin validar. No hay ingesta real ni costes añadidos constatados.
+Pendiente revisión de scopes, implementación API privada, prueba externa OAuth y validación de ruta de mutaciones y renovación. No acceso directo a Apps Script por asistente. No ingesta real ni costes añadidos constatados.
 
 ## Regla de actualización
 Actualizar este archivo y añadir entrada en REGISTRO-DE-SESIONES.md junto con cualquier cambio sustantivo de requisitos, documentos, implementación o estado, en el mismo commit cuando sea posible. Registrar resultados verificados, límites y siguiente paso. No registrar información personal ni credenciales.

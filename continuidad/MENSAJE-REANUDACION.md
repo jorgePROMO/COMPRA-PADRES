@@ -21,3 +21,5 @@ Actualización v0.31: integridad 11/11 y solapamiento true en nueva ejecución; 
 Actualización v0.32: proyecto Cloud y consentimiento preparados, API y vinculación confirmadas por responsable; siguiente cliente OAuth escritorio y prueba local segura. Ver doc 15. G2 pendiente.
 
 Actualización v0.33: cliente OAuth escritorio descargado por responsable; funciones de consulta remota preparadas, instalar y ejecutar preparación local antes del ejecutable API privado. G2 pendiente.
+
+Actualización v0.34: preparación local correcta según registro aportado. Revisar scopes y crear ejecutable API Solo yo; prueba externa pendiente, G2 no superada.
