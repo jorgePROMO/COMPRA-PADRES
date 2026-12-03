@@ -1,7 +1,7 @@
 # COMPRA-PADRES
 Aplicación familiar para gestionar la lista de la compra de Mercadona, con catálogo personalizado, equivalencias de productos y estimación del gasto.
 
-**Estado:** fase 1 cerrada; fase 2 — base de datos autorizada (v0.31, 2026-12-03). No existe todavía una aplicación operativa.
+**Estado:** fase 1 cerrada; fase 2 — base de datos autorizada (v0.32, 2026-12-03). No existe todavía una aplicación operativa.
 
 ## Objetivo
 Que los usuarios puedan escribir los nombres que utilizan habitualmente, elegir un producto, indicar su cantidad y conocer el importe aproximado antes y durante la compra.
@@ -98,3 +98,6 @@ Hoja privada PRUEBA COMPRA PADRES creada. [Guía](docs/15-BANCO-PRUEBAS-CONCURRE
 
 ## Resultado piloto v0.29
 Captura aportada por responsable: primer ensayo correcto con solapamiento observado, 8/8 incrementos únicos, 10/10 solicitudes, 2/2 reintentos, 0 fallos. Segundo ensayo de integridad ejecutado (v0.30): 11/11 comprobaciones correctas, estado persistido contrastado mediante lectura de las tres pestañas de prueba. En segundo ensayo no hubo solapamiento observado. Nueva ejecución v0.31: 11/11 y solapamiento true, persistencia verificada; piloto de integridad con concurrencia superado. No repetirlo. Pendiente acceso autenticado desde backend y pruebas de operaciones reales; G2 pendiente, no ingesta.
+
+## Configuración de acceso de prueba (v0.32)
+Proyecto estándar de Google Cloud dedicado creado y seleccionado (captura del responsable); tres API habilitadas según confirmación del responsable: Apps Script, Sheets y Drive. Configuración de consentimiento OAuth y usuario de prueba único comprobados mediante capturas; vinculación del proyecto estándar a Apps Script de hoja aislada confirmada por el responsable, pendiente de verificar configuración y permisos tras el cambio. No se han recibido credenciales ni creado cliente por parte del asistente. Siguiente paso: cliente OAuth de tipo escritorio para ensayo local desde Windows mediante PKCE/redirect loopback, guardar JSON y tokens exclusivamente en equipo privado, fuera de repo/chat. Verificar scopes de script y preparar función remota sin dependencia de interfaz antes de desplegar como ejecutable API restringido al propietario. No usar credencial de escritorio como diseño definitivo del servidor; OAuth de servidor y renovación persistente pendientes. Autorización en pruebas puede caducar a 7 días. No publicar aplicación ni activar facturación. G2 pendiente; ingesta deshabilitada.

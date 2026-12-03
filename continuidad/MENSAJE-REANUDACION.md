@@ -17,3 +17,5 @@ Actualización v0.29: primer piloto superado (captura 2026-12-03). Segundo pilot
 Actualización v0.30: segundo piloto funcional 11/11 correcto, persistencia verificada; sin solapamiento. Repetir mismo ensayo para comprobar concurrencia agrupada; G2 pendiente.
 
 Actualización v0.31: integridad 11/11 y solapamiento true en nueva ejecución; persistencia verificada. No repetir pilotos. Siguiente paso: acceso remoto privado, revisar configuración de proyecto Cloud en Apps Script de hoja de pruebas. G2 pendiente; ingesta deshabilitada.
+
+Actualización v0.32: proyecto Cloud y consentimiento preparados, API y vinculación confirmadas por responsable; siguiente cliente OAuth escritorio y prueba local segura. Ver doc 15. G2 pendiente.

@@ -1,4 +1,4 @@
-# Estado actual del proyecto — v0.31
+# Estado actual del proyecto — v0.32
 
 Última actualización: 2026-12-02. Rama de referencia: main.
 **Fase 1: CERRADA. Fase 2: BASE DE DATOS EN CURSO.** Autorización expresa recibida. Diseñar y crear base privada, validar permisos y concurrencia con datos ficticios antes de ingesta real. No iniciar fases 3–5 ni añadir servicios/costes sin aprobación.
@@ -83,10 +83,10 @@ Consultar los documentos específicos antes de modificarlos y verificar el estad
 - Cerrar requisitos, diseño y privacidad antes de aprobar cambio de fase. No hay app operativa ni pruebas de software ejecutadas.
 
 ## Próximo paso concreto
-Pilotos de bloqueo y de integridad superados con solapamiento observado; segunda ejecución integridad 11/11, persistencia confirmada. No repetir ni modificar código de ensayo por ahora. Validar acceso seguro desde futuro backend: primero revisar Configuración del proyecto > Proyecto de Google Cloud Platform en Apps Script de hoja aislada. Propuesta preferente scripts.run con OAuth del responsable, proyecto estándar común y acceso restringido, sin endpoint anónimo. Revisar consentimiento, renovación, permisos y coste; preparar función remota separada de UI y probar exclusivamente con datos ficticios. Ver doc 15 v0.31. Después validar ruta común de escritura y operaciones reales antes de G2. No pedir secretos ni nuevas listas antiguas. No ingestar ni avanzar fase sin G2; no contratar ni desplegar aplicación pública.
+Proyecto estándar de Google Cloud dedicado creado y seleccionado (captura del responsable); tres API habilitadas según confirmación del responsable: Apps Script, Sheets y Drive. Configuración de consentimiento OAuth y usuario de prueba único comprobados mediante capturas; vinculación del proyecto estándar a Apps Script de hoja aislada confirmada por el responsable, pendiente de verificar configuración y permisos tras el cambio. No se han recibido credenciales ni creado cliente por parte del asistente. Siguiente paso: cliente OAuth de tipo escritorio para ensayo local desde Windows mediante PKCE/redirect loopback, guardar JSON y tokens exclusivamente en equipo privado, fuera de repo/chat. Verificar scopes de script y preparar función remota sin dependencia de interfaz antes de desplegar como ejecutable API restringido al propietario. No usar credencial de escritorio como diseño definitivo del servidor; OAuth de servidor y renovación persistente pendientes. Autorización en pruebas puede caducar a 7 días. No publicar aplicación ni activar facturación. G2 pendiente; ingesta deshabilitada.
 
 ## Bloqueos
-No acceso directo de herramientas a configuración/ejecución Apps Script ni ruta de servidor configurada. Pilotos superados, falta autenticación remota y validación de operaciones de negocio. Proyecto Cloud, permisos OAuth y renovación por verificar; no hay credenciales, despliegues nuevos, costes añadidos ni ingesta real.
+Pendiente cliente OAuth de prueba, comprobar scopes y vinculación, función remota, ejecutable API restringido y prueba autorizada/rechazo no autorizado. No herramienta directa para ejecutar Apps Script. No se ha configurado futuro servidor ni verificado renovación. No hay ingesta ni costes añadidos constatados.
 
 ## Regla de actualización
 Actualizar este archivo y añadir entrada en REGISTRO-DE-SESIONES.md junto con cualquier cambio sustantivo de requisitos, documentos, implementación o estado, en el mismo commit cuando sea posible. Registrar resultados verificados, límites y siguiente paso. No registrar información personal ni credenciales.
