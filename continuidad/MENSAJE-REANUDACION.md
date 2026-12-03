@@ -13,3 +13,5 @@ Actualización v0.27: base Sheets privada ya creada, no duplicar. Doc 14 para es
 Actualización v0.28: hoja de prueba aislada creada, localizar por título en carpeta privada. Script pruebas/CONCURRENCIA.gs y guía doc 15 preparados; falta ejecución y evaluación. G2 pendiente.
 
 Actualización v0.29: primer piloto superado (captura 2026-12-03). Segundo piloto de integridad preparado en el mismo script actualizado; activar Google Sheets API y ejecutar menú correspondiente. G2 sigue pendiente.
+
+Actualización v0.30: segundo piloto funcional 11/11 correcto, persistencia verificada; sin solapamiento. Repetir mismo ensayo para comprobar concurrencia agrupada; G2 pendiente.

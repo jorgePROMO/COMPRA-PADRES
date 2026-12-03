@@ -1,4 +1,4 @@
-# Estado actual del proyecto — v0.29
+# Estado actual del proyecto — v0.30
 
 Última actualización: 2026-12-02. Rama de referencia: main.
 **Fase 1: CERRADA. Fase 2: BASE DE DATOS EN CURSO.** Autorización expresa recibida. Diseñar y crear base privada, validar permisos y concurrencia con datos ficticios antes de ingesta real. No iniciar fases 3–5 ni añadir servicios/costes sin aprobación.
@@ -83,10 +83,10 @@ Consultar los documentos específicos antes de modificarlos y verificar el estad
 - Cerrar requisitos, diseño y privacidad antes de aprobar cambio de fase. No hay app operativa ni pruebas de software ejecutadas.
 
 ## Próximo paso concreto
-Primer piloto superado según captura aportada el 2026-12-03: contador 8/8, 10/10 solicitudes, 2 reintentos, 0 fallos, solapamiento observado. Instalar versión actualizada de pruebas/CONCURRENCIA.gs en PRUEBA COMPRA PADRES, habilitar servicio avanzado Google Sheets API y ejecutar nuevo menú PRUEBAS > Abrir prueba de integridad. Revisar 11 comprobaciones y estado final. Doc 15 describe el ensayo. Luego completar ruta autenticada real y pruebas de integridad de producción, no iniciar ingesta hasta G2. Si no viable, proponer alternativa y solicitar aprobación. No pedir más listas antiguas.
+Primer piloto de bloqueo superado con solapamiento; segundo piloto funcional superado 11/11 sin solapamiento. Captura y lectura de tres pestañas de ensayo contrastadas. Repetir hasta dos veces separadas la prueba de integridad en misma barra lateral sin cambiar código; comprobar 11/11 y solapamiento true. Si no ocurre, diseñar ensayo específico de coincidencia, sin insistir indefinidamente. Luego completar ruta autenticada real, permisos y pruebas de producción antes de G2. Base real ya creada; ingesta deshabilitada. No solicitar nuevas listas antiguas ni cambiar arquitectura sin aprobación.
 
 ## Bloqueos
-No acceso directo a instalación/ejecución Apps Script; responsable ejecuta ensayos manualmente. Primer piloto superado, segundo preparado sin ejecutar; G2 pendiente por ruta autenticada, permisos, idempotencia y cierre de negocio reales. No se han cargado tickets ni desplegado servicios.
+Segundo piloto funcional correcto, pero no observó concurrencia temporal de escrituras agrupadas. No hay acceso directo de las herramientas a ejecución Apps Script ni ruta de servidor configurada. G2 pendiente de validación técnica; no hay ingesta, despliegues ni costes añadidos.
 
 ## Regla de actualización
 Actualizar este archivo y añadir entrada en REGISTRO-DE-SESIONES.md junto con cualquier cambio sustantivo de requisitos, documentos, implementación o estado, en el mismo commit cuando sea posible. Registrar resultados verificados, límites y siguiente paso. No registrar información personal ni credenciales.
@@ -94,3 +94,5 @@ Actualizar este archivo y añadir entrada en REGISTRO-DE-SESIONES.md junto con c
 - v0.28: hoja privada de prueba creada y verificada. Script y guía preparados; pendientes instalación y ejecución por responsable. Base real intacta, ingesta deshabilitada.
 
 - v0.29 (2026-12-03): primer ensayo de concurrencia correcto con solapamiento, evidencia del usuario; segundo ensayo aislado preparado. G2 pendiente.
+
+- v0.30 (2026-12-03): segundo piloto 11/11, solapamiento false; lectura directa verifica estado final B (4 pendientes, 0 carro), cierre A (2 recogidos), cinco operaciones únicas. No G2 completa.
