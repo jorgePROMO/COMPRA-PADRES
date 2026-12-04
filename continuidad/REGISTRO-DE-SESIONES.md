@@ -209,3 +209,7 @@ Registro activo de avances. Historial técnico completo de v0.1–v0.41 conserva
 ## 2026-12-04 — Restauración comprobada y esquema técnico candidato
 - Responsable aporta salida mongorestore: 18 documentos, cero fallos; comparación 09 de commit 1c677981b74650a18cc836d8dcdd3cd5cf7b7efe: 37/37, acumulado 114. Coinciden documentos, índices, opciones y validadores, estado de ingesta, operaciones, cantidad y versión. G2-16 parcial por esquema final, archivos y protección de copias reales pendientes.
 - Añadidos db/10-esquema-tecnico.mongodb.js y db/11-prueba-esquema-tecnico.mongodb.js, solo bases ficticias. Contrato candidato de operaciones, dispositivos y entregas; validadores e índices únicos, ensayo de canje/revocación, reinicio. Sintaxis correcta, ejecución pendiente. No prueba seguridad HTTP, criptografía, envío push ni idempotencia general; no TTL o nuevos defaults aprobados.
+
+## 2026-12-04 — Esquema técnico candidato probado
+- Salida del responsable para commit 6fa07644056d05f34be99fa333e660988cfa098f: Technical schema checks passed, 19/19, total 133. Trece colecciones y validadores, unicidad, canje/revocación controlados, reinicio e ingesta desactivada.
+- Siguiente: rol personalizado de ensayo CRUD en una sola base ficticia de 13 colecciones, sin roles adicionales ni DDL; sustituir readWrite del usuario de ensayo tras crear rol. Conector no expone gestión de roles personalizados; UI Atlas. Permisos finales por colección, red y backend pendientes. Sin ingesta ni costes adicionales.
