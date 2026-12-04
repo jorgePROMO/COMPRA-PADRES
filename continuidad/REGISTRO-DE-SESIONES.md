@@ -148,3 +148,6 @@ Registro activo de avances. Historial técnico completo de v0.1–v0.41 conserva
 
 ## 2026-12-04 — v0.42 — Cambio de arquitectura y limpieza
 - 2026-12-04 — v0.42: responsable aprueba migrar a MongoDB Atlas gratuito y limpiar rama activa, sin Supabase ni nuevas suscripciones. Preservados requisitos, 10 entidades, parámetros, 191 casos y estudio de siete tickets. Infraestructura previa, scripts de pruebas, páginas auxiliares de autorización y registros completos conservados en rama archivo-arquitectura-anterior-v0.41 (v0.41), retirados de main. No borrar recursos externos ni originales. Contrato MongoDB y G2 adaptados; no clúster, colecciones, credenciales, despliegues ni ingesta verificados. Vercel Blob privado candidato, sin contratar. Siguiente: registro del responsable y clúster Free M0 en región europea disponible; revisar plan y acceso antes de configurar. G2 no superada en esta arquitectura.
+
+## 2026-12-04 — Verificación de Atlas
+- Atlas: `Cluster0` (Free M0, AWS París) accesible desde el conector. El listado actual solo muestra `admin` y `local`. No hay bases de usuario visibles. Pendientes el esquema, el usuario de ejecución, la conexión desde Vercel y G2.
