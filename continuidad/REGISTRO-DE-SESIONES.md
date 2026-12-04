@@ -201,3 +201,7 @@ Registro activo de avances. Historial técnico completo de v0.1–v0.41 conserva
 ## 2026-12-04 — Aislamiento de permisos superado
 - Salida del responsable para commit 878a6cbf99b4e593350fd5c1ddaed8762e445ed5: Database scope checks passed, 8/8, total 77. Atlas código 8000 para find/update no autorizados; CRUD de prueba y configuración original correctos. G2-01/14 parciales; rol final, red y autorización/revocación HTTP pendientes.
 - Preparado db/09-verificar-restauracion.mongodb.js, comparación de 11 colecciones de prueba, documentos BSON, índices, opciones y validadores, cantidad y registros idempotentes. Sintaxis comprobada, no ejecutado. Próximo comprobar Database Tools local y hacer copia/restauración aislada sin --drop. No ingesta ni servicios de pago.
+
+## 2026-12-04 — Exportación ficticia realizada
+- Database Tools 100.20.1 operativas en Windows; tras errores de autenticación en mongodump, el responsable rotó la credencial de inicialización y confirmó ping y exportación correcta. No se conoce causa exacta de errores previos; no se modificaron roles.
+- Archivo local comprimido: 11 colecciones, 18 documentos ficticios. Falta restauración en namespace nuevo y verificación 09. G2-16 parcial; sin datos reales ni copias de pago.
