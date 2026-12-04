@@ -244,3 +244,6 @@ Registro activo de avances. Historial técnico completo de v0.1–v0.41 conserva
 
 ## 2026-12-04 — Conciliación y medias
 - Añadido lib/finance.cjs y 14 pruebas puras (14/14 en JS), conciliación conservadora, medias por paquetes observados, aceptación conjunta de precios con IDs independientes y UI de resultados. Versión 0.4.0; sintaxis verificada. Pendientes prueba integrada, resolución de casos dudosos, alias, pesos medios y push. No despliegue ni ingesta real.
+
+## 2026-12-04 — Web Push
+- v0.5.0: preferencias, alta explícita, cifrado, cola transaccional, deduplicación, entrega posterior, servicio diario protegido sin cron activado, SW y UI. Primer ensayo se detuvo por URL no disponible en entorno JS; corregido y 12 pruebas puras de política superadas; sintaxis correcta. Desactivado por defecto y sin claves/configuración de proveedores. Pendientes prueba integrada, cron en Hobby, móviles y módulos restantes. No despliegue ni ingesta real.

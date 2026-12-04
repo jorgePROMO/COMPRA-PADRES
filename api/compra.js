@@ -3,6 +3,7 @@ const {database}=require("../lib/db.cjs");
 const A=require("../lib/auth.cjs");
 const S=require("../lib/shopping.cjs");
 const Catalog=require("../lib/catalog.cjs");
+const Push=require("../lib/push.cjs");
 const {Problem,fail}=require("../lib/domain.cjs");
 async function body(req){
   if(!String(req.headers["content-type"]||"").startsWith("application/json"))fail(415,"Formato no válido");
@@ -26,7 +27,8 @@ module.exports=async(req,res)=>{
       const data=await body(req);
       if(route==="enroll"){res.setHeader("Set-Cookie",await A.enroll(db,data.token));return send(200,{ok:true});}
       if(route!=="mutate")fail(404,"Ruta no encontrada");
-      return send(200,await S.mutate(client,db,req,data));
+      const result=await S.mutate(client,db,req,data);
+      await Push.bestEffort(db);return send(200,result);
     }
     if(route==="state"){
       const session=client.startSession();

@@ -2,6 +2,7 @@
 const {database}=require("../lib/db.cjs");
 const A=require("../lib/auth.cjs");
 const T=require("../lib/tickets.cjs");
+const Push=require("../lib/push.cjs");
 const {Problem,fail}=require("../lib/domain.cjs");
 async function bytes(req){
   if(!["application/pdf","application/octet-stream"].includes(String(req.headers["content-type"]||"").split(";")[0]))fail(415,"Formato no admitido");
@@ -19,6 +20,6 @@ module.exports=async(req,res)=>{
     const {client,db}=await database();await A.device(db,req);
     const url=new URL(req.url,"http://internal");
     if(req.method==="GET"){const id=url.searchParams.get("id");return send(200,id?await T.detail(db,id):await T.list(db));}
-    return send(200,{ticket:await T.upload(client,db,req,await bytes(req))});
+    const ticket=await T.upload(client,db,req,await bytes(req));await Push.bestEffort(db);return send(200,{ticket});
   }catch(e){if(e instanceof Problem)return send(e.status,{error:e.message});if(Number(e.code)===11000)return send(409,{error:"El ticket o factura ya está registrado. Reintenta o consulta los tickets."});console.error("Ticket API error",e.name,e.code??"");return send(503,{error:"No se pudo confirmar la subida. Reintenta el mismo archivo."});}
 };

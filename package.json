@@ -1,17 +1,18 @@
 {
   "name": "compra-padres",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "engines": {
     "node": "22.x"
   },
   "scripts": {
-    "test": "node tests/domain.test.cjs && node tests/ticket-parser.test.cjs && node tests/pdf-layout.test.cjs && node tests/finance.test.cjs",
-    "build": "node --check public/app.js && node --check public/sw.js && node --check api/compra.js && node --check lib/shopping.cjs && node --check lib/catalog.cjs && node --check lib/ticket-parser.cjs && node --check lib/pdf-text.cjs && node --check lib/tickets.cjs && node --check api/ticket.js && node --check lib/finance.cjs"
+    "test": "node tests/domain.test.cjs && node tests/ticket-parser.test.cjs && node tests/pdf-layout.test.cjs && node tests/finance.test.cjs && node tests/push-policy.test.cjs",
+    "build": "node --check public/app.js && node --check public/sw.js && node --check api/compra.js && node --check lib/shopping.cjs && node --check lib/catalog.cjs && node --check lib/ticket-parser.cjs && node --check lib/pdf-text.cjs && node --check lib/tickets.cjs && node --check api/ticket.js && node --check lib/finance.cjs && node --check lib/push.cjs && node --check lib/push-policy.cjs && node --check api/push.js"
   },
   "dependencies": {
     "mongodb": "6.22.0",
     "pdfjs-dist": "6.5.438",
-    "@vercel/blob": "2.9.0"
+    "@vercel/blob": "2.9.0",
+    "web-push": "3.6.7"
   }
 }

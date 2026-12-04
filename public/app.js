@@ -75,7 +75,7 @@ async function refresh(){
     $("nav").hidden=false;$("alerts").disabled=false;$("settings").disabled=false;
     $("alert-count").hidden=!state.alertCount;$("alert-count").textContent=String(state.alertCount);
     status("Lista sincronizada · "+new Date().toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"}));
-    if(!was)show("shop");else if(page==="shop")paintShop();
+    if(!was){const openPage=new URLSearchParams(location.search).get("page");show(["alerts","history","ticket"].includes(openPage)?openPage:"shop");}else if(page==="shop")paintShop();
   }catch(e){
     if(seq!==refreshId)return;
     if(e.status===401){unauthorized();return;}
@@ -90,7 +90,7 @@ function show(next){
   else if(page==="history")history();
   else if(page==="alerts")alerts();
   else if(page==="ticket")ticketsPage();
-  else if(page==="settings")main.replaceChildren(panel(el("h2",{},"Configuración"),msg("Las preferencias de notificaciones se activarán cuando esté integrado el envío de avisos.")));
+  else if(page==="settings")pushSettings();
   controls();
 }
 function shop(){
@@ -243,6 +243,54 @@ async function loadHabitual(){
     target.replaceChildren(...(products.length?[el("h3",{class:"sectionlabel"},"Habituales"),...products.map(p=>el("div",{class:"result"},el("div",{class:"info"},el("strong",{},p.name),msg(p.price===null?"Precio pendiente":money(p.price))),act("+",()=>addDialog(p),"iconbtn")))]:[]));
     controls();
   }catch(e){if(e.status===401)unauthorized();}
+}
+
+async function pushRequest(body){
+  const options={cache:"no-store",credentials:"same-origin"};
+  if(body){options.method="POST";options.headers={"Content-Type":"application/json"};options.body=JSON.stringify(body);}
+  const res=await fetch("/api/push",options);
+  let data;try{data=await res.json();}catch{throw new ApiError(res.status>=400?res.status:503,"Respuesta no disponible");}
+  if(!res.ok)throw new ApiError(res.status,data.error||"No se pudo completar");
+  return data;
+}
+function supportedPush(){return "serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;}
+function keyBytes(base64){const value=atob(base64.replace(/-/g,"+").replace(/_/g,"/").padEnd(Math.ceil(base64.length/4)*4,"="));return Uint8Array.from(value,c=>c.charCodeAt(0));}
+async function pushSettings(){
+  main.replaceChildren(el("h2",{},"Configuración"),msg("Cargando…"));
+  try{
+    const data=await pushRequest();if(page!=="settings")return;
+    const labels={general:"Activar notificaciones",cambios_precio:"Cambios de precios",nuevos_productos:"Productos nuevos",ticket_pendiente:"Ticket pendiente",compra_finalizada:"Compra finalizada desde el otro teléfono"};
+    const checks={},notice=el("p",{class:"muted",role:"status"});let saving=false;
+    const boxes=Object.entries(labels).map(([k,label])=>{
+      const check=el("input",{type:"checkbox"});check.checked=data.preferences[k];checks[k]=check;
+      check.disabled=!data.enabled||!supportedPush()||k==="general"&&!data.subscribed;
+      check.addEventListener("change",savePreferences);
+      return el("label",{class:"pref-toggle"},el("span",{},label),check);
+    });
+    function values(){return Object.fromEntries(Object.keys(labels).map(k=>[k,checks[k].checked]));}
+    async function savePreferences(){
+      if(saving)return;saving=true;const wanted=values();for(const b of Object.values(checks))b.disabled=true;notice.textContent="Guardando…";
+      try{await pushRequest({preferences:wanted});if(page==="settings")await pushSettings();}
+      catch(e){if(e.status===401)unauthorized();else{notice.textContent=errorText(e);for(const [k,b] of Object.entries(checks)){b.checked=data.preferences[k];b.disabled=!data.enabled||!supportedPush()||k==="general"&&!data.subscribed;}}}
+      finally{saving=false;}
+    }
+    const activation=button(data.subscribed?"Volver a activar en este teléfono":"Activar en este teléfono",async()=>{
+      if(saving)return;saving=true;activation.disabled=true;
+      try{
+        const permission=await Notification.requestPermission();
+        if(permission!=="granted"){notice.textContent="Permiso no concedido. Puedes cambiarlo en los ajustes del teléfono.";return;}
+        const reg=await navigator.serviceWorker.ready;
+        let sub=await reg.pushManager.getSubscription();
+        if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:keyBytes(data.publicKey)});
+        const preferred={...values(),general:true};
+        if(!data.subscribed&&!Object.keys(preferred).filter(k=>k!=="general").some(k=>preferred[k]))for(const k of Object.keys(preferred))preferred[k]=true;
+        await pushRequest({preferences:preferred,subscription:sub.toJSON()});
+        toast("Notificaciones activadas");if(page==="settings")await pushSettings();
+      }catch(e){if(e.status===401)unauthorized();else notice.textContent=errorText(e);}
+      finally{saving=false;activation.disabled=false;}
+    },"primary wide mt",!data.enabled||!supportedPush());
+    main.replaceChildren(el("h2",{},"Configuración"),panel(el("h3",{},"Notificaciones de este teléfono"),msg("Tus preferencias son independientes del otro móvil. Los avisos internos siguen disponibles."),!data.enabled?el("div",{class:"notice"},"El envío todavía no está activado en el servidor."):!supportedPush()?el("div",{class:"notice"},"Instala la aplicación en la pantalla de inicio y ábrela desde allí."):msg("Permiso del teléfono: "+(Notification.permission==="granted"?"concedido":Notification.permission==="denied"?"bloqueado":"pendiente")),activation,...boxes,notice));
+  }catch(e){if(e.status===401)unauthorized();else if(page==="settings")main.replaceChildren(panel(msg(errorText(e)),button("Reintentar",pushSettings)));}
 }
 
 async function ticketRequest(file,id){
