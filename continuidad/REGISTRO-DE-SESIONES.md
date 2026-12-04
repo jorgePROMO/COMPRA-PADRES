@@ -184,3 +184,7 @@ Registro activo de avances. Historial técnico completo de v0.1–v0.41 conserva
 ## 2026-12-04 — Concurrencia controlada superada
 - Salida del responsable para commit a501823d4d6282c87e02b665145dc45c87bf127a: Controlled concurrency checks passed, 14/14; 38 controles acumulados. Conflicto real 112 en sesiones solapadas, reintento sin pérdida, reenvíos sin duplicación, operación persistida y reinicialización. Evidencia de banco G2-03/04/05/09/13; no prueba de API ni de recuperación de confirmación incierta real.
 - Añadido db/06-prueba-cierre.mongodb.js para G2-10/11 (fixture controlado, dos sesiones, cierre y siguiente compra, pendientes por destino, histórico, precio provisional, reintento y edición tardía). Sintaxis verificada, pendiente ejecución. No modificar requisitos, no ingesta ni producción.
+
+## 2026-12-04 — Cierre controlado superado
+- Salida del responsable para commit ca2da8b16c00dda623815781bb3d290875741eee: Controlled close checks passed, 13/13; 51 controles acumulados. Evidencia G2-10/11: cierre solapado, snapshot, traslado de pendientes, provisional no trasladado, reenvío y edición tardía sin duplicación. Banco fijo, no algoritmo general.
+- Añadido db/07-prueba-precios.mongodb.js (G2-12): aviso comparable vigente, precio aceptado, dos destinos, provisional, recálculo decimal, conflicto real esperado con incorporación, histórico inalterado. Sintaxis comprobada, ejecución pendiente. No prueba ingesta, detección de avisos ni otras modalidades. Sin datos reales, producción o nuevos servicios.
