@@ -253,3 +253,6 @@ Registro activo de avances. Historial técnico completo de v0.1–v0.41 conserva
 
 ## 2026-12-04 — Alias y pesos reales
 - v0.7.0: nombre libre vinculado por confirmación, referencia conciliada separada, promoción activa sin colisión, recuento real opcional y media ponderada con muestra mínima y filtro de atípicos. 9 pruebas puras nuevas, 23 finanzas, total 76. Validadores preparados, aún no migrados. Pendiente integración y revisión de casos ambiguos. Sin despliegue ni datos reales.
+
+## 2026-12-04 — Validación automática de aplicación
+- Preparados workflow GitHub Actions de solo lectura y prueba PDF binaria ficticia: instalación de dependencias, sintaxis, tests Node y cuatro comprobaciones de PDF.js. No usa secretos ni servicios de pago. Sintaxis de nuevos tests verificada; ejecución del workflow pendiente de resultado. Entorno local sin conexión a GitHub. Sin despliegue.
