@@ -262,3 +262,6 @@ Registro activo de avances. Historial técnico completo de v0.1–v0.41 conserva
 
 ## 2026-12-04 — Prioridad de tickets D-083
 - Responsable confirma adjunto manual de PDF recibido por email de Mercadona. Prioridad PDF digital ya implementado; foto/OCR de otros supermercados queda como mejora secundaria sin retrasar entrega. Sin acceso a buzón, cambio de código, despliegue ni ingesta real. Actualizada continuidad y registro de decisiones.
+
+## 2026-12-04 — Preparación Vercel y lista inicial
+- Verificadas 13 colecciones, ingesta desactivada, usuario restringido y ausencia de compras en base ficticia; creada y comprobada compra abierta inicial sin artículos. Vercel no contiene proyecto compra-padres en espacio comprobado; conector no informa plan. Pendiente confirmar Hobby antes de crear proyecto, configurar secretos y validar conexión. Sin despliegue, gasto o ingesta real.
