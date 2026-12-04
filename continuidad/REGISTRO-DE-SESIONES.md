@@ -229,3 +229,6 @@ Registro activo de avances. Historial técnico completo de v0.1–v0.41 conserva
 ## 2026-12-04 — Inicio de código real, D-082
 - Responsable ordena abandonar prototipos y construir directamente en GitHub; probar aplicación integrada en Vercel cuando lista. Sin ingesta ni producción, coste cero.
 - Añadida primera implementación api/compra.js, lib/ y tests/, con dominio fijo, conexión TLS a base ficticia, canje, sesión, búsqueda, lista, cierre, histórico y registro idempotente. Sintaxis y 18 pruebas puras verificadas en JS; pendiente ejecución Node/driver y Atlas, interfaz y módulos restantes. No despliegue.
+
+## 2026-12-04 — Interfaz de aplicación real
+- Incorporados public/index.html, app.css, app.js, manifest, service worker e icono SVG y vercel.json. API real sin datos ficticios incrustados ni almacenamiento local de compras. Alta, búsqueda, lista, destino, cantidades, recogida/devolución, precios provisionales, cierre/histórico y consulta de avisos. Reintento con ID estable en memoria. Corregida base provisional desconocida. Sintaxis verificada, no navegador/Atlas/Vercel. Tickets/resolución avisos/push y otras interacciones avanzadas pendientes. No despliegue ni ingesta.

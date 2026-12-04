@@ -25,3 +25,5 @@ Siguiente: configurar Atlas Free, validar esquema y G2 con datos ficticios, desp
 
 ## Aplicación (D-082)
 Código real en construcción: API Vercel `api/compra.js`, dominio y MongoDB en `lib/`, `npm test` para dominio. Configuración de prueba requiere `MONGODB_URI`, `MONGODB_DB` (solo namespace ficticio) y `APP_ORIGIN` HTTPS; no publicar valores. Pendiente interfaz, módulos restantes, instalación de dependencias y pruebas Atlas/Vercel. No desplegar ni usar datos reales aún.
+
+Interfaz móvil real en `public/`, API en `api/compra.js`, configuración Vercel en `vercel.json`. La lista depende exclusivamente de MongoDB vía API: no se almacenan compras en el navegador. `npm run build` comprueba sintaxis; `npm test` comprueba dominio. Falta prueba integrada, configuración secreta y alta de dispositivos de prueba. Tickets, resolución de avisos y push aún no implementados; no desplegado.
