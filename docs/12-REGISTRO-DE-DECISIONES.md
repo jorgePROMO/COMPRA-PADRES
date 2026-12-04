@@ -113,3 +113,7 @@ Aprobación expresa 2026-12-02: «APRUEBO LA PROPUESTA CONSOLIDADA, DOY POR CERR
 | D-080 | PROPUESTA | Colecciones e índices de doc 14, transacciones con registro idempotente, validación de versiones, permisos por aplicación/dispositivo y respaldo manual verificable. Validar en G2 antes de ingesta. |
 
 La rama de archivo conserva las decisiones históricas completas y evidencias anteriores; D-078 sustituye únicamente la infraestructura, no reabre fase 1 ni autoriza puesta en marcha.
+
+| D-081 | APROBADA | 2026-12-04: opción A, mantener Atlas Free y Vercel Hobby sin coste adicional, conexión manual con excepción de acceso IPv4 global preexistente. Aplicar y verificar todas las mitigaciones de doc 10 antes de datos reales; no aceptar permisos globales de base ni integración automática amplia. No autoriza producción, superar G2 ni fases siguientes. |
+
+Aprobación expresa del responsable: «Autorizo la opción A. Mantén el coste de 0 € y aplica todas las medidas de seguridad propuestas antes de introducir datos reales.»

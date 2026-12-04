@@ -35,3 +35,6 @@ Atlas Free: 512 MB; pausa tras 30 días sin conexiones. Backups gestionados pued
 - https://vercel.com/docs/vercel-blob/usage-and-pricing
 
 Diseño pendiente de implementación y pruebas reales. No se presupone que existan recursos.
+
+## Excepción autorizada D-081
+Mantener regla IPv4 global preexistente para conexión manual de Vercel Hobby con Atlas Free, condicionada a mitigaciones y G2. No es red privada. Prohibir integración automática con usuario amplio; secretos solo en backend y permisos por colección. Doc 16 prepara ensayo local HTTP y matriz candidata. No desplegar funcionalidad ni activar ingesta antes de puertas aprobadas.

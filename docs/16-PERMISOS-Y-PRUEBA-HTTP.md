@@ -1,0 +1,30 @@
+# 16 — Propuesta de permisos mínimos y prueba HTTP G2
+
+## Decisión de red
+D-081: excepción de IPv4 global autorizada expresamente, condicionada a medidas de seguridad y G2, sin servicios de pago. No significa red privada ni puesta en producción aprobada. No conectar con integración automática de privilegios amplios.
+
+## Candidato de permisos por colección
+Acciones F = find, I = insert, U = update, R = remove. Ninguna DDL ni bypass de validación. Separar el aprovisionamiento/revocación de dispositivos por responsable, y las tareas de administración/migración. Esta matriz se contrasta con las rutas reales antes de fijar roles de producción; no crear cuentas de producción antes de G2.
+
+| Colección | API familiar / operaciones | Justificación y límites |
+|---|---|---|
+| productos | F I U | Alta/aceptación autorizada; no borrar referencias históricas |
+| equivalencias | F I U | Altas y resolución; no borrar evidencia |
+| historico_precios | F I | Observaciones nuevas inmutables; corrección excepcional por mantenimiento auditado |
+| lista_activa | F I U R | Alta, edición, cierre y traslado; eliminación limitada a líneas de la compra correcta |
+| compras | F I U | Cierre y conciliación; sin borrado |
+| detalle_compras | F I U | Snapshot al cerrar, conciliación posterior de campos autorizados; no editar snapshot estimado |
+| tickets | F I U | Recepción, validación, vinculación y estados; sin borrado rutinario |
+| detalle_tickets | F I U | Extracción y revisión antes de validación; evidencia validada no modificable por API ordinaria |
+| avisos | F I U | Crear y resolver, no borrar |
+| configuracion | F | Parámetros de aplicación; escritura solo administración |
+| operaciones_idempotentes | F I | Registro inmutable en transacción; sin TTL ni borrado rutinario |
+| dispositivos | F U | Canje atómico y preferencias propias; altas y revocación por procedimiento de responsable separado |
+| entregas_push | F I U | Cola y cambios de estado; no borrar rutinariamente |
+
+La API familiar necesita reglas de campo, estado y propiedad: MongoDB no hace cumplir esta política de negocio con permisos CRUD. Separar credencial del trabajador push si se implementa proceso independiente; acceso solo a datos necesarios. Prohibir consultas, filtros u operadores MongoDB arbitrarios del cliente. El rol de prueba actual permite más acciones que la matriz; no usarlo como rol final. El canje y revocación deben compartir control transaccional o CAS según flujo; evitar efectos externos antes de confirmar. Revocación impide futuras peticiones, no garantiza cancelar las ya en curso.
+
+## G2: primer ensayo de ruta HTTP
+Banco local aislado en loopback con driver oficial fijado en 6.22.0 (corrección CVE-2026-119179; comprobar dependencias y auditoría antes de producción), MongoClient con TLS y certificado/hostname verificados, nombre ficticio obligatorio. Canje POST con origen exacto y tamaño acotado, token de 32 bytes aleatorios, hash SHA-256, expiración y consumo atómico, cookie HttpOnly/Secure/SameSite=Strict, lectura protegida y sin caché, denegación de token repetido o vencido y sesión revocada. Alta y revocación simuladas por el banco directamente en base ficticia, no son rutas familiares. Secretos de conexión en entorno temporal del proceso; no en argumentos ni repositorio. Rechazo de contraseña aleatoria incorrecta; no se deshabilita TLS para probarlo.
+
+El servidor escucha solo 127.0.0.1, usa HTTP para el banco y cliente de prueba que presenta manualmente cookie Secure; NO es servicio público, ni acredita comportamiento de navegador/HTTPS Vercel. No incluye aún sesión de producción, límites distribuidos, expiración de sesión, rotación, API lista/avisos/cierre, Blob, envío push ni protección de carrera de revocación/escritura. No almacenar tokens crudos ni datos privados en resultados. Probar con dos dispositivos ficticios y limpieza de sondas. Antes de G2 final: rol por colección efectivo, HTTPS, origen/CSRF, rate limit duradero, fallos de red, cuotas, restauración de 13 colecciones, archivos privados, sesiones revocables y rutas de negocio reales. Referencias: https://github.com/mongodb/node-mongodb-native/releases ; https://www.mongodb.com/docs/drivers/node/current/security/tls/

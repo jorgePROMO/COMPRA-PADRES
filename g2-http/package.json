@@ -1,0 +1,14 @@
+{
+  "name": "compra-padres-g2-http",
+  "version": "0.0.1",
+  "private": true,
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "test": "node prueba-http.cjs"
+  },
+  "dependencies": {
+    "mongodb": "6.22.0"
+  }
+}

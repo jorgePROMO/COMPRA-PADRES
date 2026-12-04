@@ -221,3 +221,7 @@ Registro activo de avances. Historial técnico completo de v0.1–v0.41 conserva
 ## 2026-12-04 — Rol CRUD validado y revisión de conectividad
 - Salida del responsable commit 99600cc85fc91244dfdf88726cc28982a6abbe51: 16/16, total 149. Aislamiento repetido con nuevo rol, DDL createIndex/collMod denegado, CRUD y transacción positiva, aborto, limpieza. G2-01/14 parciales, no prueba DROP ni rol por colección ni rutas.
 - Conector confirma regla global IPv4 preexistente; sin cambios. Revisadas fuentes oficiales Atlas/Vercel: integración estándar exige apertura IP dinámica y crea usuario amplio, IP estática es opción de pago, Blob privado disponible dentro de cuota Hobby. Proponer conexión manual con credencial restringida, no integración automática; excepción de red requiere decisión explícita y mitigaciones antes de producción. No contratar ni desplegar.
+
+## 2026-12-04 — Autorización de excepción de red y banco HTTP
+- D-081 aprobada explícitamente: coste adicional cero, conservar acceso IPv4 global condicionado a verificar todas las mitigaciones antes de datos reales. Sin integración automática amplia, cambios de red ni despliegue.
+- Doc 16 matriz candidata por colección y banco local g2-http con driver fijado 6.22.0, TLS, canje, lectura y revocación de dispositivos ficticios por HTTP. Sintaxis comprobada; pendiente instalar dependencia, lockfile/auditoría y ejecución real. No prueba HTTPS de navegador/Vercel, seguridad distribuida o rutas de negocio completas. 149 controles anteriores conservados.

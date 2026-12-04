@@ -68,3 +68,6 @@ Actualizar documentación y registro de decisiones juntos cuando proceda. En cad
 
 ## Fase 2 vigente (v0.42)
 Responsable ordenó cambiar a MongoDB Atlas Free el 2026-12-04. Crear y validar esquema solo con datos ficticios, G2 pendiente. No importar originales hasta G2, ni eliminar recursos externos de etapa previa. Mantener diez entidades y pruebas funcionales. Ver docs 08, 14 y 15. No publicar secretos ni datos familiares.
+
+## Excepción de red D-081 (2026-12-04)
+Responsable autorizó conservar acceso IPv4 global para Atlas Free + Vercel Hobby, coste 0 €, con todas las mitigaciones verificadas antes de datos reales. Conexión manual, no integración automática amplia. No implica autorizar producción ni fases posteriores. Ver docs 10 y 16.

@@ -1,6 +1,6 @@
 # Estado actual del proyecto — v0.42
 
-Actualizado 2026-12-04. Rama main. Fase 1 CERRADA; fase 2 BASE DE DATOS EN CURSO. D-078 aprobada, D-079/080 propuestas técnicas pendientes de validar.
+Actualizado 2026-12-04. Rama main. Fase 1 CERRADA; fase 2 BASE DE DATOS EN CURSO. D-078 y D-081 aprobadas, D-079/080 propuestas técnicas pendientes de validar.
 
 ## Requisitos que permanecen
 Todos los aprobados en doc 13: lista única sincronizada, CASA/ABUELA, cantidades por destino y modalidad, pendientes/carro, precios aceptados y provisionales, catálogo/alias progresivos, habituales, cierre consistente, tickets validados y vinculación explícita, histórico, avisos y cuatro push configurables, PWA sin login cotidiano. Diez entidades lógicas y 191 escenarios de prueba funcionales. No pedir más listas antiguas. Siete PDF de referencia estudiados; extracción de muestra cuadró totales, no lector independiente probado.
@@ -9,7 +9,7 @@ Todos los aprobados en doc 13: lista única sincronizada, CASA/ABUELA, cantidade
 MongoDB Atlas Free (M0), Vercel y almacenamiento privado separado (Blob privado candidato). Sin Supabase ni suscripciones nuevas. Atlas: `Cluster0` (Free M0, AWS París) accesible desde el conector. Antes de las pruebas solo se mostraban `admin` y `local`; inventario previo del conector: seis bases ficticias (cinco ensayos superados y una parcial), más una restauración ficticia confirmada por el responsable, además de admin/local; ninguna base de producción. Pendientes esquema completo (incluidas colecciones técnicas), usuario de ejecución, conexión desde Vercel y G2. Esquema propuesto doc 14; G2 doc 15. No hay base operativa ni ingesta real. Originales intactos. Se conserva respaldo de v0.41 en rama `archivo-arquitectura-anterior-v0.41`, no usar sus instrucciones en nuevas sesiones.
 
 ## Próximo paso concreto
-Decidir explícitamente si se acepta el acceso de red IPv4 global para Vercel Hobby + Atlas Free con mitigaciones, o se exige alternativa sin esa exposición (pendiente identificar una viable sin costes). No activar integración automática que crea usuario readWriteAnyDatabase. Continuar con rol final por colección, pruebas de backend y Blob privado ficticio; no importar tickets, crear producción ni desplegar funcionalidad antes de G2. La regla global preexistente sigue activa; no se ha modificado.
+D-081 aprobada: conexión manual Vercel Hobby + Atlas Free, excepción de IPv4 global condicionada a todas las mitigaciones y G2. Verificar Node.js/npm en Windows; ejecutar banco de integración HTTP local g2-http/prueba-http.cjs sobre base ficticia de 13 colecciones con usuario CRUD de ensayo, no admin. Pendiente aplicar y probar matriz por colección doc 16, HTTPS Vercel y Blob privado. No importar tickets ni crear producción antes de G2.
 
 ## Bloqueos
 Quedan pendientes la conectividad desde Vercel y el almacenamiento privado. Riesgo de pausa Free tras inactividad y límites; diseñar backup manual. G2 pendiente; no ingesta, despliegue ni compra de dominio.
@@ -68,3 +68,6 @@ Responsable creó por UI rol de ensayo de cuatro acciones find/insert/remove/upd
 
 ## Rol CRUD validado y revisión de red (2026-12-04)
 Salida completa del responsable para commit 99600cc85fc91244dfdf88726cc28982a6abbe51: Custom CRUD role checks passed, 16/16 (incluye 8 de repetición de aislamiento con nuevo rol), acumulado 149 controles. Denegación find/update ajenos y createIndex/collMod propios con código Atlas 8000, transacciones abortadas y confirmadas bajo rol restringido, limpieza de sondas, ingesta desactivada. No probaron DROP, rol final por colección, TLS negativo o autorización HTTP. Conector confirmó que regla global IPv4 preexistente sigue activa. Documentación oficial Atlas/Vercel contrastada: IP dinámica en integración estándar, usuario automático readWriteAnyDatabase, IP estática en Pro/Enterprise; no usar integración automática ni contratar. Blob privado disponible en Hobby dentro de cuotas, pendiente verificar recurso y prueba aislada. Decisión explícita de riesgo de red pendiente antes de producción. Sin cambios de red ni datos reales.
+
+## Autorización D-081 y preparación de ruta HTTP (2026-12-04)
+Responsable autoriza opción A con coste 0 € y medidas de seguridad antes de datos reales. No se modificó red, cuenta ni recurso externo. Matriz candidata por colección y banco local HTTP aislado en doc 16 y g2-http: TLS obligatorio, canje atómico, origen, cookie segura, lectura y revocación, rechazo de credencial inválida. Driver 6.22.0 fijado según release oficial con corrección CVE-2026-119179; pendiente instalación/auditoría, prueba real y lockfile. Sintaxis JS comprobada, no ejecutado. Se mantienen 149 comprobaciones previas. Sin ingesta ni despliegue.
