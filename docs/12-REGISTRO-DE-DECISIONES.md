@@ -119,3 +119,5 @@ La rama de archivo conserva las decisiones históricas completas y evidencias an
 Aprobación expresa del responsable: «Autorizo la opción A. Mantén el coste de 0 € y aplica todas las medidas de seguridad propuestas antes de introducir datos reales.»
 
 | D-082 | APROBADA | 2026-12-04: iniciar código de aplicación real en GitHub inmediatamente, no prototipo; integrar pruebas de base y desarrollo, desplegar en Vercel cuando lista para probar. Mantener funcionalidad acordada, coste cero, seguridad esencial y prohibición de datos reales antes de G2. No implica autorización de puesta en producción. |
+
+| D-083 | CONFIRMADA | 2026-12-04: los tickets de Mercadona llegan por correo y los usuarios adjuntarán el PDF manualmente; conservar opción futura de fotografía/OCR para tickets de otros supermercados. Prioridad de implementación: PDF digital Mercadona; captura/OCR multicomercio como mejora secundaria, no bloqueo de primera entrega. No acceder al correo automáticamente ni contratar servicios. |

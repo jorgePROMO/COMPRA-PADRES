@@ -259,3 +259,6 @@ Registro activo de avances. Historial técnico completo de v0.1–v0.41 conserva
 
 ## 2026-12-04 — Resultado CI Node/PDF.js
 - Run 47399902762, job 145275209593, commit 3be37dcd9ab768935ccb703ea3b24334c4c945ca, confirmado por estado y logs: Node v22.23.5, instalación 63 paquetes, build y 80 comprobaciones correctas, incluidas 4 PDF.js binarias. Advertencias de fuentes estándar y PDF inválido sin fallo. Próximo paso prueba integrada real Vercel/Atlas/Blob con datos ficticios. Sin despliegue, secretos, ingesta real ni coste.
+
+## 2026-12-04 — Prioridad de tickets D-083
+- Responsable confirma adjunto manual de PDF recibido por email de Mercadona. Prioridad PDF digital ya implementado; foto/OCR de otros supermercados queda como mejora secundaria sin retrasar entrega. Sin acceso a buzón, cambio de código, despliegue ni ingesta real. Actualizada continuidad y registro de decisiones.
