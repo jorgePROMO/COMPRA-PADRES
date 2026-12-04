@@ -193,3 +193,7 @@ Registro activo de avances. Historial técnico completo de v0.1–v0.41 conserva
 - Salida del responsable para commit 7ee72b3b65c41b39d7659ed90c5f243a04d39204: Controlled price checks passed, 18/18; total 69 controles. Evidencia G2-12 de banco, no ruta real ni otras modalidades.
 - Conector Atlas: seis bases ficticias, solo usuario de inicialización atlasAdmin, regla global IPv4 existente. Sin modificaciones de red, usuarios, datos o costes. No guardar credenciales ni identificadores de bases concretas en repositorio público.
 - Añadido db/08-prueba-permisos.mongodb.js: lectura/escritura permitida sobre una base de prueba y denegación sobre otra, con documento efímero propio, código 13 y conservación de ingesta desactivada. Sintaxis comprobada; pendiente cuenta separada readWrite específica y ejecución. El rol definitivo y seguridad HTTP quedan pendientes; no ingesta.
+
+## 2026-12-04 — Usuario restringido y primer ensayo parcial
+- Usuario de prueba creado por responsable; conector confirmó readWrite sobre una sola base ficticia, sin roles adicionales. Primer ensayo 08: lectura autorizada OK, servidor rechazó lectura ajena; banco se detuvo por formato de error Atlas no reconocido. Escritura y resto de CRUD no ejecutados.
+- Corregido reconocimiento de rechazo: MongoServerError con código 13 o mensaje exacto de acción/namespace; se imprime código para diagnóstico. Sintaxis y siete casos unitarios de reconocimiento correctos, pendiente ejecución real. No se tocaron roles ni red ni datos reales.

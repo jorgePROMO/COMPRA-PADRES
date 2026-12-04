@@ -14,14 +14,31 @@ function verifyAccess(label, ok) {
   print("OK: " + label);
 }
 verifyAccess("can read allowed test database", allowedDb.configuracion.findOne({ clave: "ingesta_habilitada" }).valor === false);
-let deniedCode = null;
+// Atlas can return a service-specific code instead of MongoDB Unauthorized (13).
+// Only accept a server authorization error, not arbitrary connection/write failures.
+function isDenied(error, action, namespace) {
+  if (error.name !== "MongoServerError") return false;
+  if (Number(error.code) === 13) return true;
+  const message = String(error.message ?? "");
+  return message === "user is not allowed to do action [" + action + "] on [" + namespace + "]";
+}
+const deniedNamespace = deniedName + ".configuracion";
+let readDenied = false;
 try { deniedDb.configuracion.findOne({ clave: "ingesta_habilitada" }); }
-catch (error) { deniedCode = Number(error.code); if (deniedCode !== 13) throw error; }
-verifyAccess("cannot read other test database", deniedCode === 13);
-deniedCode = null;
+catch (error) {
+  if (!isDenied(error, "find", deniedNamespace)) throw error;
+  print("Expected read denial: code=" + String(error.code) + ", " + error.message);
+  readDenied = true;
+}
+verifyAccess("cannot read other test database", readDenied);
+let writeDenied = false;
 try { deniedDb.configuracion.updateOne({ clave: "__nonexistent_access_probe__" }, { $set: { valor: false } }); }
-catch (error) { deniedCode = Number(error.code); if (deniedCode !== 13) throw error; }
-verifyAccess("cannot write other test database", deniedCode === 13);
+catch (error) {
+  if (!isDenied(error, "update", deniedNamespace)) throw error;
+  print("Expected write denial: code=" + String(error.code) + ", " + error.message);
+  writeDenied = true;
+}
+verifyAccess("cannot write other test database", writeDenied);
 const probe = "access_probe_" + new ObjectId().toHexString();
 let inserted = false;
 try {
