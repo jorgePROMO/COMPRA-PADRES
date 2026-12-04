@@ -22,7 +22,7 @@
 - [x] Aprobar estimación de paquetes de peso variable con importe medio de últimos paquetes adquiridos.
 - [x] Aprobar fuentes fiables de peso medio por pieza y afinado con peso/recuento real sin datos adicionales obligatorios.
 - [x] Aprobar organización lógica de diez tablas y habituales derivados del histórico.
-- [ ] Aprobar arquitectura propuesta y plan de validación de concurrencia/seguridad antes de crear almacenamiento operativo.
+- [x] Aprobar arquitectura y puertas de aceptación; sustitución de persistencia autorizada v0.42.
 - [x] Aprobar PWA instalable con soporte Web Push.
 - [x] Aprobar cuatro tipos de notificaciones y configuración para seleccionarlos; excluir notificaciones por edición de lista.
 - [ ] Concretar preferencias por dispositivo, defaults, agrupación, cadencia de recordatorios y almacenamiento; validar permisos/compatibilidad en ambos móviles durante pruebas.
@@ -32,14 +32,13 @@
 - [x] Preparar propuesta consolidada de cierre, doc 13 (v0.25).
 - [x] Aprobar propuesta consolidada D-073 a D-077 y autorización explícita de cierre/fase 2.
 
-## Fase 2 — Base de datos (EN CURSO)
-Organizar Drive sin mover/borrar originales, definir columnas, crear Sheets privado, validar permisos y concurrencia con datos ficticios. Ingestar tickets únicamente tras superar G2. Pruebas pendientes de fase 1 se trasladan a las fases correspondientes; no se consideran ejecutadas.
-
-- [x] Definir y crear esquema físico inicial (10 pestañas, 14 parámetros).
-- [x] Comprobar permisos de carpeta y base y lectura/escritura reversible con datos ficticios.
-- [x] Crear TICKETS RECIBIDOS sin alterar originales.
-- [ ] Configurar y probar ruta serializada, idempotencia, cierre y recuperación (G2).
-- [ ] Ingestar siete tickets de referencia tras G2 y validar catálogo.
+## Fase 2 — Base de datos (EN CURSO, reinicio técnico v0.42)
+- [x] Aprobar cambio a MongoDB Atlas Free y limpiar documentación activa.
+- [ ] Crear cuenta, proyecto y clúster Free M0 en región europea disponible; verificar cuota y ausencia de contratación.
+- [ ] Crear colecciones, validadores, índices, usuario restringido y configuración con ingesta deshabilitada.
+- [ ] Validar conexión segura, transacciones, idempotencia, cierre, concurrencia, permisos y recuperación con datos ficticios (G2).
+- [ ] Validar almacenamiento privado de originales y respaldo/restauración.
+- [ ] Ingestar siete tickets de referencia tras G2 y verificar importes/catálogo.
 
 ## Fase 3 — Diseño (PENDIENTE)
 Prototipo móvil, validar con usuarios, fijar diseño y reglas de interacción.

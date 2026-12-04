@@ -6,7 +6,7 @@ Estado: borrador. R = requisito expresado; P = propuesta pendiente.
 | RF-01 | R | Buscar por nombre habitual o denominación de ticket; obtener candidatos seleccionables. |
 | RF-02 | R | Elegir un producto y especificar cantidad; añadirlo al carrito. |
 | RF-03 | R | Mostrar precio registrado, subtotal y total estimado al cambiar cantidades. |
-| RF-04 | R | Mantener catálogo a partir de tickets y equivalencias en Sheets. |
+| RF-04 | R | Mantener catálogo a partir de tickets y equivalencias en MongoDB. |
 | RF-05 | R/P | R: editar cantidades al confirmar recogida, por destino, y recalcular importes. P: edición/eliminación general fuera de la recogida, pendiente de concretar. |
 | RF-06 | R | Confirmar recogida de un producto: retirarlo de PENDIENTES y mostrarlo en EN EL CARRO; conservar datos y destinos elegidos; el presupuesto total solo cambia si se ajustan cantidades o precios. Sincronizar ambos móviles. Sustituye el tachado. |
 | RF-07 | R | Persistir una sola lista compartida en servidor y recuperarla al abrir desde cualquiera de los dos móviles. |
@@ -35,7 +35,7 @@ Estado: borrador. R = requisito expresado; P = propuesta pendiente.
 
 | RF-27 | R | Por defecto mostrar nombre, precio unitario si consta y cantidad prevista, con controles de recogida ocultos. Pulsar fila despliega las cantidades por destino y confirmación; colapsar sin perder datos confirmados. |
 | RF-28 | R | Durante la compra, ofrecer + AÑADIR PRODUCTO; buscar catálogo y añadir un producto no previsto con destino/cantidad. Si no existe, permitir escribir nombre libre y conservarlo para identificarlo tras el ticket. |
-| RF-29 | R | Permitir subir el ticket de Mercadona desde la aplicación tras cada compra; asociarlo a la compra correspondiente y conservar original en Drive privado. |
+| RF-29 | R | Permitir subir el ticket de Mercadona desde la aplicación tras cada compra; asociarlo a la compra correspondiente y conservar original en almacenamiento privado. |
 | RF-30 | R | No integrar agentes IA en la app. Diseñar lector y buscador basados en reglas y catálogo tras estudiar 4–5 tickets; extraer y validar sin inventar datos. |
 | RF-31 | P | Subir PDF o foto, extracción de texto PDF y OCR convencional cuando sea necesario; validar suma, duplicados y correspondencias antes de actualizar catálogo; revisión de excepciones por responsable. |
 | RF-32 | P | Para imprevistos en tienda, permitir añadir directamente a EN EL CARRO si ya se cogió, o PENDIENTES si todavía no; precio de estantería voluntario, diferenciado de precio observado en ticket. |

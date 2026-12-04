@@ -6,7 +6,7 @@ Fecha de arranque documental: 2026-12-02. Estados: APROBADA (expresada por respo
 |---|---|---|
 | D-001 | APROBADA | Aplicación familiar de lista y presupuesto de Mercadona, sencilla. |
 | D-002 | APROBADA | Catálogo basado en tickets reales y nombres familiares. |
-| D-003 | APROBADA | Usar Google Sheets como base inicial y Vercel como destino. |
+| D-003 | SUSTITUIDA | Tecnología inicial de persistencia retirada por D-078. Se mantiene Vercel. |
 | D-004 | APROBADA | Trabajar documentación en GitHub público COMPRA-PADRES. |
 | D-005 | APROBADA | Permanecer en fase documental hasta nueva autorización. |
 | D-006 | APROBADA | PWA móvil instalable (confirmado v0.23); capacidad Web Push en D-068. Caché local auxiliar y detalles técnicos pendientes. |
@@ -88,8 +88,8 @@ Fecha de arranque documental: 2026-12-02. Estados: APROBADA (expresada por respo
 | D-064 | APROBADA | Usar pesos medios iniciales aproximados de fuentes fiables y afinarlos con peso real y número real de piezas correspondientes cuando consten. No exigir pesaje individual ni datos adicionales; permitir añadir piezas sin valoración si falta peso fiable. |
 | D-065 | PROPUESTA | Validar fuentes por referencia/variedad y documentar procedencia, fecha y muestra. Calcular peso medio ponderado por piezas reales, deduplicar observaciones y definir mínimo, ventana, redondeo, paso kg y actualización. No inferir recuento de un ticket de peso agregado ni usar cantidad prevista. |
 
-| D-066 | APROBADA | Organización lógica de diez tablas: PRODUCTOS, EQUIVALENCIAS, HISTORICO_PRECIOS, LISTA_ACTIVA, COMPRAS, DETALLE_COMPRAS, TICKETS, DETALLE_TICKETS, AVISOS y CONFIGURACION. Habituales derivados del histórico, sin tabla independiente. Google Sheets inicial previsto, sin acceso cotidiano de padres; almacenamiento concurrente físico pendiente. |
-| D-067 | PROPUESTA | PWA y API privada en Vercel, Drive privado, Sheets inicial; validar serialización, versiones, idempotencia, cierre, refresco periódico y acceso por dispositivo. Si Sheets no garantiza integridad, proponer almacén transaccional con fuente de verdad única y aprobación previa. No introducir servicios ni costes sin autorización. |
+| D-066 | APROBADA | Organización lógica de diez tablas: PRODUCTOS, EQUIVALENCIAS, HISTORICO_PRECIOS, LISTA_ACTIVA, COMPRAS, DETALLE_COMPRAS, TICKETS, DETALLE_TICKETS, AVISOS y CONFIGURACION. Habituales derivados del histórico, sin tabla independiente. Diez entidades de negocio, sin acceso cotidiano de padres a la base; representación física adaptada a MongoDB en D-078. |
+| D-067 | SUSTITUIDA | Diseño inicial de persistencia reemplazado por D-073 y D-078. Conservar principios de idempotencia, versiones, sincronización y acceso privado. |
 
 | D-068 | APROBADA | La aplicación será una PWA móvil instalable con capacidad de recibir notificaciones push, condicionada a compatibilidad y permiso del dispositivo. No depender de push para funciones principales. |
 | D-069 | PROPUESTA | Web Push estándar con service worker y claves VAPID, suscripciones privadas por dispositivo, permiso en instalación, resumen de avisos relevantes, apertura autorizada de sección, contenido genérico y deduplicación. Tipos aprobados D-070; destinatarios concretos, cadencia y almacenamiento técnico pendientes. |
@@ -98,7 +98,7 @@ Fecha de arranque documental: 2026-12-02. Estados: APROBADA (expresada por respo
 | D-071 | APROBADA | Apartado de CONFIGURACION para que los padres seleccionen qué tipos de notificación quieren recibir. Mantener avisos internos independientemente de preferencias push. |
 | D-072 | APROBADA | Conformidad con diseño de configuración: rueda dentada auxiliar, preferencias independientes por instalación, interruptores por tipo y maestro, guardado automático confirmado, sin perfiles. Defaults, frecuencia, agrupación y persistencia técnica pendientes en D-075. |
 
-| D-073 | APROBADA | Arquitectura y puertas de aceptación doc 13: Sheets condicionado a pruebas de serialización, permisos, idempotencia y cierre; Vercel, Drive y PWA privados, acceso inicial revocable y refresco 10 s en primer plano; alternativa solo con aprobación. |
+| D-073 | APROBADA (actualizada por D-078) | Arquitectura y puertas doc 13: Vercel, PWA privada, acceso inicial revocable y refresco 10 s en primer plano. Persistencia sustituida; permanecen controles de permisos, concurrencia, idempotencia y cierre. |
 | D-074 | APROBADA | Parámetros doc 13: paso granel 0,1 kg, media últimos 10 paquetes, criterio de pesos medios reales, habituales top 20 en 90 días, histórico semana/mes/año, precisión decimal. |
 | D-075 | APROBADA | Política push doc 13: cuatro tipos propuestos inicialmente activos tras permiso, agrupación, cierre al otro móvil, recordatorio desde 24 h y máximo diario, almacenamiento técnico privado. |
 | D-076 | APROBADA | Reglas de interacción, precedencia provisional, cierre, alta/alias, alertas, vínculo, conciliación y excepciones doc 13; no inventar destinos, formatos ni precios. |
@@ -107,3 +107,9 @@ Fecha de arranque documental: 2026-12-02. Estados: APROBADA (expresada por respo
 El registro se actualiza al recibir instrucciones explícitas; no interpretar el silencio como aprobación.
 
 Aprobación expresa 2026-12-02: «APRUEBO LA PROPUESTA CONSOLIDADA, DOY POR CERRADA LA FASE DOCUMENTAL Y AUTORIZO EL INICIO DE LA FASE 2: BASE DE DATOS.» D-073 a D-077 aprobadas; parámetros iniciales sujetos a validación y ajustes documentados. No implica superar pruebas ni autorizar fases posteriores.
+
+| D-078 | APROBADA | 2026-12-04: sustituir persistencia por MongoDB Atlas gratuito, limpiar referencias e implementaciones anteriores de rama activa, excluir Supabase. Conservar requisitos, datos originales y pruebas funcionales. No contratar servicios. |
+| D-079 | PROPUESTA | Vercel Blob privado para originales, sujeto a validar cuotas, permisos, carga y recuperación; alternativa privada sin coste si no encaja. No almacenar PDF/fotos dentro del clúster gratuito. |
+| D-080 | PROPUESTA | Colecciones e índices de doc 14, transacciones con registro idempotente, validación de versiones, permisos por aplicación/dispositivo y respaldo manual verificable. Validar en G2 antes de ingesta. |
+
+La rama de archivo conserva las decisiones históricas completas y evidencias anteriores; D-078 sustituye únicamente la infraestructura, no reabre fase 1 ni autoriza puesta en marcha.

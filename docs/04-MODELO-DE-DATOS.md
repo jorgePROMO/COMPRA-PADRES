@@ -1,6 +1,6 @@
 # 04 — Modelo de datos
 
-Organización lógica de diez tablas aprobada v0.22; columnas y almacenamiento físico pendientes de diseño y validación. Todavía no se ha creado la hoja. Google Sheets privado. Encabezados estables, IDs sin significado comercial, precio numérico en EUR, fechas ISO 8601. Una fila por entidad.
+Organización de diez entidades lógicas aprobada v0.22. Desde v0.42 se propone una colección MongoDB por entidad, más almacenamiento técnico privado. IDs estables, cantidades y dinero exactos, fechas BSON Date (UTC) y presentación Europe/Madrid. Modelo físico pendiente de crear y validar; ver doc 14.
 
 ## PRODUCTOS
 | Campo | Descripción |
@@ -89,7 +89,7 @@ Requisito: referencia de peso medio documentada por producto/variedad compatible
 | DETALLE_TICKETS | Líneas literales extraídas, cantidades, pesos, tarifas, importes, tipo de línea y estado. |
 | AVISOS | Cambios de precio y nuevas referencias/alias pendientes, aceptación y trazabilidad. |
 | CONFIGURACION | Parámetros internos no secretos; nunca contraseñas ni claves. |
-Los nombres de tablas anteriores (LISTA_COMPRA, COMPRA, ALERTAS_PRECIOS, candidaturas) son antecedentes lógicos: se integran en LISTA_ACTIVA, COMPRAS, DETALLE_COMPRAS y AVISOS respectivamente. Habituales se calculan a partir de compras/tickets conciliados por compra distinta y referencia, sin tabla independiente ni doble conteo. No inferir destino de tickets históricos. Propuesta: DETALLE_TICKETS conserva evidencia primaria; HISTORICO_PRECIOS referencia observaciones de producto extraídas sin duplicar registros al reintentar. IDs y restricciones de unicidad, mapeo de provisionales, concurrencia, columnas definitivas y backend físico por concretar. No se han creado hojas ni datos operativos.
+Los nombres de tablas anteriores (LISTA_COMPRA, COMPRA, ALERTAS_PRECIOS, candidaturas) son antecedentes lógicos: se integran en LISTA_ACTIVA, COMPRAS, DETALLE_COMPRAS y AVISOS respectivamente. Habituales se calculan a partir de compras/tickets conciliados por compra distinta y referencia, sin tabla independiente ni doble conteo. No inferir destino de tickets históricos. Propuesta: DETALLE_TICKETS conserva evidencia primaria; HISTORICO_PRECIOS referencia observaciones de producto extraídas sin duplicar registros al reintentar. IDs y restricciones de unicidad, mapeo de provisionales, concurrencia, columnas definitivas y backend físico por concretar. No existen todavía datos operativos en MongoDB.
 
 ## Datos técnicos de Web Push (v0.23, propuesta)
 Mantener las diez tablas lógicas de negocio aprobadas D-066. Las suscripciones push son datos técnicos privados por instalación/dispositivo: identificador técnico, endpoint, claves de suscripción, estado, fechas y revocación; no son perfiles de usuario. Almacenamiento seguro y separación de datos funcionales pendientes de decidir junto al acceso técnico. No guardar secretos en CONFIGURACION ni publicar endpoints o claves. La fuente de verdad de avisos y su estado sigue siendo AVISOS, no la entrega push; deduplicar notificaciones por evento o lote de avisos. No se ha creado almacenamiento ni suscripción.
@@ -98,7 +98,7 @@ Mantener las diez tablas lógicas de negocio aprobadas D-066. Las suscripciones 
 Requisito de configuración de tipos seleccionables. Propuesta de persistencia privada por instalación autorizada: flags cambios_precio, productos_nuevos, tickets_pendientes, compra_finalizada; control maestro derivado de flags o estado global según diseño; versión y fecha de actualización. Asociar a identificador técnico de instalación y suscripción sin datos de identidad personal. No compartir preferencias entre dispositivos ni confundirlas con la tabla interna CONFIGURACION; resolver ubicación junto con almacenamiento de suscripciones y acceso técnico. Validar en servidor antes de enviar; permiso del sistema es adicional y no se puede conceder desde la app sin intervención del usuario. Mantener eventos/avisos funcionales separados de entregas push. Valores iniciales, recuperación al reinstalar y cadencia pendientes.
 
 ## Consolidación v0.25
-Doc 13 propone parámetros iniciales y puertas de aceptación; diez tablas lógicas aprobadas permanecen. Diccionario físico de columnas, IDs, estados, restricciones, versionado y almacenamiento técnico en fase 2 autorizada. No crear hojas todavía; no guardar credenciales en CONFIGURACION.
+Doc 13 propone parámetros iniciales y puertas de aceptación; diez tablas lógicas aprobadas permanecen. Diccionario físico de columnas, IDs, estados, restricciones, versionado y almacenamiento técnico en fase 2 autorizada. No importar datos reales antes de G2; no guardar credenciales en CONFIGURACION.
 
-## Implementación física inicial v0.27
-La base Sheets nativa y diez pestañas existen; doc 14 contiene orden exacto de columnas y formatos. Cabeceras y configuración verificados. No se han importado tickets ni productos reales. IDs y restricciones requieren implementación en ruta de escritura; Sheets no impone claves/relaciones por sí mismo. Almacenamiento técnico de idempotencia y acceso pendiente de G2.
+## Adaptación a MongoDB (v0.42)
+Inventario lógico y campos de negocio conservados. Esquema BSON, validadores, índices y transacciones en doc 14. IDs independientes de filas, dinero exacto, originales en almacenamiento privado separado. Clúster y colecciones pendientes de crear/verificar.
