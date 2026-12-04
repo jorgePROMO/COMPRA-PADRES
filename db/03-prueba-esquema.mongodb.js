@@ -1,5 +1,5 @@
 // From the repository root: mongosh <connection> --file db/03-prueba-esquema.mongodb.js
-const testDb = db.getSiblingDB("compra_padres_g2_" + new ObjectId().toHexString());
+const testDb = db.getSiblingDB("compra_padres_g2_" + new ObjectId().toHexString().slice(-20));
 process.env.COMPRA_PADRES_SCHEMA_DB = testDb.getName();
 
 function initialize() {

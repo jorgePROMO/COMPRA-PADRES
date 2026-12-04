@@ -24,3 +24,6 @@ Preparado `db/01-indices.mongodb.js` con índices únicos de negocio y parciales
 Preparado `db/02-validadores-configuracion.mongodb.js` para ejecutar después de los índices. Incluye validadores de las diez colecciones y 14 valores iniciales mediante inserción condicional, con ingesta desactivada en una base nueva. Validación de sintaxis realizada. Pendientes ejecución en Atlas aislado, pruebas de escritura, permisos y G2.
 
 Banco reproducible para G2-02 y parte de G2-13 en una base ficticia única. Los tres scripts pasan `node --check`. Pendiente ejecución real: el conector no ofrece `collMod` ni ejecución de mongosh y el entorno no dispone de mongosh.
+
+## Conexión local y corrección de nombre de prueba (2026-12-04)
+El responsable verificó desde Windows mongosh 2.14.3, servidor 8.0.39, autenticación del usuario técnico y ping `{ ok: 1 }`; `show dbs` solo mostró admin y local. Primer intento de ejecutar el banco llegó al servidor pero falló por el límite de 38 bytes del nombre de base en este Atlas. Se acortó el sufijo hexadecimal de 24 a 20 caracteres en los tres scripts (37 caracteres ASCII totales). Pendiente repetir banco G2-02 y parte G2-13 en Atlas; no hay resultado positivo del esquema ni autorización de ingesta. G2-01 completa (runtime, TLS y permisos) sigue pendiente.

@@ -1,7 +1,7 @@
 (() => {
   // Run after 01-indices.mongodb.js with a schema administration account.
   const name = process.env.COMPRA_PADRES_SCHEMA_DB ?? "compra_padres";
-  if (!/^compra_padres(?:_g2_[0-9a-f]{24})?$/.test(name)) {
+  if (!/^compra_padres(?:_g2_[0-9a-f]{20})?$/.test(name)) {
     throw new Error("Invalid COMPRA-PADRES database name");
   }
   const database = db.getSiblingDB(name);
