@@ -37,3 +37,5 @@ Cliente Python de escritura ya entregado y archivado en pruebas/PRUEBA_ESCRITURA
 Actualización v0.39: escritura externa 13/13 con solapamiento real, registros persistidos verificados y ensayo parcial separado. No repetir pilotos; siguiente autorización duradera y permisos mínimos. Evaluar modo OAuth Personal en nuevo proyecto (propuesta), no cambiar proyecto actual ni crear otro sin aprobación. G2 pendiente.
 
 Actualización v0.40: Personal descartado para app familiar; proyecto COMPRA-PADRES-PROD creado y tres API habilitadas según responsable. Configurar OAuth Externo, revisar marca y scopes antes de publicar o crear cliente definitivo. Conservar ensayos. G2 pendiente.
+
+Actualización v0.41: OAuth Externo/Prueba creado; marca bloqueada por URLs/dominio. Web estática informativa preparada en web-publica/, sin datos ni funciones reales. Desplegar solo esa carpeta tras verificar plan Vercel; no comprar dominio ni publicar OAuth todavía. G2 pendiente.
