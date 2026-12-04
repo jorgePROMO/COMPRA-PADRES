@@ -157,3 +157,6 @@ Registro activo de avances. Historial técnico completo de v0.1–v0.41 conserva
 
 ## 2026-12-04 — Validadores y configuración MongoDB
 - Preparado `db/02-validadores-configuracion.mongodb.js` para ejecutar después de los índices. Incluye validadores de las diez colecciones y 14 valores iniciales mediante inserción condicional, con ingesta desactivada en una base nueva. Validación de sintaxis realizada. Pendientes ejecución en Atlas aislado, pruebas de escritura, permisos y G2.
+
+## 2026-12-04 — Banco de pruebas del esquema
+- Banco reproducible para G2-02 y parte de G2-13 en una base ficticia única. Los tres scripts pasan `node --check`. Pendiente ejecución real: el conector no ofrece `collMod` ni ejecución de mongosh y el entorno no dispone de mongosh.
