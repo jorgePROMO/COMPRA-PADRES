@@ -164,3 +164,7 @@ Registro activo de avances. Historial técnico completo de v0.1–v0.41 conserva
 ## 2026-12-04 — Conexión local y límite de nombres Atlas
 - Evidencia aportada por el responsable: mongosh 2.14.3, servidor 8.0.39, autenticación correcta, ping ok: 1 y solo admin/local visibles. Descarga correcta de los tres scripts. Primer ensayo rechazado por nombre de 41 bytes frente a máximo de 38; no acredita el esquema.
 - Corregidos generador de nombre de pruebas y ambas expresiones de validación a sufijo de 20 caracteres (nombre de 37 bytes). Comprobación estática del formato y longitud; pendiente ejecución real. Sin ingesta ni base definitiva creada. G2 pendiente.
+
+## 2026-12-04 — Compatibilidad de scripts con mongosh
+- Segundo ensayo llegó a la inicialización, pero falló por `assert.commandWorked is not a function`. No se acredita G2-02 ni G2-13. Posible base de prueba parcialmente inicializada, pendiente inventario.
+- Sustituidas todas las aserciones heredadas por controles JavaScript explícitos y diagnóstico de cada validador/prueba; los rechazos esperados esperan la escritura. Revisadas referencias a aserciones heredadas. Pendiente ejecución real con mongosh 2.14.3. Sin datos reales ni cambios en arquitectura.

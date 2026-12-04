@@ -257,9 +257,13 @@
         return { $eq: [value, { $round: [value, scale] }] };
       }) };
     }
-    assert.commandWorked(database.runCommand({
+    const result = database.runCommand({
       collMod: collection, validator, validationLevel: "strict", validationAction: "error",
-    }));
+    });
+    if (Number(result.ok) !== 1) {
+      throw new Error("collMod failed for " + collection + ": " + EJSON.stringify(result));
+    }
+    print("Validator OK: " + collection);
   }
 
   const defaults = {

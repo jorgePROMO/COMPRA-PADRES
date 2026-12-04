@@ -27,3 +27,6 @@ Banco reproducible para G2-02 y parte de G2-13 en una base ficticia única. Los 
 
 ## Conexión local y corrección de nombre de prueba (2026-12-04)
 El responsable verificó desde Windows mongosh 2.14.3, servidor 8.0.39, autenticación del usuario técnico y ping `{ ok: 1 }`; `show dbs` solo mostró admin y local. Primer intento de ejecutar el banco llegó al servidor pero falló por el límite de 38 bytes del nombre de base en este Atlas. Se acortó el sufijo hexadecimal de 24 a 20 caracteres en los tres scripts (37 caracteres ASCII totales). Pendiente repetir banco G2-02 y parte G2-13 en Atlas; no hay resultado positivo del esquema ni autorización de ingesta. G2-01 completa (runtime, TLS y permisos) sigue pendiente.
+
+## Compatibilidad con mongosh 2.14.3 (2026-12-04)
+Segundo intento del banco: superado el rechazo de longitud; ejecución detenida por `TypeError: assert.commandWorked is not a function`. Se retiraron todas las llamadas a `assert.commandWorked` y `assert.eq` de los scripts, sustituidas por comprobaciones JS explícitas, mensajes de progreso y espera explícita de escrituras que deben ser rechazadas. Puede quedar una base ficticia parcial del intento anterior; no se elimina automáticamente. Pendiente repetir y comprobar el resultado del esquema en Atlas. G2 e ingesta siguen bloqueadas.
