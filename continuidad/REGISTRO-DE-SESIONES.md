@@ -241,3 +241,6 @@ Registro activo de avances. Historial técnico completo de v0.1–v0.41 conserva
 
 ## 2026-12-04 — Integración de subida y vínculo PDF
 - lib/pdf-text.cjs, lib/tickets.cjs, api/ticket.js y UI: PDF.js, Blob privado, reserva SHA-256, factura hasheada, validación y avisos, vínculo explícito sin reparto inferido. TICKET_TEST_UPLOADS desactivado por defecto y namespace ficticio. 2 controles sintéticos de geometría y sintaxis correctos; no dependencias instaladas ni prueba real PDF.js, Blob, Atlas o navegador. Pendientes conciliación y alias, medias, OCR, recuperación, pruebas y push. Sin recursos nuevos ni datos reales.
+
+## 2026-12-04 — Conciliación y medias
+- Añadido lib/finance.cjs y 14 pruebas puras (14/14 en JS), conciliación conservadora, medias por paquetes observados, aceptación conjunta de precios con IDs independientes y UI de resultados. Versión 0.4.0; sintaxis verificada. Pendientes prueba integrada, resolución de casos dudosos, alias, pesos medios y push. No despliegue ni ingesta real.

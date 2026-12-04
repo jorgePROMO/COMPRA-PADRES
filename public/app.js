@@ -176,8 +176,10 @@ async function retry(){
   busy=true;refreshId++;controls();
   if(dialog.open)dialog.close();
   try{
-    await api("mutate",pendingOperation);
-    pendingOperation=null;toast("Cambio guardado");
+    const result=await api("mutate",pendingOperation);
+    pendingOperation=null;
+    if(result.results){const ok=result.results.filter(r=>r.ok).length;toast(ok+" precios aceptados · "+(result.results.length-ok)+" pendientes");}
+    else toast("Cambio guardado");
   }catch(e){
     if(e.status===401){unauthorized();return;}
     if(e.status&&e.status<500){pendingOperation=null;toast(errorText(e));}
@@ -193,7 +195,7 @@ async function history(){
   try{
     const {purchases}=await api("history");
     if(page!=="history")return;
-    main.replaceChildren(el("h2",{},"Mis compras"),...(purchases.length?purchases.map(p=>panel(el("div",{class:"row between"},el("h3",{},p.date?new Date(p.date).toLocaleDateString("es-ES"):"Sin fecha"),el("strong",{},p.real===null?money(p.estimated):money(p.real))),msg(p.real===null?(p.partial?"Estimación parcial · ticket pendiente":"Estimación · ticket pendiente"):"Total real del ticket"),el("div",{class:"summary"},el("div",{class:"mini"},"CASA estimado",el("strong",{},money(p.casa))),el("div",{class:"mini"},"ABUELA estimado",el("strong",{},money(p.abuela)))),button("Ver productos",()=>details(p),"outline wide"))):[empty("Aún no hay compras finalizadas.")]));
+    main.replaceChildren(el("h2",{},"Mis compras"),...(purchases.length?purchases.map(p=>panel(el("div",{class:"row between"},el("h3",{},p.date?new Date(p.date).toLocaleDateString("es-ES"):"Sin fecha"),el("strong",{},p.real===null?money(p.estimated):money(p.real))),msg(p.real===null?(p.partial?"Estimación parcial · ticket pendiente":"Estimación · ticket pendiente"):"Total real del ticket"),el("div",{class:"summary"},el("div",{class:"mini"},"CASA estimado",el("strong",{},money(p.casa))),el("div",{class:"mini"},"ABUELA estimado",el("strong",{},money(p.abuela)))),p.real!==null?panel(el("div",{class:"summary"},el("div",{class:"mini"},"CASA real asignado",el("strong",{},money(p.realCasa))),el("div",{class:"mini"},"ABUELA real asignado",el("strong",{},money(p.realAbuela)))),msg("Sin asignar: "+money(p.unassigned)),p.conciliation==="PENDIENTE"?msg("Hay importes o productos por conciliar."):null):null,button("Ver productos",()=>details(p),"outline wide"))):[empty("Aún no hay compras finalizadas.")]));
   }catch(e){if(e.status===401){unauthorized();return;}if(page==="history")main.replaceChildren(panel(msg(errorText(e)),button("Reintentar",history)));}
 }
 async function details(p){
@@ -207,6 +209,8 @@ async function alerts(){
     const {alerts}=await api("alerts");if(page!=="alerts")return;
     const sections=[["CAMBIO_PRECIO","Cambios de precios"],["ALTA_PRODUCTO","Productos nuevos"],["VINCULAR_ALIAS","Equivalencias"]];
     const cards=[];
+    const prices=alerts.filter(a=>a.type==="CAMBIO_PRECIO"&&a.status==="PENDIENTE").slice(0,30);
+    if(prices.length>1)cards.push(panel(msg(prices.length+" cambios disponibles para revisar conjuntamente"),act("Aceptar cambios de precio",()=>batchPriceDialog(prices),"primary wide mt")));
     for(const [type,title] of sections){
       const rows=alerts.filter(a=>a.type===type);if(!rows.length)continue;
       cards.push(el("h3",{class:"sectionlabel"},title));
@@ -215,6 +219,11 @@ async function alerts(){
     main.replaceChildren(el("h2",{},"Avisos"),...(cards.length?cards:[empty("No tienes avisos pendientes.")]));
     controls();
   }catch(e){if(e.status===401)unauthorized();else if(page==="alerts")main.replaceChildren(panel(msg(errorText(e)),button("Reintentar",alerts)));}
+}
+function batchPriceDialog(prices){
+  if(blocked())return;
+  const checks=prices.map(a=>{const check=el("input",{type:"checkbox",checked:"checked"});return {a,check,node:el("label",{class:"batch-check"},check,el("span",{},a.name+" · "+money(a.old)+" → "+money(a.next)))};});
+  modal("Aceptar cambios de precio",msg("Desmarca los que quieras revisar después. Cada aviso se valida por separado."),...checks.map(x=>x.node),footer("Aceptar seleccionados",()=>{const selected=checks.filter(x=>x.check.checked).map(x=>({id:x.a.id,version:x.a.version}));if(!selected.length){toast("Selecciona al menos un aviso");return;}mutate({action:"acceptPriceBatch",purchaseId:state.purchaseId,alerts:selected});}));
 }
 function alertDialog(a){
   if(blocked())return;
@@ -269,7 +278,7 @@ async function ticketDetail(id){
     const data=await ticketRequest(null,id);if(page!=="ticket")return;
     const t=data.ticket;
     const pick=choices("link-purchase",data.purchases.length?[["","Selecciona la compra"],...data.purchases.map(p=>[p.id,new Date(p.date).toLocaleDateString("es-ES")+" · "+money(p.estimated)+(p.partial?" (parcial)":"")])]:[["","No hay compras sin ticket"]]);
-    const link=t.status==="VALIDADO"&&!t.purchaseId?panel(el("label",{for:"link-purchase"},"¿A qué compra corresponde?"),pick,act("Vincular ticket",()=>{if(!pick.value){toast("Selecciona una compra");return;}mutate({action:"linkTicket",purchaseId:state.purchaseId,ticketId:t.id,ticketVersion:t.version,closedPurchaseId:pick.value});},"primary wide mt"),msg("La asignación de importes a cada destino se hará después; no se presupone ningún reparto.")):null;
+    const link=t.status==="VALIDADO"&&!t.purchaseId?panel(el("label",{for:"link-purchase"},"¿A qué compra corresponde?"),pick,act("Vincular ticket",()=>{if(!pick.value){toast("Selecciona una compra");return;}mutate({action:"linkTicket",purchaseId:state.purchaseId,ticketId:t.id,ticketVersion:t.version,closedPurchaseId:pick.value});},"primary wide mt"),msg("Se asignarán solo importes con coincidencia fiable de producto, cantidad y destino. El resto quedará sin asignar.")):null;
     modal("Detalle de ticket",el("p",{},"Total: "+money(t.total)),msg("Suma leída: "+money(t.calculated)+" · "+t.status),t.reason?el("div",{class:"notice"},t.reason):null,...data.items.map(l=>el("div",{class:"history-row"},el("strong",{},l.name),msg((l.weight?decimal.format(Number(l.weight))+" kg":l.units?decimal.format(Number(l.units))+" ud.":"")+" · "+money(l.amount)))),link,button("Cerrar",()=>dialog.close(),"wide mt"));
   }catch(e){if(e.status===401)unauthorized();else toast(errorText(e));}
 }
