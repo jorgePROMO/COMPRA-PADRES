@@ -1,4 +1,4 @@
-# Estado actual del proyecto — v0.37
+# Estado actual del proyecto — v0.38
 
 Última actualización: 2026-12-02. Rama de referencia: main.
 **Fase 1: CERRADA. Fase 2: BASE DE DATOS EN CURSO.** Autorización expresa recibida. Diseñar y crear base privada, validar permisos y concurrencia con datos ficticios antes de ingesta real. No iniciar fases 3–5 ni añadir servicios/costes sin aprobación.
@@ -83,11 +83,11 @@ Consultar los documentos específicos antes de modificarlos y verificar el estad
 - Cerrar requisitos, diseño y privacidad antes de aprobar cambio de fase. No hay app operativa ni pruebas de software ejecutadas.
 
 ## Próximo paso concreto
-2026-12-04: salida de CMD aportada por responsable confirma acceso Solo yo por declaración, rechazo sin token HTTP 401, autorización OAuth real en Windows, HTTP 200 y resultado exacto del estado ficticio (B, versión 0, 4 pendientes, carro 0, ok true, entorno PRUEBA). Primer ensayo externo de lectura superado. No se repite. No se guardan IDs de implementación, cuenta, códigos, JSON ni tokens en repositorio. Código de prueba solo mantiene token en memoria, no solicita refresh. No se han comprobado rechazo de otra cuenta autenticada, revocación, renovación, acceso del backend Vercel o mutaciones remotas. Scope Drive amplio pendiente de minimizar antes de producción. G2 pendiente; no ingesta.
-Preparar ensayo externo de mutaciones con pestañas TEST_API_* aisladas, mismo bloqueo y batchUpdate atómico, idempotencia, conflicto y cierre; luego probar con OAuth local. No repetir lectura externa. Validar acceso persistente de servidor y operaciones de negocio antes de G2. No ingestar ni avanzar fase.
+Preparado ensayo externo de escritura v0.38, sin ejecutar en Google. Añadir pruebas/ESCRITURA_REMOTA.gs al proyecto de pruebas existente, guardar y editar implementación API actual para nueva versión, mantener Solo yo y mismo ID. El script utiliza PRUEBA_SHEET_ID ya configurado, verifica título, crea únicamente TEST_API_LISTA/COMPRAS/OPERACIONES si faltan, valida cabeceras, conserva ejecuciones previas mediante ID único, usa ScriptLock y un batchUpdate atómico para estado, historial y operación. Simula lote inválido y respuesta perdida; no se presenta como fallo de red real. 14 comprobaciones secuenciales en simulación JS con API y bloqueo ficticios correctas (incluida separación entre ejecuciones), no validación de concurrencia real. Cliente Python de ensayo local en preparación/entrega, reutiliza cliente OAuth anterior en misma carpeta. Se esperan 13 comprobaciones funcionales, estado B, versión 0, 4 pendientes, 0 carro, 5 operaciones y 1 cierre A con 2 recogidos; informar solapamiento observado por separado. Sin nuevos scopes previstos, sin guardar tokens, sin modificar base real. G2 pendiente de prueba remota efectiva, permisos de backend, renovación y operaciones reales.
+Instalar código, actualizar implementación y ejecutar cliente de escritura; revisar estado persistido después. Lectura externa ya superada v0.37; no repetir. No ingestar ni avanzar fase.
 
 ## Bloqueos
-Pendiente ensayo remoto de mutaciones y ruta real, minimización de scope Drive, renovación persistente y autorización de backend; no G2. No se han cargado tickets ni añadido costes constatados.
+Prueba remota de escritura todavía no ejecutada; pendiente renovación, acceso de backend, reducción de scopes y G2. No ingesta ni costes añadidos constatados.
 
 ## Regla de actualización
 Actualizar este archivo y añadir entrada en REGISTRO-DE-SESIONES.md junto con cualquier cambio sustantivo de requisitos, documentos, implementación o estado, en el mismo commit cuando sea posible. Registrar resultados verificados, límites y siguiente paso. No registrar información personal ni credenciales.

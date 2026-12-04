@@ -1,7 +1,7 @@
 # COMPRA-PADRES
 Aplicación familiar para gestionar la lista de la compra de Mercadona, con catálogo personalizado, equivalencias de productos y estimación del gasto.
 
-**Estado:** fase 1 cerrada; fase 2 — base de datos autorizada (v0.37, 2026-12-04). No existe todavía una aplicación operativa.
+**Estado:** fase 1 cerrada; fase 2 — base de datos autorizada (v0.38, 2026-12-04). No existe todavía una aplicación operativa.
 
 ## Objetivo
 Que los usuarios puedan escribir los nombres que utilizan habitualmente, elegir un producto, indicar su cantidad y conocer el importe aproximado antes y durante la compra.
@@ -116,3 +116,6 @@ Scopes observados y [programa Python local](pruebas/PRUEBA_CONEXION_COMPRA_PADRE
 
 ## Lectura externa verificada (v0.37)
 2026-12-04: salida de CMD aportada por responsable confirma acceso Solo yo por declaración, rechazo sin token HTTP 401, autorización OAuth real en Windows, HTTP 200 y resultado exacto del estado ficticio (B, versión 0, 4 pendientes, carro 0, ok true, entorno PRUEBA). Primer ensayo externo de lectura superado. No se repite. No se guardan IDs de implementación, cuenta, códigos, JSON ni tokens en repositorio. Código de prueba solo mantiene token en memoria, no solicita refresh. No se han comprobado rechazo de otra cuenta autenticada, revocación, renovación, acceso del backend Vercel o mutaciones remotas. Scope Drive amplio pendiente de minimizar antes de producción. G2 pendiente; no ingesta.
+
+## Escritura remota (v0.38)
+Preparado ensayo externo de escritura v0.38, sin ejecutar en Google. Añadir pruebas/ESCRITURA_REMOTA.gs al proyecto de pruebas existente, guardar y editar implementación API actual para nueva versión, mantener Solo yo y mismo ID. El script utiliza PRUEBA_SHEET_ID ya configurado, verifica título, crea únicamente TEST_API_LISTA/COMPRAS/OPERACIONES si faltan, valida cabeceras, conserva ejecuciones previas mediante ID único, usa ScriptLock y un batchUpdate atómico para estado, historial y operación. Simula lote inválido y respuesta perdida; no se presenta como fallo de red real. 14 comprobaciones secuenciales en simulación JS con API y bloqueo ficticios correctas (incluida separación entre ejecuciones), no validación de concurrencia real. Cliente Python de ensayo local en preparación/entrega, reutiliza cliente OAuth anterior en misma carpeta. Se esperan 13 comprobaciones funcionales, estado B, versión 0, 4 pendientes, 0 carro, 5 operaciones y 1 cierre A con 2 recogidos; informar solapamiento observado por separado. Sin nuevos scopes previstos, sin guardar tokens, sin modificar base real. G2 pendiente de prueba remota efectiva, permisos de backend, renovación y operaciones reales.

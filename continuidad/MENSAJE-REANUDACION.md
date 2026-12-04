@@ -29,3 +29,5 @@ Actualización v0.35: ejecutable API versión 1 creado; confirmar acceso Solo yo
 Actualización v0.36: scopes observados en captura, cliente Python local preparado en pruebas/PRUEBA_CONEXION_COMPRA_PADRES.py. Confirmar Solo yo y ejecutar prueba OAuth real en Windows; no compartir secretos. G2 pendiente.
 
 Actualización v0.37: lectura externa OAuth real superada en Windows, HTTP 401/200 y estado ficticio correcto. No repetir. Siguiente ensayo remoto de mutaciones y acceso persistente del backend. G2 pendiente.
+
+Actualización v0.38: script ESCRITURA_REMOTA.gs preparado, simulación JS 14 comprobaciones; instalar al final del proyecto de pruebas y actualizar versión de implementación existente. Prueba real pendiente; no ingesta.
