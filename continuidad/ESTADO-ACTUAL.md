@@ -17,3 +17,6 @@ Quedan pendientes la conectividad desde Vercel y el almacenamiento privado. Ries
 
 ## Regla de actualización
 Actualizar este archivo y añadir entrada en REGISTRO-DE-SESIONES.md en mismo commit que cada avance; verificar main. No registrar secretos ni datos privados.
+
+## Preparación del esquema
+Preparado `db/01-indices.mongodb.js` con índices únicos de negocio y parciales. Pendientes validadores BSON, configuración inicial y ejecución aislada en Atlas. La exclusión producto/provisional requiere el validador. G2 sigue pendiente.

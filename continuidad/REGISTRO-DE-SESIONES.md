@@ -151,3 +151,6 @@ Registro activo de avances. Historial técnico completo de v0.1–v0.41 conserva
 
 ## 2026-12-04 — Verificación de Atlas
 - Atlas: `Cluster0` (Free M0, AWS París) accesible desde el conector. El listado actual solo muestra `admin` y `local`. No hay bases de usuario visibles. Pendientes el esquema, el usuario de ejecución, la conexión desde Vercel y G2.
+
+## 2026-12-04 — Índices MongoDB
+- Preparado `db/01-indices.mongodb.js` con índices únicos de negocio y parciales. Pendientes validadores BSON, configuración inicial y ejecución aislada en Atlas. La exclusión producto/provisional requiere el validador. G2 sigue pendiente.
