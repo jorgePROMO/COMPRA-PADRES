@@ -213,3 +213,7 @@ Registro activo de avances. Historial técnico completo de v0.1–v0.41 conserva
 ## 2026-12-04 — Esquema técnico candidato probado
 - Salida del responsable para commit 6fa07644056d05f34be99fa333e660988cfa098f: Technical schema checks passed, 19/19, total 133. Trece colecciones y validadores, unicidad, canje/revocación controlados, reinicio e ingesta desactivada.
 - Siguiente: rol personalizado de ensayo CRUD en una sola base ficticia de 13 colecciones, sin roles adicionales ni DDL; sustituir readWrite del usuario de ensayo tras crear rol. Conector no expone gestión de roles personalizados; UI Atlas. Permisos finales por colección, red y backend pendientes. Sin ingesta ni costes adicionales.
+
+## 2026-12-04 — Rol personalizado asignado
+- UI muestra cuatro acciones CRUD en una sola base ficticia; conector confirmó usuario de ensayo con un único rol personalizado, sin readWrite; administrador conserva atlasAdmin. No cambios de contraseña/red en este paso.
+- Añadido db/12-prueba-rol-crud.mongodb.js: banco 08 más denegación de dos comandos DDL no destructivos y transacciones con dos registros ficticios y limpieza. Sintaxis comprobada, pendiente ejecución. No prueba DROP; rol final por colección y G2 pendientes.
