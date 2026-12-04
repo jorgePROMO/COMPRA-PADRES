@@ -1,4 +1,4 @@
-# Estado actual del proyecto — v0.36
+# Estado actual del proyecto — v0.37
 
 Última actualización: 2026-12-02. Rama de referencia: main.
 **Fase 1: CERRADA. Fase 2: BASE DE DATOS EN CURSO.** Autorización expresa recibida. Diseñar y crear base privada, validar permisos y concurrencia con datos ficticios antes de ingesta real. No iniciar fases 3–5 ni añadir servicios/costes sin aprobación.
@@ -83,10 +83,11 @@ Consultar los documentos específicos antes de modificarlos y verificar el estad
 - Cerrar requisitos, diseño y privacidad antes de aprobar cambio de fase. No hay app operativa ni pruebas de software ejecutadas.
 
 ## Próximo paso concreto
-Captura ampliada del responsable de Información general confirma tres scopes: https://www.googleapis.com/auth/script.container.ui, https://www.googleapis.com/auth/drive y https://www.googleapis.com/auth/spreadsheets.currentonly. El scope Drive es amplio: revisión y minimización antes de producción, no implica autorización general para consultar archivos. La captura no confirma acceso Solo yo; el programa exige confirmación del responsable antes de comenzar. Se ha preparado pruebas/PRUEBA_CONEXION_COMPRA_PADRES.py para Python 3 con biblioteca estándar, selección local del JSON de escritorio, PKCE S256, state y callback exclusivo 127.0.0.1, token solo en memoria sin pedir refresh, llamada sin token con rechazo esperado HTTP 401/403 y llamada autenticada scripts.run a pruebaConexionRemota, devMode=false. No guarda ni muestra tokens, no modifica compras y no incluye IDs privados. Se comprobó sintaxis y tres escenarios simulados: resultado esperado, ausencia de rechazo sin token y respuesta inesperada. Sin llamada real a Google ni validación Windows todavía. Descargar script y ejecutar desde cmd: py "%USERPROFILE%\Downloads\PRUEBA_CONEXION_COMPRA_PADRES.py". Si falta Python, indicar error y adaptar método. Pegar ID de implementación localmente, autorizar exclusivamente cuenta de prueba si acepta permisos, compartir solo resultado final sin URLs de autorización, secretos o códigos. G2 pendiente, ingesta deshabilitada.
+2026-12-04: salida de CMD aportada por responsable confirma acceso Solo yo por declaración, rechazo sin token HTTP 401, autorización OAuth real en Windows, HTTP 200 y resultado exacto del estado ficticio (B, versión 0, 4 pendientes, carro 0, ok true, entorno PRUEBA). Primer ensayo externo de lectura superado. No se repite. No se guardan IDs de implementación, cuenta, códigos, JSON ni tokens en repositorio. Código de prueba solo mantiene token en memoria, no solicita refresh. No se han comprobado rechazo de otra cuenta autenticada, revocación, renovación, acceso del backend Vercel o mutaciones remotas. Scope Drive amplio pendiente de minimizar antes de producción. G2 pendiente; no ingesta.
+Preparar ensayo externo de mutaciones con pestañas TEST_API_* aisladas, mismo bloqueo y batchUpdate atómico, idempotencia, conflicto y cierre; luego probar con OAuth local. No repetir lectura externa. Validar acceso persistente de servidor y operaciones de negocio antes de G2. No ingestar ni avanzar fase.
 
 ## Bloqueos
-Acceso Solo yo por confirmar, ejecución real OAuth de lectura pendiente, revisión de scope amplio Drive, renovación y ruta real de mutaciones sin validar. No hay ingesta real ni costes añadidos constatados.
+Pendiente ensayo remoto de mutaciones y ruta real, minimización de scope Drive, renovación persistente y autorización de backend; no G2. No se han cargado tickets ni añadido costes constatados.
 
 ## Regla de actualización
 Actualizar este archivo y añadir entrada en REGISTRO-DE-SESIONES.md junto con cualquier cambio sustantivo de requisitos, documentos, implementación o estado, en el mismo commit cuando sea posible. Registrar resultados verificados, límites y siguiente paso. No registrar información personal ni credenciales.

@@ -32,3 +32,6 @@ Permisos de carpeta principal, base y TICKETS RECIBIDOS: propietario único, no 
 
 ## OAuth de ensayo (v0.36)
 El script instalado solicita drive de alcance amplio además de UI y spreadsheets.currentonly. Revisar y minimizar scopes antes de producción. Cliente de escritorio local de ensayo con PKCE y state; no guardar tokens ni pedir credenciales en chat. No conceder permisos si no se aceptan. Comprobación de acceso Solo yo todavía requiere confirmación. La prueba sin token no sustituye prueba de rechazo de otro usuario autenticado ni revocación.
+
+## Resultado OAuth externo v0.37
+2026-12-04: salida de CMD aportada por responsable confirma acceso Solo yo por declaración, rechazo sin token HTTP 401, autorización OAuth real en Windows, HTTP 200 y resultado exacto del estado ficticio (B, versión 0, 4 pendientes, carro 0, ok true, entorno PRUEBA). Primer ensayo externo de lectura superado. No se repite. No se guardan IDs de implementación, cuenta, códigos, JSON ni tokens en repositorio. Código de prueba solo mantiene token en memoria, no solicita refresh. No se han comprobado rechazo de otra cuenta autenticada, revocación, renovación, acceso del backend Vercel o mutaciones remotas. Scope Drive amplio pendiente de minimizar antes de producción. G2 pendiente; no ingesta.

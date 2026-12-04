@@ -236,3 +236,6 @@ Nueva ejecución del segundo piloto, 2026-12-03: captura ampliada del responsabl
 
 ## Prueba local simulada v0.36
 Sintaxis Python validada y tres casos de flujo con respuestas de red y credenciales ficticias sustituidas por mocks: éxito esperado, falta de rechazo sin token y resultado distinto. No se ha ejecutado OAuth ni validado callback con Google real; no acreditar conexión ni G2.
+
+## Evidencia de acceso externo v0.37
+2026-12-04: salida de CMD aportada por responsable confirma acceso Solo yo por declaración, rechazo sin token HTTP 401, autorización OAuth real en Windows, HTTP 200 y resultado exacto del estado ficticio (B, versión 0, 4 pendientes, carro 0, ok true, entorno PRUEBA). Primer ensayo externo de lectura superado. No se repite. No se guardan IDs de implementación, cuenta, códigos, JSON ni tokens en repositorio. Código de prueba solo mantiene token en memoria, no solicita refresh. No se han comprobado rechazo de otra cuenta autenticada, revocación, renovación, acceso del backend Vercel o mutaciones remotas. Scope Drive amplio pendiente de minimizar antes de producción. G2 pendiente; no ingesta.
