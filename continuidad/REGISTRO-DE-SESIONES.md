@@ -188,3 +188,8 @@ Registro activo de avances. Historial técnico completo de v0.1–v0.41 conserva
 ## 2026-12-04 — Cierre controlado superado
 - Salida del responsable para commit ca2da8b16c00dda623815781bb3d290875741eee: Controlled close checks passed, 13/13; 51 controles acumulados. Evidencia G2-10/11: cierre solapado, snapshot, traslado de pendientes, provisional no trasladado, reenvío y edición tardía sin duplicación. Banco fijo, no algoritmo general.
 - Añadido db/07-prueba-precios.mongodb.js (G2-12): aviso comparable vigente, precio aceptado, dos destinos, provisional, recálculo decimal, conflicto real esperado con incorporación, histórico inalterado. Sintaxis comprobada, ejecución pendiente. No prueba ingesta, detección de avisos ni otras modalidades. Sin datos reales, producción o nuevos servicios.
+
+## 2026-12-04 — Precios controlados superados y seguridad
+- Salida del responsable para commit 7ee72b3b65c41b39d7659ed90c5f243a04d39204: Controlled price checks passed, 18/18; total 69 controles. Evidencia G2-12 de banco, no ruta real ni otras modalidades.
+- Conector Atlas: seis bases ficticias, solo usuario de inicialización atlasAdmin, regla global IPv4 existente. Sin modificaciones de red, usuarios, datos o costes. No guardar credenciales ni identificadores de bases concretas en repositorio público.
+- Añadido db/08-prueba-permisos.mongodb.js: lectura/escritura permitida sobre una base de prueba y denegación sobre otra, con documento efímero propio, código 13 y conservación de ingesta desactivada. Sintaxis comprobada; pendiente cuenta separada readWrite específica y ejecución. El rol definitivo y seguridad HTTP quedan pendientes; no ingesta.

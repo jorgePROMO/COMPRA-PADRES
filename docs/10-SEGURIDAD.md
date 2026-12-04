@@ -18,3 +18,6 @@ No activar servicios de pago. Diseñar respaldo exportado privado, cifrado/prote
 
 ## G2
 Verificar permisos de base, acceso red y TLS, rechazo no autorizado, aislamiento, revocación, escrituras/transacciones, integridad, reintentos, recuperación y originales privados con datos ficticios. No declarar superada hasta evidencia. No importar, desplegar funcionalidad ni activar notificaciones reales antes de las puertas aprobadas.
+
+## Hallazgo de seguridad 2026-12-04
+Inspección directa de Atlas: único usuario técnico de inicialización con atlasAdmin, regla global IPv4 existente y bases ficticias sin datos reales. No usar esa cuenta como runtime. La integración estándar Vercel usa IP dinámica según documentación de Atlas (https://www.mongodb.com/docs/atlas/reference/partner-integrations/vercel/); la apertura global no equivale a acceso anónimo pero amplía exposición. Evaluar alternativa gratuita o excepción explícitamente aprobada con mitigaciones antes de ingesta/producción. No modificar red sin comprobar impacto en conexión del responsable y conector. Usuario readWrite limitado para ensayo de aislamiento, no rol definitivo (puede conceder acciones adicionales a CRUD); estudiar rol personalizado mínimo. No registrar contraseñas ni URI.
