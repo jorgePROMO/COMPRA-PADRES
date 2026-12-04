@@ -235,3 +235,6 @@ Registro activo de avances. Historial técnico completo de v0.1–v0.41 conserva
 
 ## 2026-12-04 — Catálogo y avisos reales
 - Añadido lib/catalog.cjs y rutas/controles de avisos y habituales. Aceptación individual transaccional, precios verificables, alta explícita, alias y actualización del presupuesto derivado; habituales por compras distintas últimos 90 días y tickets validados deduplicados. Sintaxis verificada. Pendientes generación de avisos por lector y pruebas integradas; sin datos reales ni despliegue.
+
+## 2026-12-04 — Núcleo lector de tickets
+- lib/ticket-parser.cjs y tests/ticket-parser.test.cjs: lector determinista de texto con columnas, líneas simples/múltiples, peso, servicio, fecha y conciliación. 14 pruebas sintéticas superadas en JS. Se conserva base desconocida cuando no consta peso explícito; cualquier fallo a REVISAR. No extracción PDF integrada, persistencia ni despliegue. No datos reales en repositorio.

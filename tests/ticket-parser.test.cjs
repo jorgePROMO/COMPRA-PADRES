@@ -1,0 +1,21 @@
+"use strict";
+const assert=require("node:assert/strict");
+const {parse,parseDate}=require("../lib/ticket-parser.cjs");
+const head="MERCADONA\n01/02/2026 10:30 OP: 123\nFACTURA SIMPLIFICADA: 0000-000-000000\nCnt. Descripción    P. Unit    Importe\n";
+const make=(body,total)=>parse(head+body+"\nTOTAL (€)    "+total+"\nTARJETA    123,45");
+let n=0;function test(label,fn){fn();n++;console.log("OK:",label);}
+test("single unit and name containing digits",()=>{const r=make("  1 GALLETAS 12 UD    2,10","2,10");assert.equal(r.status,"VALIDADO");assert.equal(r.items[0].literal,"GALLETAS 12 UD");assert.equal(r.items[0].base,"DESCONOCIDA");});
+test("multiple units explicit rate",()=>{const r=make("  3 BOTE FICTICIO    1,20    3,60","3,60");assert.equal(r.status,"VALIDADO");assert.equal(r.items[0].unitCents,120);});
+test("weight continuation no piece inference",()=>{const r=make("  1 FRUTA FICTICIA\n  0,755 kg    2,10 €/kg    1,59","1,59");assert.equal(r.status,"VALIDADO");assert.equal(r.items[0].grams,755);assert.equal(r.items[0].units,null);});
+test("weight without printed count",()=>{const r=make(" PESCADO FICTICIO\n  1,250 kg    2,00 €/kg    2,50","2,50");assert.equal(r.status,"VALIDADO");});
+test("parking is a service",()=>{const r=make("  1 PARKING    0,00\n ENTRADA 10:10 SALIDA 10:20\n  1 BOTE    0,50","0,50");assert.equal(r.status,"VALIDADO");assert.equal(r.items[0].kind,"SERVICIO");});
+test("total mismatch",()=>assert.equal(make("  1 BOTE    1,00","2,00").status,"REVISAR"));
+test("line multiplication mismatch",()=>assert.equal(make("  2 BOTE    1,00    1,90","1,90").status,"REVISAR"));
+test("unparsed line never silently skipped",()=>assert.equal(make("  1 BOTE    1,00\n UNKNOWN","1,00").status,"REVISAR"));
+test("duplicate names remain distinct",()=>{const r=make("  1 BOTE    2,00\n  1 BOTE    3,00","5,00");assert.equal(r.items.length,2);assert.equal(r.items[1].base,"DESCONOCIDA");});
+test("missing total",()=>assert.equal(parse(head+"  1 BOTE    1,00").status,"REVISAR"));
+test("winter timezone",()=>assert.equal(parseDate("01/02/2026","10:30"),"2026-02-01T09:30:00.000Z"));
+test("summer timezone",()=>assert.equal(parseDate("01/07/2026","10:30"),"2026-07-01T08:30:00.000Z"));
+test("impossible date",()=>assert.throws(()=>parseDate("31/02/2026","10:30")));
+test("ambiguous hour",()=>assert.throws(()=>parseDate("25/10/2026","02:30")));
+console.log(n+" ticket parser checks passed");
