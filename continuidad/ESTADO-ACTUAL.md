@@ -30,3 +30,6 @@ El responsable verificó desde Windows mongosh 2.14.3, servidor 8.0.39, autentic
 
 ## Compatibilidad con mongosh 2.14.3 (2026-12-04)
 Segundo intento del banco: superado el rechazo de longitud; ejecución detenida por `TypeError: assert.commandWorked is not a function`. Se retiraron todas las llamadas a `assert.commandWorked` y `assert.eq` de los scripts, sustituidas por comprobaciones JS explícitas, mensajes de progreso y espera explícita de escrituras que deben ser rechazadas. Puede quedar una base ficticia parcial del intento anterior; no se elimina automáticamente. Pendiente repetir y comprobar el resultado del esquema en Atlas. G2 e ingesta siguen bloqueadas.
+
+## Tercer intento del banco (2026-12-04)
+El archivo de prueba fue rechazado al analizar `await` en el nivel superior de un script `mongosh --file`. Se eliminó el helper asíncrono y se ejecutan las siete escrituras negativas directamente en el ámbito del script, con `try/catch` y comprobación exacta del código. Los cinco casos de validación usan identificadores distintos para no enmascarar el rechazo con índices únicos. No se modifican los índices ni validadores en esta corrección. Sintaxis JS de script comprobada; pendiente ejecución real en Atlas. G2 pendiente; no ingesta.

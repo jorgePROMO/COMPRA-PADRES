@@ -17,16 +17,6 @@ function initialize() {
   print("Validators and configuration initialized");
 }
 
-async function rejects(code, collection, document, label) {
-  try {
-    await collection.insertOne(document);
-  } catch (error) {
-    if (Number(error.code) !== code) throw error;
-    print("OK: " + label + " (rejected with " + code + ")");
-    return;
-  }
-  throw new Error(label + ": expected MongoDB error " + code);
-}
 
 initialize();
 expectEqual(10, testDb.getCollectionNames().length, "10 collections");
@@ -35,9 +25,7 @@ expectEqual(false, testDb.configuracion.findOne({ clave: "ingesta_habilitada" })
 
 const purchase = { compra_id: "test-1", estado: "ABIERTA", version: NumberInt(1) };
 testDb.compras.insertOne(purchase);
-await rejects(11000, testDb.compras, {
-  compra_id: "test-2", estado: "ABIERTA", version: NumberInt(1),
-}, "duplicate open purchase");
+
 
 const line = {
   linea_id: "line-1", compra_id: "test-1", producto_id: "product-1",
@@ -46,15 +34,35 @@ const line = {
   cantidad_recogida: NumberDecimal("0"), cantidad_descartada: NumberDecimal("0"),
 };
 testDb.lista_activa.insertOne({ ...line });
-await rejects(11000, testDb.lista_activa, { ...line, linea_id: "duplicate" }, "duplicate active line");
-for (const invalid of [
-  { provisional_id: "provisional-1" },
-  { producto_id: null },
-  { cantidad_pendiente: NumberDecimal("-1") },
-  { cantidad_pendiente: NumberDecimal("1.5") },
-  { modalidad: "KG", cantidad_pendiente: NumberDecimal("1.0001") },
-]) {
-  await rejects(121, testDb.lista_activa, { ...line, ...invalid, linea_id: "invalid" }, "invalid line " + EJSON.stringify(invalid));
+// Execute database calls directly in mongosh script scope, without explicit await.
+const negativeCases = [
+  { collection: "compras", code: 11000, label: "duplicate open purchase",
+    document: { compra_id: "test-2", estado: "ABIERTA", version: NumberInt(1) } },
+  { collection: "lista_activa", code: 11000, label: "duplicate active line",
+    document: { ...line, linea_id: "duplicate" } },
+];
+const invalidCases = [
+  { label: "both references", patch: { provisional_id: "provisional-1" } },
+  { label: "no reference", patch: { producto_id: null } },
+  { label: "negative quantity", patch: { cantidad_pendiente: NumberDecimal("-1") } },
+  { label: "fractional units", patch: { cantidad_pendiente: NumberDecimal("1.5") } },
+  { label: "excess kg precision", patch: { modalidad: "KG", cantidad_pendiente: NumberDecimal("1.0001") } },
+];
+for (const [i, invalid] of invalidCases.entries()) {
+  negativeCases.push({
+    collection: "lista_activa", code: 121, label: invalid.label,
+    document: { ...line, linea_id: "invalid-" + i, producto_id: "invalid-product-" + i, ...invalid.patch },
+  });
+}
+for (const test of negativeCases) {
+  let actualCode = null;
+  try {
+    testDb.getCollection(test.collection).insertOne(test.document);
+  } catch (error) {
+    actualCode = Number(error.code);
+    if (actualCode !== test.code) throw error;
+  }
+  expectEqual(test.code, actualCode, test.label);
 }
 
 testDb.configuracion.updateOne({ clave: "habituales_max" }, { $set: { valor: NumberInt(19) } });

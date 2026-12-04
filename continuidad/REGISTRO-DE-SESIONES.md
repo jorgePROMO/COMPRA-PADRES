@@ -168,3 +168,7 @@ Registro activo de avances. Historial técnico completo de v0.1–v0.41 conserva
 ## 2026-12-04 — Compatibilidad de scripts con mongosh
 - Segundo ensayo llegó a la inicialización, pero falló por `assert.commandWorked is not a function`. No se acredita G2-02 ni G2-13. Posible base de prueba parcialmente inicializada, pendiente inventario.
 - Sustituidas todas las aserciones heredadas por controles JavaScript explícitos y diagnóstico de cada validador/prueba; los rechazos esperados esperan la escritura. Revisadas referencias a aserciones heredadas. Pendiente ejecución real con mongosh 2.14.3. Sin datos reales ni cambios en arquitectura.
+
+## 2026-12-04 — Corrección de await de nivel superior
+- Tercer ensayo rechazado por el parser antes de ejecutar el archivo de prueba (`await` de nivel superior). No es un fallo de autenticación ni evidencia del esquema.
+- Banco adaptado a llamadas directas de mongosh con try/catch, siete rechazos esperados y claves independientes para cinco documentos inválidos. Sintaxis de script comprobada. Pendiente ejecutar en Atlas; sin ingesta, sin base definitiva ni eliminación automática de pruebas anteriores.
