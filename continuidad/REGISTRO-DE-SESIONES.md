@@ -256,3 +256,6 @@ Registro activo de avances. Historial técnico completo de v0.1–v0.41 conserva
 
 ## 2026-12-04 — Validación automática de aplicación
 - Preparados workflow GitHub Actions de solo lectura y prueba PDF binaria ficticia: instalación de dependencias, sintaxis, tests Node y cuatro comprobaciones de PDF.js. No usa secretos ni servicios de pago. Sintaxis de nuevos tests verificada; ejecución del workflow pendiente de resultado. Entorno local sin conexión a GitHub. Sin despliegue.
+
+## 2026-12-04 — Resultado CI Node/PDF.js
+- Run 47399902762, job 145275209593, commit 3be37dcd9ab768935ccb703ea3b24334c4c945ca, confirmado por estado y logs: Node v22.23.5, instalación 63 paquetes, build y 80 comprobaciones correctas, incluidas 4 PDF.js binarias. Advertencias de fuentes estándar y PDF inválido sin fallo. Próximo paso prueba integrada real Vercel/Atlas/Blob con datos ficticios. Sin despliegue, secretos, ingesta real ni coste.
