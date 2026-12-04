@@ -31,3 +31,5 @@ Actualización v0.36: scopes observados en captura, cliente Python local prepara
 Actualización v0.37: lectura externa OAuth real superada en Windows, HTTP 401/200 y estado ficticio correcto. No repetir. Siguiente ensayo remoto de mutaciones y acceso persistente del backend. G2 pendiente.
 
 Actualización v0.38: script ESCRITURA_REMOTA.gs preparado, simulación JS 14 comprobaciones; instalar al final del proyecto de pruebas y actualizar versión de implementación existente. Prueba real pendiente; no ingesta.
+
+Cliente Python de escritura ya entregado y archivado en pruebas/PRUEBA_ESCRITURA_COMPRA_PADRES.py. Reutiliza el archivo de lectura en la misma carpeta, sin instalar dependencias. Sintaxis validada y 13/13 comprobaciones correctas con respuesta simulada local; no es prueba de red real ni de solapamiento real. Ejecutar en CMD: py "%USERPROFILE%\Downloads\PRUEBA_ESCRITURA_COMPRA_PADRES.py". Previamente actualizar despliegue existente de Apps Script. No repetir lectura previa, no compartir secretos, IDs ni URLs de autorización. Pendiente resultado real de CMD y lectura de pestañas TEST_API_*.

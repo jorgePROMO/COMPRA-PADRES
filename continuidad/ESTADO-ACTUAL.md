@@ -99,3 +99,5 @@ Actualizar este archivo y añadir entrada en REGISTRO-DE-SESIONES.md junto con c
 - v0.30 (2026-12-03): segundo piloto 11/11, solapamiento false; lectura directa verifica estado final B (4 pendientes, 0 carro), cierre A (2 recogidos), cinco operaciones únicas. No G2 completa.
 
 - v0.31 (2026-12-03): repetición integridad 11/11, solapamiento true, persistencia verificada; no repetir. G2 pendiente de acceso backend autenticado y operaciones reales.
+
+Cliente Python de escritura ya entregado y archivado en pruebas/PRUEBA_ESCRITURA_COMPRA_PADRES.py. Reutiliza el archivo de lectura en la misma carpeta, sin instalar dependencias. Sintaxis validada y 13/13 comprobaciones correctas con respuesta simulada local; no es prueba de red real ni de solapamiento real. Ejecutar en CMD: py "%USERPROFILE%\Downloads\PRUEBA_ESCRITURA_COMPRA_PADRES.py". Previamente actualizar despliegue existente de Apps Script. No repetir lectura previa, no compartir secretos, IDs ni URLs de autorización. Pendiente resultado real de CMD y lectura de pestañas TEST_API_*.
