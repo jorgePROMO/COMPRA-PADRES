@@ -172,3 +172,7 @@ Registro activo de avances. Historial técnico completo de v0.1–v0.41 conserva
 ## 2026-12-04 — Corrección de await de nivel superior
 - Tercer ensayo rechazado por el parser antes de ejecutar el archivo de prueba (`await` de nivel superior). No es un fallo de autenticación ni evidencia del esquema.
 - Banco adaptado a llamadas directas de mongosh con try/catch, siete rechazos esperados y claves independientes para cinco documentos inválidos. Sintaxis de script comprobada. Pendiente ejecutar en Atlas; sin ingesta, sin base definitiva ni eliminación automática de pruebas anteriores.
+
+## 2026-12-04 — Esquema básico superado y ensayo transaccional preparado
+- Cuarto ensayo real, salida del responsable para commit 2020ba4a433a81c0cd1f2e701cf95f9a61b73f33: Schema checks passed. 10 colecciones, 14 parámetros, ingesta deshabilitada, siete rechazos y tres controles de conservación; diez validadores instalados dos veces. G2-02 básico superado; G2-13 parcial. No se afirma que todas las reglas de negocio ni G2 estén superadas.
+- Añadido db/04-prueba-transacciones.mongodb.js con base ficticia separada, aborto intencional de cuatro escrituras, confirmación de recogida/registro y rechazo por versión obsoleta. Sintaxis JS comprobada, ejecución Atlas pendiente. No prueba concurrencia, idempotencia de aplicación ni ruta backend. Sin ingesta ni producción.

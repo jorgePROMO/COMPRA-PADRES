@@ -1,6 +1,6 @@
 # 14 — Contrato físico MongoDB Atlas (v0.42)
 
-Fase 2. Propuesta de esquema, no implementado. Base `compra_padres`, diez colecciones de negocio con nombres en minúsculas derivados de las entidades aprobadas. Campos de negocio conservados y adaptados a BSON; no son cabeceras ni se han creado aún. `_id` técnico e IDs de negocio estables. Ingesta deshabilitada.
+Fase 2. Esquema básico implementado y probado en Atlas ficticio; contrato completo pendiente. Base `compra_padres`, diez colecciones de negocio con nombres en minúsculas derivados de las entidades aprobadas. Campos de negocio conservados y adaptados a BSON; no son cabeceras; existen en la base ficticia. `_id` técnico e IDs de negocio estables. Ingesta deshabilitada.
 
 ### PRODUCTOS (18 columnas)
 
@@ -72,7 +72,7 @@ clave | valor | tipo | unidad | descripcion
 - AVISOS: tipo CAMBIO_PRECIO/ALTA_PRODUCTO/VINCULAR_ALIAS, estados PENDIENTE/ACEPTADO/REVISAR/SUSTITUIDO, identidad/base comparable y observación vigente; no duplicar ni publicar antes de aceptación; campos no aplicables nulos.
 - CONFIGURACION: clave única, valor con tipo, unidad y descripción. No secretos. Preferencias, registros idempotentes, tokens de acceso y suscripciones requieren diseño técnico privado adicional; no se ha creado almacenamiento para ellos. No afirmar G2 superada por cabeceras.
 
-## Configuración inicial propuesta (todavía no creada)
+## Configuración inicial (validada en base ficticia)
 | clave | valor |
 |---|---|
 | schema_version | 0.2 (texto) |
@@ -100,4 +100,4 @@ clave | valor | tipo | unidad | descripcion
 - Guardar referencia privada y huella del archivo, no PDF/foto dentro de MongoDB. Separar recepción, validación, enlace y eliminación; reconciliar fallos entre almacenamiento y base.
 
 ## Creación y G2
-No se ha creado clúster, colección, índice, usuario, credencial ni dato. Verificar plan Free, región y conectividad. Crear esquema idempotente y comprobar validadores/índices con usuario de inicialización separado del runtime limitado a esta base. Usar base aislada de pruebas o namespace exclusivo, sin datos reales; probar recuperación, concurrencia y permisos antes de importar. Doc 15. No realizar upgrade ni activar backups de pago.
+Clúster Free y conexión técnica verificados; diez colecciones de negocio, índices y validadores instalados en base ficticia, no en producción. Verificar permisos de runtime y esquema técnico completo. Crear esquema idempotente y comprobar validadores/índices con usuario de inicialización separado del runtime limitado a esta base. Usar base aislada de pruebas o namespace exclusivo, sin datos reales; probar recuperación, concurrencia y permisos antes de importar. Doc 15. No realizar upgrade ni activar backups de pago.

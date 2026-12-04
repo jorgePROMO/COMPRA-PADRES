@@ -1,6 +1,6 @@
 # 15 — Banco de pruebas MongoDB (v0.42)
 
-Plan G2, no ejecutado. Resultados técnicos anteriores no acreditan esta arquitectura. Usar datos ficticios aislados, sin tocar originales ni datos familiares. Registrar código, entorno, versión y resultados sin secretos. Comprobar datos persistidos, no solo respuesta de cliente.
+Plan G2, ejecución parcial. Resultados técnicos anteriores no acreditan esta arquitectura. Usar datos ficticios aislados, sin tocar originales ni datos familiares. Registrar código, entorno, versión y resultados sin secretos. Comprobar datos persistidos, no solo respuesta de cliente.
 
 | ID | Ensayo | Resultado exigido |
 |---|---|---|
@@ -22,4 +22,10 @@ Plan G2, no ejecutado. Resultados técnicos anteriores no acreditan esta arquite
 | G2-16 | Respaldo y restauración | Exportación privada y restauración de muestra verificadas |
 | G2-17 | Cuotas, conectividad y fallos | Verificar plan, consumo, pausa, límites de conexión y comportamiento ante caída |
 
-Conservar los 191 casos funcionales del doc 09. G2 requiere aprobar ruta real de backend y esquema definitivo, no solo ejemplo local. No crear datos reales hasta superar la puerta. Implementación de pruebas pendiente.
+Conservar los 191 casos funcionales del doc 09. G2 requiere aprobar ruta real de backend y esquema definitivo, no solo ejemplo local. No crear datos reales hasta superar la puerta. Implementación y ejecución de pruebas restantes pendientes.
+
+## Evidencia 2026-12-04
+- G2-02: esquema básico ensayado con resultado positivo (10 colecciones, 14 parámetros, ingesta desactivada, siete escrituras rechazadas, validadores instalados). No cubre todas las reglas/colecciones técnicas.
+- G2-13: parcial; repetición conserva configuración modificada, línea y compra; falta probar registro idempotente y esquema completo.
+- G2-01: autenticación y ping de inicialización correctos; runtime limitado y rutas pendientes.
+- `db/04-prueba-transacciones.mongodb.js`: preparado, no ejecutado; prueba primitivas de G2-08, G2-07 y G2-06. No equivale a aprobación de esos escenarios en backend ni demuestra concurrencia.
