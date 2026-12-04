@@ -24,3 +24,6 @@ Inspección directa de Atlas: único usuario técnico de inicialización con atl
 
 ## Aislamiento y respaldo de prueba (2026-12-04)
 Usuario separado readWrite limitado a una base ficticia: 8/8 controles superados; servidor rechazó lectura y escritura ajenas (código Atlas 8000). El usuario de prueba no es runtime definitivo. Copia manual propuesta con Database Tools, sin escrituras durante exportación; guardar fuera del repositorio y no incluir credenciales en argumentos. Restaurar a namespace ficticio nuevo sin --drop; verificar documentos, índices y validadores. Free no admite oplog para esta copia; no afirmar snapshot consistente si hay escrituras concurrentes. Para datos reales definir pausa de escrituras, protección/cifrado, retención y copia de archivos privados. Ver https://www.mongodb.com/docs/atlas/reference/free-shared-limitations/ y https://www.mongodb.com/docs/database-tools/mongodump/. No backup contratado.
+
+## Restauración comprobada (2026-12-04)
+18 documentos restaurados sin error; comparación 09 superó 37 controles (BSON, índices, opciones/validadores y estado). Las cuentas de inicialización y ensayo ahora tienen contraseñas distintas tras rotación por responsable. Falta respaldar el esquema técnico definitivo y archivos privados, definir protección y retención, y cerrar acceso de red. No guardar archivos de respaldo en el repositorio.

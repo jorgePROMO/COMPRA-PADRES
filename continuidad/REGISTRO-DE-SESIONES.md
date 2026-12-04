@@ -205,3 +205,7 @@ Registro activo de avances. Historial técnico completo de v0.1–v0.41 conserva
 ## 2026-12-04 — Exportación ficticia realizada
 - Database Tools 100.20.1 operativas en Windows; tras errores de autenticación en mongodump, el responsable rotó la credencial de inicialización y confirmó ping y exportación correcta. No se conoce causa exacta de errores previos; no se modificaron roles.
 - Archivo local comprimido: 11 colecciones, 18 documentos ficticios. Falta restauración en namespace nuevo y verificación 09. G2-16 parcial; sin datos reales ni copias de pago.
+
+## 2026-12-04 — Restauración comprobada y esquema técnico candidato
+- Responsable aporta salida mongorestore: 18 documentos, cero fallos; comparación 09 de commit 1c677981b74650a18cc836d8dcdd3cd5cf7b7efe: 37/37, acumulado 114. Coinciden documentos, índices, opciones y validadores, estado de ingesta, operaciones, cantidad y versión. G2-16 parcial por esquema final, archivos y protección de copias reales pendientes.
+- Añadidos db/10-esquema-tecnico.mongodb.js y db/11-prueba-esquema-tecnico.mongodb.js, solo bases ficticias. Contrato candidato de operaciones, dispositivos y entregas; validadores e índices únicos, ensayo de canje/revocación, reinicio. Sintaxis correcta, ejecución pendiente. No prueba seguridad HTTP, criptografía, envío push ni idempotencia general; no TTL o nuevos defaults aprobados.

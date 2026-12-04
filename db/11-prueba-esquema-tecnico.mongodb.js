@@ -1,0 +1,40 @@
+// Controlled schema test: never against real data.
+const techName="compra_padres_g2_"+new ObjectId().toHexString().slice(-20);
+process.env.COMPRA_PADRES_SCHEMA_DB=techName;
+const tech=db.getSiblingDB(techName);
+print("Technical schema test database: "+techName);
+load("db/01-indices.mongodb.js");
+load("db/02-validadores-configuracion.mongodb.js");
+load("db/10-esquema-tecnico.mongodb.js");
+function okTech(label,condition){if(!condition)throw new Error("FAIL: "+label);print("OK: "+label);}
+function rejectTech(label,action,code){let observed=null;try{action();}catch(e){observed=Number(e.code);if(observed!==code)throw e;}okTech(label,observed===code);}
+okTech("13 collections",tech.getCollectionNames().length===13);
+const now=new Date(),expiry=new Date(now.getTime()+600000);
+const prefs={general:false,cambios_precio:false,nuevos_productos:false,ticket_pendiente:false,compra_finalizada:false};
+const dev={dispositivo_id:"fixture-device",estado:"PENDIENTE",creado_en:now,version:NumberInt(1),preferencias_push:prefs,alta_hash:"a".repeat(64),alta_expira_en:expiry};
+okTech("pending device stored",tech.dispositivos.insertOne(dev).acknowledged);
+const { _id:ignored, ...copy }=dev;
+rejectTech("duplicate enrollment hash rejected",()=>tech.dispositivos.insertOne({...copy,dispositivo_id:"fixture-other"}),11000);
+rejectTech("raw enrollment secret field rejected",()=>tech.dispositivos.updateOne({dispositivo_id:dev.dispositivo_id},{$set:{token:"fixture-raw"}}),121);
+rejectTech("active state without session rejected",()=>tech.dispositivos.updateOne({dispositivo_id:dev.dispositivo_id},{$set:{estado:"ACTIVO"}}),121);
+const activate=tech.dispositivos.updateOne({dispositivo_id:dev.dispositivo_id,estado:"PENDIENTE",alta_hash:dev.alta_hash,alta_expira_en:{$gt:now}},{$set:{estado:"ACTIVO",sesion_hash:"b".repeat(64)},$unset:{alta_hash:"",alta_expira_en:""},$inc:{version:NumberInt(1)}});
+okTech("controlled enrollment consumes hash",activate.modifiedCount===1);
+okTech("same enrollment cannot match again",tech.dispositivos.updateOne({estado:"PENDIENTE",alta_hash:dev.alta_hash},{$set:{estado:"ACTIVO"}}).matchedCount===0);
+rejectTech("duplicate session hash rejected",()=>tech.dispositivos.insertOne({dispositivo_id:"fixture-other",estado:"ACTIVO",creado_en:now,version:NumberInt(1),preferencias_push:prefs,sesion_hash:"b".repeat(64)}),11000);
+const op={operacion_id:"fixture-op",dispositivo_id:dev.dispositivo_id,huella_solicitud:"c".repeat(64),compra_id:"fixture-compra",version_resultado:NumberInt(1),resultado:{ok:true},confirmado_en:now};
+okTech("idempotency record stored",tech.operaciones_idempotentes.insertOne(op).acknowledged);
+const {_id:opId,...opCopy}=op;
+rejectTech("duplicate operation rejected",()=>tech.operaciones_idempotentes.insertOne(opCopy),11000);
+rejectTech("invalid request hash rejected",()=>tech.operaciones_idempotentes.insertOne({...opCopy,operacion_id:"other",huella_solicitud:"raw"}),121);
+const push={evento_id:"fixture-event",dispositivo_id:dev.dispositivo_id,tipo:"CAMBIO_PRECIO",estado:"PENDIENTE",intentos:NumberInt(0),creado_en:now};
+okTech("delivery record stored",tech.entregas_push.insertOne(push).acknowledged);
+const {_id:pushId,...pushCopy}=push;
+rejectTech("duplicate delivery rejected",()=>tech.entregas_push.insertOne(pushCopy),11000);
+rejectTech("unsupported delivery type rejected",()=>tech.entregas_push.insertOne({...pushCopy,evento_id:"other",tipo:"CAMBIO_CANTIDAD"}),121);
+rejectTech("revoked state cannot retain session",()=>tech.dispositivos.updateOne({dispositivo_id:dev.dispositivo_id},{$set:{estado:"REVOCADO",revocado_en:now}}),121);
+okTech("revocation removes session",tech.dispositivos.updateOne({dispositivo_id:dev.dispositivo_id,estado:"ACTIVO"},{$set:{estado:"REVOCADO",revocado_en:now},$unset:{sesion_hash:"",suscripcion_cifrada:""},$inc:{version:NumberInt(1)}}).modifiedCount===1);
+okTech("revoked session no longer found",tech.dispositivos.findOne({estado:"ACTIVO",sesion_hash:"b".repeat(64)})===null);
+load("db/10-esquema-tecnico.mongodb.js");
+okTech("technical reinitialization preserves records",["dispositivos","operaciones_idempotentes","entregas_push"].every(n=>Number(tech.getCollection(n).countDocuments({}))===1));
+okTech("ingestion still disabled",tech.configuracion.findOne({clave:"ingesta_habilitada"}).valor===false);
+print("Technical schema checks passed");
