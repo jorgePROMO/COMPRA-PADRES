@@ -197,3 +197,7 @@ Registro activo de avances. Historial técnico completo de v0.1–v0.41 conserva
 ## 2026-12-04 — Usuario restringido y primer ensayo parcial
 - Usuario de prueba creado por responsable; conector confirmó readWrite sobre una sola base ficticia, sin roles adicionales. Primer ensayo 08: lectura autorizada OK, servidor rechazó lectura ajena; banco se detuvo por formato de error Atlas no reconocido. Escritura y resto de CRUD no ejecutados.
 - Corregido reconocimiento de rechazo: MongoServerError con código 13 o mensaje exacto de acción/namespace; se imprime código para diagnóstico. Sintaxis y siete casos unitarios de reconocimiento correctos, pendiente ejecución real. No se tocaron roles ni red ni datos reales.
+
+## 2026-12-04 — Aislamiento de permisos superado
+- Salida del responsable para commit 878a6cbf99b4e593350fd5c1ddaed8762e445ed5: Database scope checks passed, 8/8, total 77. Atlas código 8000 para find/update no autorizados; CRUD de prueba y configuración original correctos. G2-01/14 parciales; rol final, red y autorización/revocación HTTP pendientes.
+- Preparado db/09-verificar-restauracion.mongodb.js, comparación de 11 colecciones de prueba, documentos BSON, índices, opciones y validadores, cantidad y registros idempotentes. Sintaxis comprobada, no ejecutado. Próximo comprobar Database Tools local y hacer copia/restauración aislada sin --drop. No ingesta ni servicios de pago.
