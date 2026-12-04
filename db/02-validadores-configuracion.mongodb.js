@@ -101,6 +101,7 @@
       "detalle_id",
       "compra_id",
       "producto_id",
+      "producto_conciliado_id",
       "provisional_id",
       "nombre_visible",
       "destino",
@@ -149,6 +150,9 @@
       "importe_linea",
       "producto_id",
       "estado_identificacion",
+      "piezas_reales_confirmadas",
+      "fecha_observacion_piezas",
+      "estado_muestra_piezas",
       "es_promocion",
       "observacion"
     ],
@@ -180,7 +184,7 @@
     ]
   };
 
-  const integers = new Set("version orden muestra_peso_piezas muestra_paquetes".split(" "));
+  const integers = new Set("version orden muestra_peso_piezas muestra_paquetes piezas_reales_confirmadas".split(" "));
   const booleans = new Set(["es_promocion", "estimacion_parcial"]);
   const enums = {
     base_precio: ["EUR_UD", "EUR_KG", "EUR_PAQUETE_ESTIMADO", "DESCONOCIDA"],
@@ -189,6 +193,7 @@
     modalidad: ["UD", "KG", "PIEZAS_ESTIMADAS"],
     tipo_linea: ["PRODUCTO", "SERVICIO", "OTRO_REVISAR"],
     origen: ["REFERENCIA", "APP"],
+    estado_muestra_piezas: ["INSUFICIENTE","REVISAR","VALIDADA"],
   };
   const collectionEnums = {
     compras: { estado: ["ABIERTA", "CERRADA"] },
@@ -219,7 +224,8 @@
     const constraints = {};
     if (integers.has(field)) {
       bsonType = ["int", "long"];
-      constraints.minimum = 0;
+      constraints.minimum = field === "piezas_reales_confirmadas" ? 1 : 0;
+      if(field === "piezas_reales_confirmadas")constraints.maximum = 1000;
     } else if (booleans.has(field)) {
       bsonType = ["bool"];
     } else if (/^fecha(?:_|$)|^actualizado_en$/.test(field)) {

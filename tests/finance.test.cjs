@@ -18,4 +18,14 @@ test("aggregate package boundary",()=>assert.deepEqual(F.packageAverage([{cantid
 test("package mean rounded to cents",()=>assert.deepEqual(F.packageAverage([{cantidad_ticket:"3",importe_linea:"9.66"}]),{units:3,cents:322}));
 test("skip promotions and absent quantities",()=>assert.deepEqual(F.packageAverage([{cantidad_ticket:"2",importe_linea:"1.00",es_promocion:true},{cantidad_ticket:null,importe_linea:"1.00"},{cantidad_ticket:"1",importe_linea:"3.20"}]),{units:1,cents:320}));
 test("empty sample not a zero price",()=>assert.equal(F.packageAverage([]),null));
+test("confirmed alias is used without changing snapshot",()=>assert.equal(F.reconcile([item()],[line("a","CASA","3",{producto_id:null,producto_conciliado_id:"p"})],600).totals.CASA,600));
+test("verified actual pieces can match one destination",()=>assert.equal(F.reconcile([item({base_precio:"EUR_KG",peso_kg:"1.000",piezas_reales_confirmadas:3})],[line("a","CASA","3",{modalidad:"PIEZAS_ESTIMADAS"})],600).totals.CASA,600));
+test("verified pieces do not split weight across destinations",()=>assert.equal(F.reconcile([item({base_precio:"EUR_KG",peso_kg:"1.000",piezas_reales_confirmadas:3})],[line("a","CASA","2",{modalidad:"PIEZAS_ESTIMADAS"}),line("b","ABUELA","1",{modalidad:"PIEZAS_ESTIMADAS"})],600).unassigned,600));
+const sample=(weight,pieces)=>({peso_kg:weight,piezas_reales_confirmadas:pieces});
+test("weighted average uses observed weights and counts",()=>assert.deepEqual(F.pieceAverage([sample("0.400",2),sample("0.220",1),sample("0.600",3)]),{status:"VALIDADA",observations:3,pieces:6,grams:203}));
+test("fewer than three observations insufficient",()=>assert.equal(F.pieceAverage([sample("1.000",5)]).status,"INSUFICIENTE"));
+test("fewer than five pieces insufficient",()=>assert.equal(F.pieceAverage([sample("0.100",1),sample("0.100",1),sample("0.100",1)]).status,"INSUFICIENTE"));
+test("unconfirmed count not inferred",()=>assert.equal(F.pieceAverage([sample("1.000",null)]).status,"INSUFICIENTE"));
+test("outlier requires review",()=>assert.equal(F.pieceAverage([sample("0.400",2),sample("0.400",2),sample("1.500",1)]).status,"REVISAR"));
+test("existing reference protects against drastic shift",()=>assert.equal(F.pieceAverage([sample("1.000",2),sample("1.000",2),sample("0.500",1)],100).status,"REVISAR"));
 console.log(n+" finance checks passed");

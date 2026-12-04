@@ -334,13 +334,32 @@ async function ticketsPage(){
     controls();
   }catch(e){if(e.status===401)unauthorized();else if(page==="ticket")main.replaceChildren(panel(msg(errorText(e)),button("Reintentar",ticketsPage)));}
 }
+function ticketLineReview(data,l){
+  const t=data.ticket;
+  const common={purchaseId:state.purchaseId,ticketId:t.id,ticketVersion:t.version,ticketLineId:l.id};
+  const children=[el("strong",{},l.name),msg((l.weight?decimal.format(Number(l.weight))+" kg":l.units?decimal.format(Number(l.units))+" ud.":"")+" · "+money(l.amount))];
+  if(t.purchaseId&&t.status==="VALIDADO"&&l.kind==="PRODUCTO"){
+    if(!l.identified)children.push(msg("Identifica este producto en Avisos antes de vincular nombres."));
+    else{
+      if(data.freeNames.length){
+        const select=choices("alias-"+l.id,[["","Selecciona nombre de la compra"],...data.freeNames.map(f=>[f.id,f.name])]);
+        children.push(el("label",{for:select.id},"¿Es un producto que escribiste a mano?"),select,act("Confirmar mismo producto",()=>{if(!select.value){toast("Selecciona el nombre");return;}mutate({...common,action:"confirmAlias",provisionalId:select.value});},"outline wide mt"));
+      }
+      if(l.weight&&l.pieces===null){
+        const q=el("input",{id:"pieces-"+l.id,type:"number",min:"1",max:"1000",step:"1",inputmode:"numeric",placeholder:"Opcional"});
+        children.push(el("label",{for:q.id},"Piezas reales de esta línea (si las recuerdas)"),q,msg("No introduzcas el número que querías comprar, solo el que compraste realmente."),act("Confirmar recuento real",()=>{const pieces=Number(q.value);if(!Number.isInteger(pieces)||pieces<1||pieces>1000){toast("Introduce un número entero de piezas");return;}modal("Confirmar recuento",msg(l.name+" · "+pieces+" piezas que corresponden al peso de esta línea"),footer("Confirmar",()=>mutate({...common,action:"confirmPieces",pieces,confirmed:true})));},"outline wide mt"));
+      }else if(l.pieces!==null)children.push(msg("Piezas confirmadas: "+l.pieces+(l.weightStatus==="REVISAR"?" · muestra por revisar":l.weightStatus==="INSUFICIENTE"?" · muestra aún pequeña":"")));
+    }
+  }
+  return el("div",{class:"panel history-row"},...children);
+}
 async function ticketDetail(id){
   try{
     const data=await ticketRequest(null,id);if(page!=="ticket")return;
     const t=data.ticket;
     const pick=choices("link-purchase",data.purchases.length?[["","Selecciona la compra"],...data.purchases.map(p=>[p.id,new Date(p.date).toLocaleDateString("es-ES")+" · "+money(p.estimated)+(p.partial?" (parcial)":"")])]:[["","No hay compras sin ticket"]]);
     const link=t.status==="VALIDADO"&&!t.purchaseId?panel(el("label",{for:"link-purchase"},"¿A qué compra corresponde?"),pick,act("Vincular ticket",()=>{if(!pick.value){toast("Selecciona una compra");return;}mutate({action:"linkTicket",purchaseId:state.purchaseId,ticketId:t.id,ticketVersion:t.version,closedPurchaseId:pick.value});},"primary wide mt"),msg("Se asignarán solo importes con coincidencia fiable de producto, cantidad y destino. El resto quedará sin asignar.")):null;
-    modal("Detalle de ticket",el("p",{},"Total: "+money(t.total)),msg("Suma leída: "+money(t.calculated)+" · "+t.status),t.reason?el("div",{class:"notice"},t.reason):null,...data.items.map(l=>el("div",{class:"history-row"},el("strong",{},l.name),msg((l.weight?decimal.format(Number(l.weight))+" kg":l.units?decimal.format(Number(l.units))+" ud.":"")+" · "+money(l.amount)))),link,button("Cerrar",()=>dialog.close(),"wide mt"));
+    modal("Detalle de ticket",el("p",{},"Total: "+money(t.total)),msg("Suma leída: "+money(t.calculated)+" · "+t.status),t.reason?el("div",{class:"notice"},t.reason):null,...data.items.map(l=>ticketLineReview(data,l)),link,button("Cerrar",()=>dialog.close(),"wide mt"));
   }catch(e){if(e.status===401)unauthorized();else toast(errorText(e));}
 }
 
