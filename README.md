@@ -22,3 +22,6 @@ Una lista persistente compartida entre dos móviles, sin login cotidiano, destin
 Leer [AGENTS.md](AGENTS.md), [estado actual](continuidad/ESTADO-ACTUAL.md), [sesiones](continuidad/REGISTRO-DE-SESIONES.md) y [mensaje de reanudación](continuidad/MENSAJE-REANUDACION.md). El historial técnico previo está en rama `archivo-arquitectura-anterior-v0.41`; no es guía de implementación vigente.
 
 Siguiente: configurar Atlas Free, validar esquema y G2 con datos ficticios, después importar siete tickets privados. No avanzar fases ni contratar automáticamente.
+
+## Aplicación (D-082)
+Código real en construcción: API Vercel `api/compra.js`, dominio y MongoDB en `lib/`, `npm test` para dominio. Configuración de prueba requiere `MONGODB_URI`, `MONGODB_DB` (solo namespace ficticio) y `APP_ORIGIN` HTTPS; no publicar valores. Pendiente interfaz, módulos restantes, instalación de dependencias y pruebas Atlas/Vercel. No desplegar ni usar datos reales aún.

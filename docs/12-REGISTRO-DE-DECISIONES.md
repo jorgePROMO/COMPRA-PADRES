@@ -117,3 +117,5 @@ La rama de archivo conserva las decisiones históricas completas y evidencias an
 | D-081 | APROBADA | 2026-12-04: opción A, mantener Atlas Free y Vercel Hobby sin coste adicional, conexión manual con excepción de acceso IPv4 global preexistente. Aplicar y verificar todas las mitigaciones de doc 10 antes de datos reales; no aceptar permisos globales de base ni integración automática amplia. No autoriza producción, superar G2 ni fases siguientes. |
 
 Aprobación expresa del responsable: «Autorizo la opción A. Mantén el coste de 0 € y aplica todas las medidas de seguridad propuestas antes de introducir datos reales.»
+
+| D-082 | APROBADA | 2026-12-04: iniciar código de aplicación real en GitHub inmediatamente, no prototipo; integrar pruebas de base y desarrollo, desplegar en Vercel cuando lista para probar. Mantener funcionalidad acordada, coste cero, seguridad esencial y prohibición de datos reales antes de G2. No implica autorización de puesta en producción. |

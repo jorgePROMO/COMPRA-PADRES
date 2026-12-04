@@ -1,0 +1,23 @@
+"use strict";
+const assert=require("node:assert/strict");
+const D=require("../lib/domain.cjs");
+let n=0;function test(label,fn){fn();n++;console.log("OK:",label);}
+test("unit estimate exact",()=>assert.equal(D.cents(3000,"UD","EUR_UD",950000,null),285));
+test("kilograms exact",()=>assert.equal(D.cents(1250,"KG","EUR_KG",2350000,null),294));
+test("estimated pieces",()=>assert.equal(D.cents(3000,"PIEZAS_ESTIMADAS","EUR_KG",2000000,150),90));
+test("unknown weight stays unknown",()=>assert.equal(D.cents(1000,"PIEZAS_ESTIMADAS","EUR_KG",2000000,null),null));
+test("unknown price is not zero",()=>assert.equal(D.cents(1000,"UD","DESCONOCIDA",null,null),null));
+test("comma decimal",()=>assert.equal(D.qty("0,125","KG"),125));
+test("unit fractions refused",()=>assert.throws(()=>D.qty("1.5","UD")));
+test("negative rejected",()=>assert.throws(()=>D.qty("-1","KG")));
+test("four decimals refused",()=>assert.throws(()=>D.qty("0.0001","KG")));
+test("partial collection keeps rest",()=>assert.deepEqual(D.changeCounts({pending:5000,cart:0,discarded:0},"pick",2000,false),{pending:3000,cart:2000,discarded:0}));
+test("partial collection discards rest",()=>assert.deepEqual(D.changeCounts({pending:5000,cart:0,discarded:0},"pick",2000,true),{pending:0,cart:2000,discarded:3000}));
+test("return preserves planned quantity",()=>assert.deepEqual(D.changeCounts({pending:3000,cart:2000,discarded:0},"return",1000,false),{pending:4000,cart:1000,discarded:0}));
+test("discard from cart",()=>assert.deepEqual(D.changeCounts({pending:3000,cart:2000,discarded:0},"return",1000,true),{pending:3000,cart:1000,discarded:1000}));
+test("over-collection rejected",()=>assert.throws(()=>D.changeCounts({pending:1000,cart:0,discarded:0},"pick",2000,false)));
+test("add increments",()=>assert.deepEqual(D.changeCounts({pending:1000,cart:2000,discarded:0},"add",2000,false),{pending:3000,cart:2000,discarded:0}));
+test("canonical fingerprint stable",()=>assert.equal(D.canonical({b:2,a:1}),D.canonical({a:1,b:2})));
+test("normalize free name",()=>assert.equal(D.normalized("  PAN   Integral "),"pan integral"));
+test("package estimate not per kilo",()=>assert.equal(D.cents(2000,"UD","EUR_PAQUETE_ESTIMADO",3250000,null),650));
+console.log(n+" domain checks passed");

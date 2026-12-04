@@ -225,3 +225,7 @@ Registro activo de avances. Historial técnico completo de v0.1–v0.41 conserva
 ## 2026-12-04 — Autorización de excepción de red y banco HTTP
 - D-081 aprobada explícitamente: coste adicional cero, conservar acceso IPv4 global condicionado a verificar todas las mitigaciones antes de datos reales. Sin integración automática amplia, cambios de red ni despliegue.
 - Doc 16 matriz candidata por colección y banco local g2-http con driver fijado 6.22.0, TLS, canje, lectura y revocación de dispositivos ficticios por HTTP. Sintaxis comprobada; pendiente instalar dependencia, lockfile/auditoría y ejecución real. No prueba HTTPS de navegador/Vercel, seguridad distribuida o rutas de negocio completas. 149 controles anteriores conservados.
+
+## 2026-12-04 — Inicio de código real, D-082
+- Responsable ordena abandonar prototipos y construir directamente en GitHub; probar aplicación integrada en Vercel cuando lista. Sin ingesta ni producción, coste cero.
+- Añadida primera implementación api/compra.js, lib/ y tests/, con dominio fijo, conexión TLS a base ficticia, canje, sesión, búsqueda, lista, cierre, histórico y registro idempotente. Sintaxis y 18 pruebas puras verificadas en JS; pendiente ejecución Node/driver y Atlas, interfaz y módulos restantes. No despliegue.

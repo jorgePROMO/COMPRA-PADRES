@@ -71,3 +71,6 @@ Responsable ordenó cambiar a MongoDB Atlas Free el 2026-12-04. Crear y validar 
 
 ## Excepción de red D-081 (2026-12-04)
 Responsable autorizó conservar acceso IPv4 global para Atlas Free + Vercel Hobby, coste 0 €, con todas las mitigaciones verificadas antes de datos reales. Conexión manual, no integración automática amplia. No implica autorizar producción ni fases posteriores. Ver docs 10 y 16.
+
+## Cambio de secuencia D-082 (2026-12-04)
+El responsable ordena empezar código real en GitHub, no prototipos, y desplegar en Vercel cuando esté listo para probar. Se solapan implementación y validación integrada con datos ficticios; no más rondas aisladas por defecto ni petición de intervención innecesaria. Mantener requisitos, coste cero, seguridad esencial y G2 antes de datos reales. No desplegar todavía hasta versión funcional de prueba; no autoriza puesta en producción.

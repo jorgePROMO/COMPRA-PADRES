@@ -1,0 +1,45 @@
+"use strict";
+const {database}=require("../lib/db.cjs");
+const A=require("../lib/auth.cjs");
+const S=require("../lib/shopping.cjs");
+const {Problem,fail}=require("../lib/domain.cjs");
+async function body(req){
+  if(!String(req.headers["content-type"]||"").startsWith("application/json"))fail(415,"Formato no válido");
+  if(Number(req.headers["content-length"]||0)>4096)fail(413,"Petición demasiado grande");
+  let v=req.body;
+  if(v===undefined){const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>4096)fail(413,"Petición demasiado grande");chunks.push(chunk);}v=Buffer.concat(chunks).toString();}
+  if(typeof v==="string"){if(Buffer.byteLength(v)>4096)fail(413,"Petición demasiado grande");try{v=JSON.parse(v);}catch{fail(400,"Petición inválida");}}
+  if(!v||typeof v!=="object"||Array.isArray(v)||Buffer.byteLength(JSON.stringify(v))>4096)fail(400,"Petición inválida");
+  return v;
+}
+module.exports=async(req,res)=>{
+  res.setHeader("Cache-Control","private, no-store");res.setHeader("Content-Type","application/json; charset=utf-8");res.setHeader("X-Content-Type-Options","nosniff");
+  const send=(status,value)=>{res.statusCode=status;res.end(JSON.stringify(value));};
+  try{
+    if(!["GET","POST"].includes(req.method))fail(405,"Método no permitido");
+    if(req.method==="POST")A.checkOrigin(req);
+    const {client,db}=await database();
+    const url=new URL(req.url,"http://internal");
+    const route=url.searchParams.get("route")||"state";
+    if(req.method==="POST"){
+      const data=await body(req);
+      if(route==="enroll"){res.setHeader("Set-Cookie",await A.enroll(db,data.token));return send(200,{ok:true});}
+      if(route!=="mutate")fail(404,"Ruta no encontrada");
+      return send(200,await S.mutate(client,db,req,data));
+    }
+    if(route==="state"){
+      const session=client.startSession();
+      try{return send(200,await session.withTransaction(async()=>{await A.device(db,req,session);return S.snapshot(db,session);},{readConcern:{level:"snapshot"}}));}
+      finally{await session.endSession();}
+    }
+    await A.device(db,req);
+    if(route==="search")return send(200,{products:await S.search(db,url.searchParams.get("q"))});
+    if(route==="history")return send(200,{purchases:await S.history(db)});
+    if(route==="historyDetail")return send(200,{items:await S.historyDetail(db,url.searchParams.get("id"))});
+    if(route==="alerts"){
+      const alerts=await db.collection("avisos").find({estado:"PENDIENTE"},{projection:{_id:0,aviso_id:1,tipo:1,nombre_ticket:1,nombre_familiar_candidato:1,precio_anterior:1,precio_nuevo:1,base_precio:1}}).limit(100).toArray();
+      return send(200,{alerts:alerts.map(a=>({...a,precio_anterior:a.precio_anterior?.toString()??null,precio_nuevo:a.precio_nuevo?.toString()??null}))});
+    }
+    fail(404,"Ruta no encontrada");
+  }catch(e){if(e instanceof Problem)return send(e.status,{error:e.message});if(Number(e.code)===11000)return send(409,{error:"Operación concurrente. Reintenta la misma operación."});console.error("API error",e.name,e.code??"");return send(503,{error:"No se ha podido confirmar la operación. Reintenta cuando haya conexión."});}
+};

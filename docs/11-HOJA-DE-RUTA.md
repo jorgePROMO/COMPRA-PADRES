@@ -50,3 +50,6 @@ Implementar, conectar catálogo, ejecutar pruebas y verificar privacidad.
 Desplegar Vercel, instalar acceso móvil, probar compras reales, definir mantenimiento.
 
 La secuencia puede ajustarse previa aprobación. No iniciar las fases 2–5 por el mero hecho de terminar un borrador de documentación.
+
+## Orden de trabajo actualizado D-082 (2026-12-04)
+Desarrollo real desde ahora en main, validación integrada sobre la aplicación con datos ficticios. Primero lista/catálogo/destinos/carro/presupuesto/cierre, después tickets/avisos/histórico completo/push. Reutilizar infraestructura existente. No exigir completar pruebas aisladas antes de escribir UI; G2 sigue condición para datos reales, G5 para puesta en marcha. Despliegue de prueba cuando exista versión funcional, no prototipo desechable.
