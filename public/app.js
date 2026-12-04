@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id);
 const main=$("main"),dialog=$("dialog");
 let state=null,page="shop",view="pending",dest="CASA",busy=false,stale=true,pendingOperation=null,refreshId=0,searchId=0,searchTimer,toastTimer,authorized=false;
 const euro=new Intl.NumberFormat("es-ES",{style:"currency",currency:"EUR"});
-const decimal=new Intl.NumberFormat("es-ES",{maximumFractionDigits:3});
+const decimal=new Intl.NumberFormat("es-ES",{maximumFractionDigits:3,useGrouping:false});
 const cash=n=>n===null?"Precio pendiente":euro.format(n/100);
 const money=n=>n===null?"Pendiente":euro.format(Number(n));
 const quantity=(n,mode)=>decimal.format(Number(n))+(mode==="KG"?" kg":mode==="PIEZAS_ESTIMADAS"?" piezas":" ud.");
@@ -102,19 +102,20 @@ function shop(){
 function paintShop(){
   if(!state||!$("budget"))return;
   const t=state.totals;
-  $("budget").replaceChildren(panel(msg(t.unknown?"Presupuesto estimado parcial":"Presupuesto estimado"),el("div",{class:"amount"},cash(t.CASA+t.ABUELA)),el("div",{class:"summary"},["CASA","ABUELA"].map(d=>el("div",{class:"mini"},d,el("strong",{},cash(t[d]))))),el("div",{class:"row between muted"},el("span",{},"Pendiente: "+cash(t.pending)),el("span",{},"En el carro: "+cash(t.cart))),t.unknown?el("div",{class:"notice"},"Hay productos sin precio o peso conocido."):null));
+  const active=state.lines.filter(l=>Number(l.pending)>0||Number(l.cart)>0),completed=active.filter(l=>Number(l.pending)===0&&Number(l.cart)>0).length;
+  $("budget").replaceChildren(panel(msg(t.unknown?"Presupuesto estimado parcial":"Presupuesto estimado"),el("div",{class:"amount"},cash(t.CASA+t.ABUELA)),el("div",{class:"summary"},["CASA","ABUELA"].map(d=>el("div",{class:"mini"},d,el("strong",{},cash(t[d]))))),el("div",{class:"row between muted"},el("span",{},"Pendiente: "+cash(t.pending)),el("span",{},"En el carro: "+cash(t.cart))),t.unknown?el("div",{class:"notice"},"Hay productos sin precio o peso conocido."):null,active.length?el("div",{class:"progress-text"},el("progress",{max:active.length,value:completed}),msg(completed+" de "+active.length+" líneas completas")):null));
   $("destinations").replaceChildren(["CASA","ABUELA"].map(d=>button(d,()=>{dest=d;paintShop();},dest===d?"on":"")));
   $("views").replaceChildren(button("PENDIENTES",()=>{view="pending";paintShop();},view==="pending"?"on":""),button("EN EL CARRO",()=>{view="cart";paintShop();},view==="cart"?"on":""));
   const groups=new Map();
   for(const l of state.lines.filter(l=>Number(l[view])>0)){
-    const key=(l.productId||l.name.toLocaleLowerCase("es"))+"|"+l.mode;
+    const key=l.referenceId+"|"+l.mode;
     if(!groups.has(key))groups.set(key,[]);
     groups.get(key).push(l);
   }
   const cards=[...groups.values()].sort((a,b)=>a[0].name.localeCompare(b[0].name,"es")).map(rows=>{
     const first=rows[0];
     const add=act("+",()=>addDialog({id:first.productId,name:first.name,modes:[first.mode]}),"iconbtn");add.setAttribute("aria-label","Añadir "+first.name+" a "+dest);
-    return el("article",{class:"group"},el("div",{class:"row"},el("h3",{},first.name),add),rows.map(l=>el("div",{class:"lineitem"},el("div",{class:"info"},el("div",{},el("span",{class:"tag"+(l.destination==="ABUELA"?" ab":"")},l.destination),el("span",{class:"qty"},quantity(l[view],l.mode))),el("p",{class:"muted"},cash(l[view+"Cents"])+(l.provisional!==null?" · provisional":""))),act(view==="pending"?"Recoger":"Editar",()=>lineDialog(l,view),"smallbutton"))));
+    return el("article",{class:"group"},el("div",{class:"row"},el("h3",{},first.name),add),rows.map(l=>el("div",{class:"lineitem"},el("div",{class:"info"},el("div",{},el("span",{class:"tag"+(l.destination==="ABUELA"?" ab":"")},l.destination),el("span",{class:"qty"},quantity(l[view],l.mode))),el("p",{class:"muted"},cash(l[view+"Cents"])+(l.provisional!==null||view==="cart"&&l.cartTotal!==null?" · provisional":l.base==="EUR_PAQUETE_ESTIMADO"?" · aproximado":""))),act(view==="pending"?"Recoger":"Editar",()=>lineDialog(l,view),"smallbutton"))));
   });
   $("lines").replaceChildren(...(cards.length?cards:[empty(view==="pending"?"No hay productos pendientes.":"Todavía no hay productos en el carro.")]));
   controls();
@@ -142,21 +143,33 @@ function footer(label,fn,cls="primary"){return el("footer",{},button("Cancelar",
 function choices(id,items,selected){
   const select=el("select",{id});for(const [v,label] of items)select.append(el("option",{value:v},label));select.value=selected??items[0][0];return select;
 }
+function quantityField(name,value,id,step){
+  const q=field(name,value,id);
+  const adjust=delta=>{const current=Number(q.input.value.replace(",","."));if(Number.isFinite(current))q.input.value=decimal.format(Math.max(0,Math.round((current+delta*step())*1000)/1000));};
+  const minus=button("−",()=>adjust(-1),"iconbtn"),plus=button("+",()=>adjust(1),"iconbtn");
+  minus.setAttribute("aria-label","Disminuir cantidad");plus.setAttribute("aria-label","Aumentar cantidad");
+  q.nodes=[q.nodes[0],el("div",{class:"row quantity-step"},minus,q.input,plus)];
+  return q;
+}
 function addDialog(p){
   if(blocked())return;
   const purchaseId=state.purchaseId,destination=dest;
   const mode=choices("add-mode",p.modes.map(m=>[m,modes[m]]));
-  const q=field("Cantidad",mode.value==="KG"?"0,1":"1","add-qty");
+  const q=quantityField("Cantidad",mode.value==="KG"?"0,1":"1","add-qty",()=>mode.value==="KG"?0.1:1);
+  const where=choices("add-where",[["pending","A pendientes"],["cart","Directamente al carro"]],"pending");
   mode.addEventListener("change",()=>q.input.value=mode.value==="KG"?"0,1":"1");
-  modal("Añadir "+p.name,msg("Destino: "+destination),el("label",{for:"add-mode"},"Tipo de cantidad"),mode,...q.nodes,footer("Añadir",()=>mutate({action:"add",purchaseId,productId:p.id,name:p.id?undefined:p.name,destination,mode:mode.value,quantity:q.input.value.trim()})));
+  modal("Añadir "+p.name,msg("Destino: "+destination),el("label",{for:"add-mode"},"Tipo de cantidad"),mode,...q.nodes,el("label",{for:"add-where"},"¿Dónde lo añadimos?"),where,msg("Directamente al carro añade unidades nuevas; no recoge las que ya estaban pendientes."),footer("Añadir",()=>mutate({action:"add",purchaseId,productId:p.id,name:p.id?undefined:p.name,destination,mode:mode.value,where:where.value,quantity:q.input.value.trim()})));
 }
 function lineDialog(l,from){
   if(blocked())return;
   const purchaseId=state.purchaseId,common={purchaseId,lineId:l.id,version:l.version};
-  const q=field(from==="pending"?"Cantidad que vas a recoger":"Cantidad que quieres retirar",decimal.format(Number(l[from])),"line-qty");
+  const q=quantityField(from==="pending"?"Cantidad que vas a recoger":"Cantidad que quieres retirar o cambiar de destino",decimal.format(Number(l[from])),"line-qty",()=>l.mode==="KG"?0.1:1);
+  const other=l.destination==="CASA"?"ABUELA":"CASA";
+  const target=state.lines.find(x=>x.referenceId===l.referenceId&&x.mode===l.mode&&x.destination===other);
+  const packageTotal=field("Importe total de estos paquetes (€)",l.cartTotal===null?"":String(Number(l.cartTotal)).replace(".",","),"package-total");
   const reason=choices("difference",[["keep",from==="pending"?"Mantener el resto pendiente":"Devolver a pendientes"],["discard",from==="pending"?"No comprar el resto":"No comprar estas unidades"]]);
   const price=field("Precio provisional ("+(l.base==="DESCONOCIDA"?(l.mode==="KG"?"€/kg":l.mode==="PIEZAS_ESTIMADAS"?"€/kg":"€/ud."):baseLabel[l.base])+")",l.provisional===null?"":String(Number(l.provisional)).replace(".",","),"line-price");
-  modal(l.name,msg(l.destination+" · "+quantity(l[from],l.mode)),...q.nodes,el("label",{for:"difference"},from==="pending"?"Si recoges menos…":"¿Qué hacemos con lo retirado?"),reason,act(from==="pending"?"Confirmar recogida":"Confirmar retirada",()=>mutate({...common,action:from==="pending"?"pick":"return",quantity:q.input.value.trim(),discard:reason.value==="discard"}),"primary wide mt"),from==="pending"?act("Quitar cantidad de pendientes",()=>mutate({...common,action:"reduce",quantity:q.input.value.trim(),discard:true}),"outline wide mt"):null,el("hr"),...price.nodes,msg("Solo afecta a esta compra, no al catálogo."),el("div",{class:"row mt wrap"},act("Guardar precio",()=>mutate({...common,action:"price",price:price.input.value.trim()})),act("Restaurar referencia",()=>mutate({...common,action:"price",price:null}),"outline")),button("Cerrar",()=>dialog.close(),"outline wide mt"));
+  modal(l.name,msg(l.destination+" · "+quantity(l[from],l.mode)),...q.nodes,el("label",{for:"difference"},from==="pending"?"Si recoges menos…":"¿Qué hacemos con lo retirado?"),reason,act(from==="pending"?"Confirmar recogida":"Confirmar retirada",()=>mutate({...common,action:from==="pending"?"pick":"return",quantity:q.input.value.trim(),discard:reason.value==="discard"}),"primary wide mt"),from==="pending"?act("Quitar cantidad de pendientes",()=>mutate({...common,action:"reduce",quantity:q.input.value.trim(),discard:true}),"outline wide mt"):null,act("Cambiar destino a "+other,()=>mutate({...common,action:"transfer",destination:other,where:from,targetVersion:target?.version??null,quantity:q.input.value.trim()}),"outline wide mt"),from==="cart"?act("Añadir extras al carro",()=>mutate({...common,action:"extra",quantity:q.input.value.trim()}),"outline wide mt"):null,l.cartTotal!==null?el("div",{class:"notice"},"Si cambias las cantidades del carro, se restablecerá el importe total provisional."):null,el("hr"),...price.nodes,msg("Solo afecta a esta compra, no al catálogo."),el("div",{class:"row mt wrap"},act("Guardar precio",()=>mutate({...common,action:"price",price:price.input.value.trim()})),act("Restaurar referencia",()=>mutate({...common,action:"price",price:null}),"outline")),from==="cart"&&l.base==="EUR_PAQUETE_ESTIMADO"?el("div",{class:"mt"},...packageTotal.nodes,msg("Suma los importes de las etiquetas si cada paquete tiene un precio distinto."),act("Guardar importe total",()=>mutate({...common,action:"cartTotal",total:packageTotal.input.value.trim()}),"primary wide mt"),act("Volver a la estimación",()=>mutate({...common,action:"cartTotal",total:null}),"outline wide mt")):null,button("Cerrar",()=>dialog.close(),"outline wide mt"));
 }
 function closePurchase(){
   if(blocked())return;const purchaseId=state.purchaseId,version=state.version;

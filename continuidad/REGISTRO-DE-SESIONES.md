@@ -247,3 +247,6 @@ Registro activo de avances. Historial técnico completo de v0.1–v0.41 conserva
 
 ## 2026-12-04 — Web Push
 - v0.5.0: preferencias, alta explícita, cifrado, cola transaccional, deduplicación, entrega posterior, servicio diario protegido sin cron activado, SW y UI. Primer ensayo se detuvo por URL no disponible en entorno JS; corregido y 12 pruebas puras de política superadas; sintaxis correcta. Desactivado por defecto y sin claves/configuración de proveedores. Pendientes prueba integrada, cron en Hobby, móviles y módulos restantes. No despliegue ni ingesta real.
+
+## 2026-12-04 — Operaciones avanzadas de compra
+- v0.6.0: extras al carro, traslado por destino/estado con versiones, +/−, progreso y suma de importes de paquetes variables en carro, invalidación al cambiar cantidades. 7 nuevos controles de dominio superados; total 25 de dominio y 67 controles puros de aplicación acumulados (no Atlas). Sintaxis verificada. Sin despliegue ni ingesta real.

@@ -4,3 +4,5 @@
 .batch-check{display:flex;align-items:center;gap:12px;padding:8px 0}.batch-check input{width:24px;min-height:24px;flex-shrink:0;accent-color:var(--green)}
 
 .pref-toggle{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);font-size:16px}.pref-toggle input{width:26px;min-height:26px;flex-shrink:0;accent-color:var(--green)}
+
+.quantity-step input{text-align:center}.quantity-step button{min-width:48px}.progress-text{margin-top:12px}.progress-text progress{display:block;width:100%;height:13px;accent-color:var(--green)}

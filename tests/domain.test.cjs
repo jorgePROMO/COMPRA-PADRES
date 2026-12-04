@@ -20,4 +20,11 @@ test("add increments",()=>assert.deepEqual(D.changeCounts({pending:1000,cart:200
 test("canonical fingerprint stable",()=>assert.equal(D.canonical({b:2,a:1}),D.canonical({a:1,b:2})));
 test("normalize free name",()=>assert.equal(D.normalized("  PAN   Integral "),"pan integral"));
 test("package estimate not per kilo",()=>assert.equal(D.cents(2000,"UD","EUR_PAQUETE_ESTIMADO",3250000,null),650));
+test("direct cart extras preserve pending",()=>assert.deepEqual(D.changeCounts({pending:2000,cart:1000,discarded:0},"extra",3000,false),{pending:2000,cart:4000,discarded:0}));
+test("transfer picked units conserves totals",()=>assert.deepEqual(D.transferCounts({pending:2000,cart:3000,discarded:1000},{pending:1000,cart:0,discarded:0},"cart",2000),{from:{pending:2000,cart:1000,discarded:1000},to:{pending:1000,cart:2000,discarded:0}}));
+test("transfer pending units preserves cart",()=>assert.deepEqual(D.transferCounts({pending:2000,cart:3000,discarded:0},{pending:0,cart:1000,discarded:0},"pending",1000),{from:{pending:1000,cart:3000,discarded:0},to:{pending:1000,cart:1000,discarded:0}}));
+test("over transfer denied",()=>assert.throws(()=>D.transferCounts({pending:1000,cart:0,discarded:0},{pending:0,cart:0,discarded:0},"pending",2000)));
+test("package actual sum prevails",()=>assert.equal(D.packageCartCents(2000,"EUR_PAQUETE_ESTIMADO",745,650),745));
+test("provisional sum not used with other base",()=>assert.equal(D.packageCartCents(2000,"EUR_UD",745,650),650));
+test("empty cart has zero total",()=>assert.equal(D.packageCartCents(0,"EUR_PAQUETE_ESTIMADO",745,650),0));
 console.log(n+" domain checks passed");
