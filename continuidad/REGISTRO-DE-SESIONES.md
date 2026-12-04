@@ -217,3 +217,7 @@ Registro activo de avances. Historial técnico completo de v0.1–v0.41 conserva
 ## 2026-12-04 — Rol personalizado asignado
 - UI muestra cuatro acciones CRUD en una sola base ficticia; conector confirmó usuario de ensayo con un único rol personalizado, sin readWrite; administrador conserva atlasAdmin. No cambios de contraseña/red en este paso.
 - Añadido db/12-prueba-rol-crud.mongodb.js: banco 08 más denegación de dos comandos DDL no destructivos y transacciones con dos registros ficticios y limpieza. Sintaxis comprobada, pendiente ejecución. No prueba DROP; rol final por colección y G2 pendientes.
+
+## 2026-12-04 — Rol CRUD validado y revisión de conectividad
+- Salida del responsable commit 99600cc85fc91244dfdf88726cc28982a6abbe51: 16/16, total 149. Aislamiento repetido con nuevo rol, DDL createIndex/collMod denegado, CRUD y transacción positiva, aborto, limpieza. G2-01/14 parciales, no prueba DROP ni rol por colección ni rutas.
+- Conector confirma regla global IPv4 preexistente; sin cambios. Revisadas fuentes oficiales Atlas/Vercel: integración estándar exige apertura IP dinámica y crea usuario amplio, IP estática es opción de pago, Blob privado disponible dentro de cuota Hobby. Proponer conexión manual con credencial restringida, no integración automática; excepción de red requiere decisión explícita y mitigaciones antes de producción. No contratar ni desplegar.
