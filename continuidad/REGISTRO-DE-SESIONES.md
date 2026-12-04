@@ -265,3 +265,6 @@ Registro activo de avances. Historial técnico completo de v0.1–v0.41 conserva
 
 ## 2026-12-04 — Preparación Vercel y lista inicial
 - Verificadas 13 colecciones, ingesta desactivada, usuario restringido y ausencia de compras en base ficticia; creada y comprobada compra abierta inicial sin artículos. Vercel no contiene proyecto compra-padres en espacio comprobado; conector no informa plan. Pendiente confirmar Hobby antes de crear proyecto, configurar secretos y validar conexión. Sin despliegue, gasto o ingesta real.
+
+## 2026-12-04 — Primer despliegue y acceso de prueba
+- Hobby confirmado por responsable. Creado proyecto Vercel vinculado al repositorio; primer build main READY clasificado producción sin secretos de conexión ni datos. Separada rama pruebas-vercel, preview READY con código c96feceb1519ac7bb65aba465e150ff0ae8d2ea7; variables MongoDB solo preview, origen rama exacto, usuario restringido dedicado creado y contraseña transferida al servidor sin publicar. GET raíz 200 y ruta state 401 de aplicación sin sesión. Alta ficticia de un solo uso preparada (hash, caducidad, sin código en repo). Pendiente navegador, alta, escritura y sincronización; Blob/push no activados. Sin datos reales ni servicios contratados.
