@@ -238,3 +238,6 @@ Registro activo de avances. Historial técnico completo de v0.1–v0.41 conserva
 
 ## 2026-12-04 — Núcleo lector de tickets
 - lib/ticket-parser.cjs y tests/ticket-parser.test.cjs: lector determinista de texto con columnas, líneas simples/múltiples, peso, servicio, fecha y conciliación. 14 pruebas sintéticas superadas en JS. Se conserva base desconocida cuando no consta peso explícito; cualquier fallo a REVISAR. No extracción PDF integrada, persistencia ni despliegue. No datos reales en repositorio.
+
+## 2026-12-04 — Integración de subida y vínculo PDF
+- lib/pdf-text.cjs, lib/tickets.cjs, api/ticket.js y UI: PDF.js, Blob privado, reserva SHA-256, factura hasheada, validación y avisos, vínculo explícito sin reparto inferido. TICKET_TEST_UPLOADS desactivado por defecto y namespace ficticio. 2 controles sintéticos de geometría y sintaxis correctos; no dependencias instaladas ni prueba real PDF.js, Blob, Atlas o navegador. Pendientes conciliación y alias, medias, OCR, recuperación, pruebas y push. Sin recursos nuevos ni datos reales.

@@ -89,7 +89,7 @@ function show(next){
   if(page==="shop")shop();
   else if(page==="history")history();
   else if(page==="alerts")alerts();
-  else if(page==="ticket")main.replaceChildren(panel(el("h2",{},"Subir ticket"),msg("La lectura y el almacenamiento privado de tickets todavía no están disponibles en esta versión.")));
+  else if(page==="ticket")ticketsPage();
   else if(page==="settings")main.replaceChildren(panel(el("h2",{},"Configuración"),msg("Las preferencias de notificaciones se activarán cuando esté integrado el envío de avisos.")));
   controls();
 }
@@ -185,6 +185,7 @@ async function retry(){
   }finally{busy=false;controls();}
   await refresh();
   if(page==="alerts")await alerts();
+  if(page==="ticket")await ticketsPage();
   if(page==="shop"&&$("search")){const q=$("search");q.value="";$("results").replaceChildren(msg("Escribe el nombre del producto."));}
 }
 async function history(){
@@ -234,6 +235,45 @@ async function loadHabitual(){
     controls();
   }catch(e){if(e.status===401)unauthorized();}
 }
+
+async function ticketRequest(file,id){
+  const path="/api/ticket"+(id?"?"+new URLSearchParams({id}):"");
+  const options={cache:"no-store",credentials:"same-origin"};
+  if(file){options.method="POST";options.headers={"Content-Type":"application/pdf"};options.body=file;}
+  const res=await fetch(path,options);
+  let data;try{data=await res.json();}catch{throw new ApiError(res.status>=400?res.status:503,"Respuesta no disponible");}
+  if(!res.ok)throw new ApiError(res.status,data.error||"No se pudo completar");
+  return data;
+}
+async function ticketsPage(){
+  main.replaceChildren(el("h2",{},"Subir ticket"),msg("Cargando…"));
+  try{
+    const data=await ticketRequest();
+    if(page!=="ticket")return;
+    const file=el("input",{id:"receipt-file",type:"file",accept:"application/pdf,.pdf"});
+    const feedback=el("p",{class:"muted",role:"status"});
+    const submit=act("Analizar y guardar PDF",async()=>{
+      if(blocked())return;
+      const f=file.files[0];if(!f||f.size>4*1024*1024){feedback.textContent="Selecciona un PDF de hasta 4 MB";return;}
+      busy=true;controls();feedback.textContent="Guardando y leyendo el ticket…";
+      try{const r=await ticketRequest(f);toast(r.ticket.status==="VALIDADO"?"Ticket guardado y validado":"Ticket guardado; "+r.ticket.status.toLowerCase());await ticketsPage();}
+      catch(e){if(e.status===401)unauthorized();else feedback.textContent=errorText(e);}
+      finally{busy=false;controls();await refresh();}
+    },"primary wide mt");
+    main.replaceChildren(el("h2",{},"Subir ticket"),panel(msg("El PDF se conserva en privado. Después de leerlo podrás elegir la compra a la que corresponde."),data.enabled?el("div",{class:"notice"},"Entorno de pruebas: utiliza únicamente tickets ficticios."):el("div",{class:"notice"},"La carga aún no está activada."),data.enabled?el("label",{for:"receipt-file"},"Seleccionar PDF"):null,data.enabled?file:null,data.enabled?submit:null,feedback),el("h3",{class:"sectionlabel"},"Tickets guardados"),...(data.tickets.length?data.tickets.map(t=>panel(el("div",{class:"row between"},el("strong",{},t.date?new Date(t.date).toLocaleDateString("es-ES"):"Sin fecha"),el("strong",{},money(t.total))),msg(t.status+" · "+(t.purchaseId?"Vinculado":"Sin vincular")),button("Ver ticket",()=>ticketDetail(t.id),"outline wide mt"))):[empty("Aún no hay tickets guardados.")]));
+    controls();
+  }catch(e){if(e.status===401)unauthorized();else if(page==="ticket")main.replaceChildren(panel(msg(errorText(e)),button("Reintentar",ticketsPage)));}
+}
+async function ticketDetail(id){
+  try{
+    const data=await ticketRequest(null,id);if(page!=="ticket")return;
+    const t=data.ticket;
+    const pick=choices("link-purchase",data.purchases.length?[["","Selecciona la compra"],...data.purchases.map(p=>[p.id,new Date(p.date).toLocaleDateString("es-ES")+" · "+money(p.estimated)+(p.partial?" (parcial)":"")])]:[["","No hay compras sin ticket"]]);
+    const link=t.status==="VALIDADO"&&!t.purchaseId?panel(el("label",{for:"link-purchase"},"¿A qué compra corresponde?"),pick,act("Vincular ticket",()=>{if(!pick.value){toast("Selecciona una compra");return;}mutate({action:"linkTicket",purchaseId:state.purchaseId,ticketId:t.id,ticketVersion:t.version,closedPurchaseId:pick.value});},"primary wide mt"),msg("La asignación de importes a cada destino se hará después; no se presupone ningún reparto.")):null;
+    modal("Detalle de ticket",el("p",{},"Total: "+money(t.total)),msg("Suma leída: "+money(t.calculated)+" · "+t.status),t.reason?el("div",{class:"notice"},t.reason):null,...data.items.map(l=>el("div",{class:"history-row"},el("strong",{},l.name),msg((l.weight?decimal.format(Number(l.weight))+" kg":l.units?decimal.format(Number(l.units))+" ud.":"")+" · "+money(l.amount)))),link,button("Cerrar",()=>dialog.close(),"wide mt"));
+  }catch(e){if(e.status===401)unauthorized();else toast(errorText(e));}
+}
+
 for(const b of $("nav").querySelectorAll("button"))b.addEventListener("click",()=>show(b.dataset.page));
 $("alerts").addEventListener("click",()=>show("alerts"));$("settings").addEventListener("click",()=>show("settings"));$("retry").addEventListener("click",retry);
 $("alerts").disabled=true;$("settings").disabled=true;

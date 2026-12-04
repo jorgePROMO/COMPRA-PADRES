@@ -1,15 +1,17 @@
 {
   "name": "compra-padres",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "engines": {
     "node": "22.x"
   },
   "scripts": {
-    "test": "node tests/domain.test.cjs && node tests/ticket-parser.test.cjs",
-    "build": "node --check public/app.js && node --check public/sw.js && node --check api/compra.js && node --check lib/shopping.cjs && node --check lib/catalog.cjs && node --check lib/ticket-parser.cjs"
+    "test": "node tests/domain.test.cjs && node tests/ticket-parser.test.cjs && node tests/pdf-layout.test.cjs",
+    "build": "node --check public/app.js && node --check public/sw.js && node --check api/compra.js && node --check lib/shopping.cjs && node --check lib/catalog.cjs && node --check lib/ticket-parser.cjs && node --check lib/pdf-text.cjs && node --check lib/tickets.cjs && node --check api/ticket.js"
   },
   "dependencies": {
-    "mongodb": "6.22.0"
+    "mongodb": "6.22.0",
+    "pdfjs-dist": "6.5.438",
+    "@vercel/blob": "2.9.0"
   }
 }
