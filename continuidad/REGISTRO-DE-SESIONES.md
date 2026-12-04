@@ -180,3 +180,7 @@ Registro activo de avances. Historial técnico completo de v0.1–v0.41 conserva
 ## 2026-12-04 — Primitivas de transacciones superadas
 - Salida del responsable para commit 334f1665d1f8721c1f487c0dbbc86124d465e7ee: Transaction primitive checks passed, 11/11 controles; 24 controles acumulados con esquema. Aborto y confirmación multidocumento, recogida parcial y versión obsoleta verificados. G2-06/07/08 con evidencia de primitivas, pendientes pruebas de ruta real.
 - Añadido banco 05 con transacciones de dos sesiones solapadas y lecturas iniciales antes de confirmar A, conflicto esperado de B y reintento, reenvíos con registro persistente simplificado, respuesta descartada simulada y reinicialización. Sintaxis comprobada, ejecución pendiente. No prueba red simultánea ni backend definitivo; no ingesta, producción ni limpieza automática.
+
+## 2026-12-04 — Concurrencia controlada superada
+- Salida del responsable para commit a501823d4d6282c87e02b665145dc45c87bf127a: Controlled concurrency checks passed, 14/14; 38 controles acumulados. Conflicto real 112 en sesiones solapadas, reintento sin pérdida, reenvíos sin duplicación, operación persistida y reinicialización. Evidencia de banco G2-03/04/05/09/13; no prueba de API ni de recuperación de confirmación incierta real.
+- Añadido db/06-prueba-cierre.mongodb.js para G2-10/11 (fixture controlado, dos sesiones, cierre y siguiente compra, pendientes por destino, histórico, precio provisional, reintento y edición tardía). Sintaxis verificada, pendiente ejecución. No modificar requisitos, no ingesta ni producción.
