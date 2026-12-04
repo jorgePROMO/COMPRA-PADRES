@@ -28,4 +28,5 @@ Conservar los 191 casos funcionales del doc 09. G2 requiere aprobar ruta real de
 - G2-02: esquema básico ensayado con resultado positivo (10 colecciones, 14 parámetros, ingesta desactivada, siete escrituras rechazadas, validadores instalados). No cubre todas las reglas/colecciones técnicas.
 - G2-13: parcial; repetición conserva configuración modificada, línea y compra; falta probar registro idempotente y esquema completo.
 - G2-01: autenticación y ping de inicialización correctos; runtime limitado y rutas pendientes.
-- `db/04-prueba-transacciones.mongodb.js`: preparado, no ejecutado; prueba primitivas de G2-08, G2-07 y G2-06. No equivale a aprobación de esos escenarios en backend ni demuestra concurrencia.
+- `db/04-prueba-transacciones.mongodb.js`: ejecutado con 11/11 controles correctos; evidencia positiva de primitivas de G2-08, G2-07 y G2-06. No equivale a aprobación de esos escenarios en backend ni demuestra concurrencia.
+- `db/05-prueba-concurrencia.mongodb.js`: preparado, pendiente de ejecutar. Ensaya G2-03 con transacciones solapadas y conflicto real, y aproximaciones de G2-04/05/09/13 con registro ficticio simplificado. No acredita llamadas HTTP simultáneas ni reintentos generales de producción.
