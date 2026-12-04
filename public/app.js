@@ -96,8 +96,8 @@ function show(next){
 function shop(){
   const search=el("input",{id:"search",type:"search",placeholder:"Busca leche, pan, fruta…",maxlength:"80",autocomplete:"off"});
   search.addEventListener("input",()=>{clearTimeout(searchTimer);const seq=++searchId;searchTimer=setTimeout(()=>findProducts(search.value,seq),250);});
-  main.replaceChildren(el("section",{id:"budget"}),panel(el("h3",{},"¿Para quién compras?"),el("div",{class:"seg",id:"destinations"}),el("label",{for:"search"},"Añadir producto"),search,el("div",{id:"results"},msg("Escribe el nombre del producto."))),el("div",{class:"seg",id:"views"}),el("section",{id:"lines"}),act("Finalizar compra",closePurchase,"primary wide mt"));
-  paintShop();
+  main.replaceChildren(el("section",{id:"budget"}),panel(el("h3",{},"¿Para quién compras?"),el("div",{class:"seg",id:"destinations"}),el("label",{for:"search"},"Añadir producto"),search,el("div",{id:"results"},msg("Escribe el nombre del producto.")),el("div",{id:"habitual"})),el("div",{class:"seg",id:"views"}),el("section",{id:"lines"}),act("Finalizar compra",closePurchase,"primary wide mt"));
+  paintShop();loadHabitual();
 }
 function paintShop(){
   if(!state||!$("budget"))return;
@@ -184,6 +184,7 @@ async function retry(){
     else{stale=true;status("No se ha podido confirmar el cambio. Reintenta la misma operación.",true);return;}
   }finally{busy=false;controls();}
   await refresh();
+  if(page==="alerts")await alerts();
   if(page==="shop"&&$("search")){const q=$("search");q.value="";$("results").replaceChildren(msg("Escribe el nombre del producto."));}
 }
 async function history(){
@@ -201,9 +202,37 @@ async function details(p){
 }
 async function alerts(){
   main.replaceChildren(el("h2",{},"Avisos"),msg("Cargando…"));
-  try{const {alerts}=await api("alerts");if(page!=="alerts")return;
-    main.replaceChildren(el("h2",{},"Avisos"),...(alerts.length?alerts.map(a=>panel(el("h3",{},a.nombre_familiar_candidato||a.nombre_ticket||"Aviso"),msg(a.tipo),a.tipo==="CAMBIO_PRECIO"?el("p",{},money(a.precio_anterior)+" → "+money(a.precio_nuevo)):null,msg("Resolución disponible cuando se integre el procesamiento de tickets."))):[empty("No tienes avisos pendientes.")]));
+  try{
+    const {alerts}=await api("alerts");if(page!=="alerts")return;
+    const sections=[["CAMBIO_PRECIO","Cambios de precios"],["ALTA_PRODUCTO","Productos nuevos"],["VINCULAR_ALIAS","Equivalencias"]];
+    const cards=[];
+    for(const [type,title] of sections){
+      const rows=alerts.filter(a=>a.type===type);if(!rows.length)continue;
+      cards.push(el("h3",{class:"sectionlabel"},title));
+      for(const a of rows)cards.push(panel(el("h3",{},a.name),a.literal&&a.literal!==a.name?msg(a.literal):null,a.type==="CAMBIO_PRECIO"?el("p",{},money(a.old)+" → "+money(a.next)+" "+(baseLabel[a.base]||"")):msg(a.next===null?"Precio por confirmar":money(a.next)),a.date?msg(new Date(a.date).toLocaleDateString("es-ES")):null,a.status==="REVISAR"?el("div",{class:"notice"},a.reason||"Identificación pendiente de revisión"):act(a.type==="CAMBIO_PRECIO"?"Aceptar precio":a.type==="ALTA_PRODUCTO"?"Aceptar producto":"Confirmar equivalencia",()=>alertDialog(a),"primary wide mt")));
+    }
+    main.replaceChildren(el("h2",{},"Avisos"),...(cards.length?cards:[empty("No tienes avisos pendientes.")]));
+    controls();
   }catch(e){if(e.status===401)unauthorized();else if(page==="alerts")main.replaceChildren(panel(msg(errorText(e)),button("Reintentar",alerts)));}
+}
+function alertDialog(a){
+  if(blocked())return;
+  const payload={action:"acceptAlert",purchaseId:state.purchaseId,alertId:a.id,alertVersion:a.version};
+  if(a.type==="CAMBIO_PRECIO"){
+    modal(a.name,msg("Precio anterior: "+money(a.old)),el("p",{},"Nuevo precio: "+money(a.next)+" "+(baseLabel[a.base]||"")),msg("Se actualizará el presupuesto de la lista activa. Las compras cerradas y los precios provisionales no cambian."),footer("Aceptar precio",()=>mutate(payload)));
+  }else{
+    const name=el("input",{id:"familiar",value:a.name,maxlength:"100"});
+    const base=choices("new-base",a.base==="EUR_KG"?[["EUR_KG","Precio por kg"]]:[["DESCONOCIDA","Por confirmar"],["EUR_UD","Unidad de precio fijo"],["EUR_PAQUETE_ESTIMADO","Paquete de importe variable"]]);
+    modal(a.type==="ALTA_PRODUCTO"?"Nuevo producto":"Confirmar equivalencia",msg(a.literal||a.name),el("label",{for:"familiar"},"Nombre para la lista"),name,a.type==="ALTA_PRODUCTO"?el("label",{for:"new-base"},"Tipo de venta"):null,a.type==="ALTA_PRODUCTO"?base:null,footer("Guardar",()=>mutate({...payload,name:name.value.trim(),...(a.type==="ALTA_PRODUCTO"?{base:base.value}:{})})));
+  }
+}
+async function loadHabitual(){
+  try{
+    const {products}=await api("habitual");
+    const target=$("habitual");if(!target||page!=="shop")return;
+    target.replaceChildren(...(products.length?[el("h3",{class:"sectionlabel"},"Habituales"),...products.map(p=>el("div",{class:"result"},el("div",{class:"info"},el("strong",{},p.name),msg(p.price===null?"Precio pendiente":money(p.price))),act("+",()=>addDialog(p),"iconbtn")))]:[]));
+    controls();
+  }catch(e){if(e.status===401)unauthorized();}
 }
 for(const b of $("nav").querySelectorAll("button"))b.addEventListener("click",()=>show(b.dataset.page));
 $("alerts").addEventListener("click",()=>show("alerts"));$("settings").addEventListener("click",()=>show("settings"));$("retry").addEventListener("click",retry);

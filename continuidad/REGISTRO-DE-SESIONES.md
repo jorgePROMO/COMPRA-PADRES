@@ -232,3 +232,6 @@ Registro activo de avances. Historial técnico completo de v0.1–v0.41 conserva
 
 ## 2026-12-04 — Interfaz de aplicación real
 - Incorporados public/index.html, app.css, app.js, manifest, service worker e icono SVG y vercel.json. API real sin datos ficticios incrustados ni almacenamiento local de compras. Alta, búsqueda, lista, destino, cantidades, recogida/devolución, precios provisionales, cierre/histórico y consulta de avisos. Reintento con ID estable en memoria. Corregida base provisional desconocida. Sintaxis verificada, no navegador/Atlas/Vercel. Tickets/resolución avisos/push y otras interacciones avanzadas pendientes. No despliegue ni ingesta.
+
+## 2026-12-04 — Catálogo y avisos reales
+- Añadido lib/catalog.cjs y rutas/controles de avisos y habituales. Aceptación individual transaccional, precios verificables, alta explícita, alias y actualización del presupuesto derivado; habituales por compras distintas últimos 90 días y tickets validados deduplicados. Sintaxis verificada. Pendientes generación de avisos por lector y pruebas integradas; sin datos reales ni despliegue.

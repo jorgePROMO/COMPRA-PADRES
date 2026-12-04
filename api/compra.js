@@ -2,6 +2,7 @@
 const {database}=require("../lib/db.cjs");
 const A=require("../lib/auth.cjs");
 const S=require("../lib/shopping.cjs");
+const Catalog=require("../lib/catalog.cjs");
 const {Problem,fail}=require("../lib/domain.cjs");
 async function body(req){
   if(!String(req.headers["content-type"]||"").startsWith("application/json"))fail(415,"Formato no válido");
@@ -36,10 +37,8 @@ module.exports=async(req,res)=>{
     if(route==="search")return send(200,{products:await S.search(db,url.searchParams.get("q"))});
     if(route==="history")return send(200,{purchases:await S.history(db)});
     if(route==="historyDetail")return send(200,{items:await S.historyDetail(db,url.searchParams.get("id"))});
-    if(route==="alerts"){
-      const alerts=await db.collection("avisos").find({estado:"PENDIENTE"},{projection:{_id:0,aviso_id:1,tipo:1,nombre_ticket:1,nombre_familiar_candidato:1,precio_anterior:1,precio_nuevo:1,base_precio:1}}).limit(100).toArray();
-      return send(200,{alerts:alerts.map(a=>({...a,precio_anterior:a.precio_anterior?.toString()??null,precio_nuevo:a.precio_nuevo?.toString()??null}))});
-    }
+    if(route==="alerts")return send(200,{alerts:await Catalog.list(db)});
+    if(route==="habitual")return send(200,{products:await Catalog.habitual(db)});
     fail(404,"Ruta no encontrada");
   }catch(e){if(e instanceof Problem)return send(e.status,{error:e.message});if(Number(e.code)===11000)return send(409,{error:"Operación concurrente. Reintenta la misma operación."});console.error("API error",e.name,e.code??"");return send(503,{error:"No se ha podido confirmar la operación. Reintenta cuando haya conexión."});}
 };

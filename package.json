@@ -1,13 +1,13 @@
 {
   "name": "compra-padres",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "engines": {
     "node": "22.x"
   },
   "scripts": {
     "test": "node tests/domain.test.cjs",
-    "build": "node --check public/app.js && node --check public/sw.js && node --check api/compra.js && node --check lib/shopping.cjs"
+    "build": "node --check public/app.js && node --check public/sw.js && node --check api/compra.js && node --check lib/shopping.cjs && node --check lib/catalog.cjs"
   },
   "dependencies": {
     "mongodb": "6.22.0"
