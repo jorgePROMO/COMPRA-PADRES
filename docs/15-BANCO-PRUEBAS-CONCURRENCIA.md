@@ -110,3 +110,5 @@ Conservar los 191 casos funcionales del doc 09. G2 requiere aprobar ruta real de
 - G2-01/07/12: cuatro operaciones funcionales reales bajo rol mínimo confirmadas por capturas y Atlas; aceptación de precio, alta de producto, incremento y recogida parcial. Pendientes cierre, subida y push bajo rol mínimo y concurrencia remota.
 
 - G2-01/10: cierre funcional bajo rol mínimo confirmado en Atlas, detalle histórico y pendientes conservados. Push aceptado por proveedor al primer intento, recepción física no confirmada; no acredita cierre concurrente.
+
+- G2-01/10: recepción física de COMPRA_FINALIZADA confirmada por responsable después de desbloquear iPhone, modo Trabajo activo. Cierre y push con rol mínimo acreditados; no cierre concurrente ni causa exacta de demora. Subida bajo rol mínimo pendiente.

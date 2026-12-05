@@ -41,3 +41,5 @@ Auditoría real desde PWA confirmada: 39/39 sondas, identidad correcta, privileg
 Prueba de escrituras remotas positiva bajo rol mínimo: cuatro operaciones de negocio persistidas, catálogo y precios correctos, cantidades y destinos conservados. Cierre, subida y push aún pendientes tras cambio de rol.
 
 Cierre real desde PC con rol mínimo y creación de nueva compra confirmados. Inserción y actualización de cola push correctas (ENVIADO primer intento), recepción física no confirmada. Subida bajo rol mínimo aún pendiente.
+
+Recepción física de la notificación de cierre confirmada con nuevo rol, tras desbloquear iPhone. Siguiente control: subida y conciliación de ticket ficticio correspondiente a compra de 0,95.
