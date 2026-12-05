@@ -4,6 +4,11 @@ const {pdf}=require("./fixtures/pdf.cjs");
 const {extract}=require("../lib/pdf-text.cjs");
 const {parse}=require("../lib/ticket-parser.cjs");
 async function main(){
+  const canvas=require('@napi-rs/canvas');
+  assert.equal(typeof canvas.DOMMatrix,'function');
+  assert.equal(typeof canvas.Path2D,'function');
+  assert.ok(require.resolve('pdfjs-dist/legacy/build/pdf.worker.mjs'));
+  console.log('OK: explicit PDF runtime dependencies and worker resolve');
   const valid=parse(await extract(pdf()));
   assert.equal(valid.status,"VALIDADO",JSON.stringify(valid.issues));
   assert.equal(valid.items.length,2);
