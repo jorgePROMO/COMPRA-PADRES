@@ -35,3 +35,5 @@ La matriz de esta sección se materializa en `db/16-matriz-rol-minimo.json`; con
 Resultado: CI 47537382586, 54/54 correctos. Crear un rol de ensayo nuevo, no editar el CRUD compartido; asignarlo solo a la cuenta de Vercel de ensayo y comprobar rutas reales. No asignar otros roles ni modificar producción. Mantener posibilidad de revertir al rol de ensayo previo si falla.
 
 Asignación verificada el 2026-12-05 mediante Atlas API y capturas del responsable. Usuario de Vercel con único rol mínimo y ámbito Cluster0. Auditoría temporal de permisos efectivos preparada, no altera documentos; no sustituye pruebas funcionales.
+
+Auditoría real desde PWA confirmada: 39/39 sondas, identidad correcta, privilegios exactos sí. No se requiere modificar roles; probar escrituras de negocio y conservar rol anterior sin asignar a Vercel como contingencia durante G2.
