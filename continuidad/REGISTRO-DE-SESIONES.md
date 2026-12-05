@@ -377,3 +377,6 @@ Registro activo de avances. Historial técnico completo de v0.1–v0.41 conserva
 
 ## 2026-12-05 — G2-12 superado en réplica local
 - CI 47534855235 job 145719898176: 40/40 HTTP, 47/47 restauración, 15/15 almacenamiento simulado, 10/10 aceptación concurrente de precio, provisional, cantidades e histórico. v0.8.10 incorpora GET /api/ticket?route=auditOriginals, exige sesión y revalidación, preview, base ficticia e ingesta deshabilitada, de 1 a 8 tickets guardados. Recuperación real con huella y GET directo anónimo sin cookies, Authorization ni redirecciones, URL HTTPS privada estricta derivada del SDK, timeout 6s, solo resultados agregados sin URLs ni archivos. 401/403 prueba bloqueo; 404/red/otros inconclusos. Pruebas simuladas y controles HTTP local añadidos, CI/preview pendientes. No se modifican datos actuales.
+
+## 2026-12-05 — Validación y despliegue v0.8.10
+- CI 47535141028 jobs 145720769308 y 145720769497 éxito: 42/42 HTTP local, 47/47 restauración, 15/15 recuperación con Blob simulado, 10/10 precio concurrente, auditoría simulada superada. Preview dpl_3X1xcWr6AWo6yGcmN7WSoUjgnw8M READY commit 89a2a1f0818da03c70ff740edcaa88cdd9c34ac7. Consulta sin sesión a auditoría: HTTP 401. Pendiente ejecución autorizada para comprobar privacidad de los originales reales del ensayo. Sin escrituras de datos ni cambios de permisos.
