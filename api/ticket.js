@@ -21,6 +21,11 @@ module.exports=async(req,res)=>{
     const url=new URL(req.url,"http://internal");
     if(req.method==="GET"){
       const id=url.searchParams.get("id");
+      if(url.searchParams.get("route")==="auditOriginals"){
+        const report=await T.auditOriginals(db);
+        await A.device(db,req);
+        return send(200,report);
+      }
       if(url.searchParams.get("route")==="original"){
         const pdf=await T.readOriginal(db,id);
         await A.device(db,req);

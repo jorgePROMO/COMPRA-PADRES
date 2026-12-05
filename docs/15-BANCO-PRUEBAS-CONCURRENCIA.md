@@ -90,3 +90,6 @@ Conservar los 191 casos funcionales del doc 09. G2 requiere aprobar ruta real de
 
 - G2-15: CI 47534705155, 15/15 fallos y recuperación con Blob simulado, lector y transacciones reales. Pendiente acceso directo anónimo y respaldo real.
 - G2-12: ensayo concurrente sobre manejador real con MongoDB local añadido, pendiente CI.
+
+- G2-12: CI 47534855235, 10/10 controles de aceptación concurrente con MongoDB local real; provisional e histórico conservados. No entorno remoto.
+- G2-15: ruta autenticada temporal de auditoría de privacidad en preview ficticio añadida; CI y resultado real pendientes.

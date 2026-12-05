@@ -40,6 +40,7 @@ async function main(){
   check("anonymous state denied",(await call("state")).status===401);
   check("anonymous history denied",(await call("history")).status===401);
   check("anonymous tickets denied",(await call("x",{endpoint:"ticket"})).status===401);
+  check("anonymous privacy audit denied",(await call("auditOriginals",{endpoint:"ticket"})).status===401);
   check("anonymous original denied",(await call("original&id=fixture",{endpoint:"ticket"})).status===401);
   check("anonymous push settings denied",(await call("x",{endpoint:"push"})).status===401);
   check("wrong origin rejected",(await call("enroll",{body:{token:codes[0]},origin:"https://invalid.example"})).status===403);
@@ -50,6 +51,7 @@ async function main(){
   check("cookie security and no-store",["Path=/","HttpOnly","Secure","SameSite=Strict"].every(x=>ea.cookie.includes(x))&&ea.cache.includes("no-store"));
   const ca=ea.cookie.split(";")[0],cb=eb.cookie.split(";")[0];
   check("two independent sessions",eb.status===200&&ca!==cb);
+  check("privacy audit disabled outside preview",(await call("auditOriginals",{endpoint:"ticket",cookie:ca})).status===404);
   check("authorized missing original returns 404",(await call("original&id=missing",{endpoint:"ticket",cookie:ca})).status===404);
   check("code replay rejected",(await call("enroll",{body:{token:codes[0]}})).status===401);
   check("duplicate cookie rejected",(await call("state",{cookie:ca+"; "+ca})).status===401);
