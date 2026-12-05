@@ -19,4 +19,21 @@ const Push=require("../lib/push.cjs");
 test("safe provider diagnostics",()=>assert.deepEqual(Push.diagnostic({statusCode:403,body:'{"reason":"BadJwtToken","secret":"never log"}',message:"secret endpoint"},"provider"),{stage:"provider",status:403,reason:"BadJwtToken",code:null}));
 test("unknown provider body and error code discarded",()=>assert.deepEqual(Push.diagnostic({body:'{"reason":"private token"}',code:"secret"},"decrypt"),{stage:"decrypt",status:null,reason:null,code:null}));
 test("network timeout classified",()=>assert.equal(Push.diagnostic({code:"ETIMEDOUT"},"provider").code,"ETIMEDOUT"));
+test("all four topics are canonical 32 character base64url and distinct",()=>{
+ const topics=Object.keys(P.types).map(Push.topicFor);
+ assert.equal(new Set(topics).size,4);
+ for(const topic of topics){assert.match(topic,/^[A-Za-z0-9_-]{32}$/);assert.equal(Buffer.from(topic,"base64url").toString("base64url"),topic);}
+ assert.equal(Push.topicFor("COMPRA_FINALIZADA"),Push.topicFor("COMPRA_FINALIZADA"));
+ assert.throws(()=>Push.topicFor("INVALID"));
+});
+test("Apple BadWebPushTopic diagnostics retained",()=>assert.equal(Push.diagnostic({statusCode:400,body:'{"reason":"BadWebPushTopic"}'},"provider").reason,"BadWebPushTopic"));
+test("actual web-push library builds canonical Topic and urgency for Apple",()=>{
+ const webPush=require("web-push"),crypto=require("node:crypto");
+ const vapid=webPush.generateVAPIDKeys(),receiver=crypto.createECDH("prime256v1");receiver.generateKeys();
+ const options={...Push.deliveryOptions("COMPRA_FINALIZADA"),vapidDetails:{...vapid,subject:"https://example.com"}};
+ const request=webPush.generateRequestDetails({endpoint:"https://web.push.apple.com/fixture",keys:{p256dh:receiver.getPublicKey().toString("base64url"),auth:crypto.randomBytes(16).toString("base64url")}},JSON.stringify(P.payload("COMPRA_FINALIZADA")),options);
+ assert.equal(request.headers.Topic,Push.topicFor("COMPRA_FINALIZADA"));
+ assert.equal(request.headers.Urgency,"normal");
+ assert.equal(request.headers["Content-Encoding"],"aes128gcm");
+});
 console.log(n+" push policy checks passed");
