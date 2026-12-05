@@ -9,14 +9,10 @@ Todos los aprobados en doc 13: lista única sincronizada, CASA/ABUELA, cantidade
 MongoDB Atlas Free (M0), Vercel y almacenamiento privado separado (Blob privado candidato). Sin Supabase ni suscripciones nuevas. Atlas: `Cluster0` (Free M0, AWS París) accesible desde el conector. Antes de las pruebas solo se mostraban `admin` y `local`; inventario previo del conector: seis bases ficticias (cinco ensayos superados y una parcial), más una restauración ficticia confirmada por el responsable, además de admin/local; ninguna base de producción. Pendientes esquema completo (incluidas colecciones técnicas), usuario de ejecución, conexión desde Vercel y G2. Esquema propuesto doc 14; G2 doc 15. No hay base operativa ni ingesta real. Originales intactos. Se conserva respaldo de v0.41 en rama `archivo-arquitectura-anterior-v0.41`, no usar sus instrucciones en nuevas sesiones.
 
 ## Próximo paso concreto
-v0.8.2: acordeón y retirada directa de pendientes por destino verificados en CI y preview; probar retirada real y transición al carro en iPhone. Captura móvil v0.8.1 muestra selector correcto y producto de prueba en ambos destinos; no acredita sincronización entre dos sesiones.
-
-Selector CASA/ABUELA v0.8.1 corregido, CI superado y preview READY verificado; recargar iPhone conservando sesión y comprobar botones y alta de producto ficticio. La captura del responsable acredita pantalla de lista sincronizada, no instalación PWA ni sincronización entre dos móviles.
-
-D-084 identidad visual v0.8.0 verificada en CI y preview. Próximo paso: abrir preview estable en iPhone, comprobar bienvenida, instalar PWA y canjear autorización de prueba; comprobar sesión persistente y escrituras sincronizadas desde dos dispositivos. Después PDF/Blob privado, avisos y push. No activar originales ni producción antes de G2. Evitar rondas manuales y concentrar trabajo en bloques completos.
+v0.8.2: iPhone y ordenador autorizados y escrituras reales comprobadas en base ficticia. Retirada de pendientes persistida. Comprobar propagación visual cruzada con ambos dispositivos abiertos, recogida/devolución y cierre; después PDF/Blob privado, avisos y push. No activar originales ni producción antes de G2. La instalación PWA y bienvenida visual no están acreditadas.
 
 ## Bloqueos
-Preview Vercel accesible y API sin sesión devuelve 401 de aplicación; faltan canje real, escrituras y sincronización. Blob privado y push no habilitados, G2 pendiente. Riesgo de pausa Free y límites; backup final pendiente. No ingesta real, puesta en producción ni compra de dominio.
+Persistencia real desde dos sesiones comprobada, pero faltan prueba visual de sincronización, concurrencia de API, recogida/devolución y cierre integrados, Blob privado, push y restantes controles G2. Riesgo de pausa Free y límites; backup final pendiente. No ingesta real, puesta en producción ni compra de dominio.
 
 ## Regla de actualización
 Actualizar este archivo y añadir entrada en REGISTRO-DE-SESIONES.md en mismo commit que cada avance; verificar main. No registrar secretos ni datos privados.
@@ -137,3 +133,6 @@ Primer CI 47504661626 falló en el test nuevo al invocar refresh desde otro eval
 
 ## Lista compacta y retirada verificadas (2026-12-05)
 CI 47504726022, job 145626312953, commit 2d0dc460e476c4fbcd97918cd9c931742aecb963: éxito, regresión DOM de plegado, refresco, cancelación, payload reduce por destino y conservación de carro/otro destino con API simulada. Preview dpl_ARk1cqvNZnrTAU1h5jYVzcTWbevL READY del mismo commit. HTTP 200 para app.js, app.css y sw.js v5, 401 sin sesión. Pendiente comprobar retirada persistente y diseño físico en iPhone, sincronización entre dispositivos, Blob y push. No se modificaron datos ni permisos.
+
+## Dos sesiones reales verificadas (2026-12-05)
+Responsable confirma acceso desde ordenador. Consulta de Atlas en base ficticia: dos dispositivos de prueba ACTIVO, ambos con versión 2; seis operaciones confirmadas atribuibles a ambas sesiones (dos móvil y cuatro ordenador, versiones de compra 2–7), dos líneas del mismo nombre libre en destinos separados, una unidad pendiente en cada destino, cero recogidas y una unidad descartada en uno de ellos. Evidencia de autorización y escritura persistente desde ambas sesiones, no de propagación visual ni concurrencia simultánea. Sin modificar datos ni permisos en esta comprobación; no datos reales. Próximo comprobar cambio visible entre dispositivos y recogida/devolución antes de cierre.

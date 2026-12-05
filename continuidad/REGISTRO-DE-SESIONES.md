@@ -289,3 +289,6 @@ Registro activo de avances. Historial técnico completo de v0.1–v0.41 conserva
 
 ## 2026-12-05 — v0.8.2 verificada y desplegada
 - CI 47504726022, job 145626312953, commit 2d0dc460e476c4fbcd97918cd9c931742aecb963: éxito, regresión DOM de plegado, refresco, cancelación, payload reduce por destino y conservación de carro/otro destino con API simulada. Preview dpl_ARk1cqvNZnrTAU1h5jYVzcTWbevL READY del mismo commit. HTTP 200 para app.js, app.css y sw.js v5, 401 sin sesión. Pendiente comprobar retirada persistente y diseño físico en iPhone, sincronización entre dispositivos, Blob y push. No se modificaron datos ni permisos.
+
+## 2026-12-05 — Escrituras desde iPhone y ordenador
+- Responsable confirma acceso desde ordenador. Consulta de Atlas en base ficticia: dos dispositivos de prueba ACTIVO, ambos con versión 2; seis operaciones confirmadas atribuibles a ambas sesiones (dos móvil y cuatro ordenador, versiones de compra 2–7), dos líneas del mismo nombre libre en destinos separados, una unidad pendiente en cada destino, cero recogidas y una unidad descartada en uno de ellos. Evidencia de autorización y escritura persistente desde ambas sesiones, no de propagación visual ni concurrencia simultánea. Sin modificar datos ni permisos en esta comprobación; no datos reales. Próximo comprobar cambio visible entre dispositivos y recogida/devolución antes de cierre.
