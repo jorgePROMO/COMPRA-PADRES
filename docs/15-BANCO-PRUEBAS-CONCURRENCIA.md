@@ -84,3 +84,6 @@ Conservar los 191 casos funcionales del doc 09. G2 requiere aprobar ruta real de
 - G2-16: añadida restauración de las 13 colecciones de la réplica CI tras banco HTTP, pendiente ejecución. No cubre copia de originales Blob ni respaldo de producción.
 
 - Primer CI restauración integral: 28 documentos sin fallos, verificación posterior no ejecutada por guard incorrecto. Segundo ensayo corrige guard y puebla las 13 colecciones, pendiente resultado.
+
+- G2-16: CI 47534152273, 35 documentos restaurados en 13 colecciones con 47 comprobaciones correctas; falta copia de originales y estrategia real.
+- G2-15: nuevo banco con MongoDB/PDF reales y Blob simulado para pérdida de respuesta, deduplicación y recuperación; pendiente ejecución.
