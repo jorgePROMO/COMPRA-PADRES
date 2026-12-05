@@ -98,3 +98,5 @@ Conservar los 191 casos funcionales del doc 09. G2 requiere aprobar ruta real de
 
 - G2-15: captura de auditoría real autorizada, cuatro archivos íntegros por SHA-256, cuatro HTTP 403 directos anónimos, cero expuestos. Con recuperación y fallos simulados, evidencia positiva; respaldo conjunto pendiente G2-16.
 - G2-01: matriz mínima revisada y banco autenticado local preparado; pendiente ejecución y aplicación Atlas.
+
+- G2-01: 54/54 controles CI 47537382586 sobre réplica local autenticada y rol exacto. Pendiente aplicar y verificar en Atlas y Vercel, incluidos push, rechazo credencial remota y TLS.

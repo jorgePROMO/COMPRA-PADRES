@@ -31,3 +31,5 @@ El servidor escucha solo 127.0.0.1, usa HTTP para el banco y cliente de prueba q
 
 ## Matriz contrastada y ensayo autenticado local (2026-12-05)
 La matriz de esta sección se materializa en `db/16-matriz-rol-minimo.json`; contraste con llamadas de código real, incluida inserción implícita de upserts. Solo lista_activa requiere remove; configuracion solo find; historico_precios y operaciones_idempotentes find/insert. CI crea rol con recursos exactos y reinicia réplica aislada con autenticación. No se alteró el rol del servidor Atlas; el conector no permite crear o editar roles personalizados. La validación local no sustituye la comprobación remota.
+
+Resultado: CI 47537382586, 54/54 correctos. Crear un rol de ensayo nuevo, no editar el CRUD compartido; asignarlo solo a la cuenta de Vercel de ensayo y comprobar rutas reales. No asignar otros roles ni modificar producción. Mantener posibilidad de revertir al rol de ensayo previo si falla.
