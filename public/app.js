@@ -352,7 +352,18 @@ async function pushSettings(){
       }catch(e){if(e.status===401)unauthorized();else notice.textContent=errorText(e);}
       finally{saving=false;retryNotice.disabled=false;}
     },"outline wide mt",!data.enabled||!data.subscribed||!data.preferences.general||!Object.keys(labels).some(k=>k!=="general"&&data.preferences[k]));
-    main.replaceChildren(el("h2",{},"Configuración"),panel(el("h3",{},"Notificaciones de este teléfono"),msg("Tus preferencias son independientes del otro móvil. Los avisos internos siguen disponibles."),!data.enabled?el("div",{class:"notice"},"El envío todavía no está activado en el servidor."):!supportedPush()?el("div",{class:"notice"},"Instala la aplicación en la pantalla de inicio y ábrela desde allí."):msg("Permiso del teléfono: "+(Notification.permission==="granted"?"concedido":Notification.permission==="denied"?"bloqueado":"pendiente")),activation,...boxes,retryNotice,notice));
+    const reminderTest=data.reminderTest?button("Probar recordatorio de ticket",async()=>{
+      if(saving)return;saving=true;reminderTest.disabled=true;
+      try{
+        const result=await pushRequest({},"testReminder");
+        if(result.sent)notice.textContent="Recordatorio aceptado por el servicio de envío.";
+        else if(result.reports?.length){const d=result.reports[0];notice.textContent="Envío fallido: "+d.stage+(d.status?" · HTTP "+d.status:"")+(d.reason?" · "+d.reason:"");}
+        else if(result.status==="ENVIADO")notice.textContent="Ya se envió el recordatorio de prueba de hoy.";
+        else notice.textContent="Recordatorio de prueba: "+(result.status??"pendiente");
+      }catch(e){if(e.status===401)unauthorized();else notice.textContent=errorText(e);}
+      finally{saving=false;reminderTest.disabled=false;}
+    },"outline wide mt",!data.subscribed||!data.preferences.general||!data.preferences.ticket_pendiente):null;
+    main.replaceChildren(el("h2",{},"Configuración"),panel(el("h3",{},"Notificaciones de este teléfono"),msg("Tus preferencias son independientes del otro móvil. Los avisos internos siguen disponibles."),!data.enabled?el("div",{class:"notice"},"El envío todavía no está activado en el servidor."):!supportedPush()?el("div",{class:"notice"},"Instala la aplicación en la pantalla de inicio y ábrela desde allí."):msg("Permiso del teléfono: "+(Notification.permission==="granted"?"concedido":Notification.permission==="denied"?"bloqueado":"pendiente")),activation,...boxes,retryNotice,reminderTest,notice));
   }catch(e){if(e.status===401)unauthorized();else if(page==="settings")main.replaceChildren(panel(msg(errorText(e)),button("Reintentar",pushSettings)));}
 }
 

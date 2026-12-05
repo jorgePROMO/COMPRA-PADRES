@@ -36,4 +36,20 @@ test("actual web-push library builds canonical Topic and urgency for Apple",()=>
  assert.equal(request.headers.Urgency,"normal");
  assert.equal(request.headers["Content-Encoding"],"aes128gcm");
 });
+test("real reminders require 24 hours; test can use current closed purchase",()=>{
+ const now=new Date("2026-12-05T14:00:00Z");
+ assert.deepEqual(Push.reminderFilter(now),{estado:"CERRADA",ticket_id:null,fecha_cierre:{$lte:new Date("2026-12-04T14:00:00Z")}});
+ assert.equal(Push.reminderFilter(now,0).fecha_cierre.$lte.getTime(),now.getTime());
+});
+test("reminder simulation restricted to preview fixture database",()=>{
+ const names=["PUSH_TEST_ENABLED","VAPID_PUBLIC_KEY","VAPID_PRIVATE_KEY","VAPID_SUBJECT","PUSH_ENCRYPTION_KEY","VERCEL_ENV","MONGODB_DB"];
+ const saved=Object.fromEntries(names.map(k=>[k,process.env[k]]));
+ try{
+  for(const k of names)process.env[k]="fixture";
+  process.env.PUSH_TEST_ENABLED="true";process.env.VERCEL_ENV="preview";process.env.MONGODB_DB="compra_padres_g2_0123456789abcdef0123";
+  assert.equal(Push.reminderTestEnabled(),true);
+  process.env.VERCEL_ENV="production";assert.equal(Push.reminderTestEnabled(),false);
+  process.env.VERCEL_ENV="preview";process.env.MONGODB_DB="real";assert.equal(Push.reminderTestEnabled(),false);
+ }finally{for(const k of names){if(saved[k]===undefined)delete process.env[k];else process.env[k]=saved[k];}}
+});
 console.log(n+" push policy checks passed");
