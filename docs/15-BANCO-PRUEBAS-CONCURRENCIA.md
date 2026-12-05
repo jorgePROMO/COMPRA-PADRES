@@ -51,3 +51,5 @@ Conservar los 191 casos funcionales del doc 09. G2 requiere aprobar ruta real de
 - G2-10 parcial: cierre real secuencial y conservación de pendientes en una nueva compra, detalle e importes contrastados en Atlas; falta cierre HTTP concurrente y reintentos. Precio provisional común verificado por responsable, no aceptación de alerta ni concurrencia G2-12. Blob G2-15 bloqueado por permisos 403 al crear almacén privado.
 
 - G2-15 parcial: subida ficticia guardada, recuperación de fallo de extracción al reenviar archivo idéntico, mismo registro y una única línea y aviso; suma validada. Falta prueba de reenvío tras VALIDADO, duplicado de factura con distinta huella, acceso anónimo al original y recuperación/consistencia Blob.
+
+- G2-15 parcial: responsable confirma reenvío de PDF validado sin nuevo ticket; único registro en Atlas, vínculo explícito a compra cerrada y total no asignado hasta identificación. Pendiente acceso anónimo, recuperación de original y duplicado de factura con distinta huella.

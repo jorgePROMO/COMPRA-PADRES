@@ -153,7 +153,7 @@ async function findProducts(raw,seq){
 }
 function modal(title,...body){
   if(dialog.open)dialog.close();
-  dialog.replaceChildren(el("h2",{},title),...body);dialog.showModal();
+  dialog.replaceChildren(el("h2",{},title),...body.flat(Infinity).filter(child=>child!==null&&child!==undefined));dialog.showModal();
 }
 function field(name,value,id){
   const input=el("input",{id,type:"text",inputmode:"decimal",autocomplete:"off",value});

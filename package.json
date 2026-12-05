@@ -1,12 +1,12 @@
 {
   "name": "compra-padres",
-  "version": "0.8.4",
+  "version": "0.8.5",
   "private": true,
   "engines": {
     "node": "22.x"
   },
   "scripts": {
-    "test": "node tests/domain.test.cjs && node tests/ticket-parser.test.cjs && node tests/pdf-layout.test.cjs && node tests/finance.test.cjs && node tests/push-policy.test.cjs && node tests/ui-destinations.test.cjs && node tests/ui-compact-products.test.cjs && node tests/ui-product-actions.test.cjs && node tests/shopping-group.test.cjs",
+    "test": "node tests/domain.test.cjs && node tests/ticket-parser.test.cjs && node tests/pdf-layout.test.cjs && node tests/finance.test.cjs && node tests/push-policy.test.cjs && node tests/ui-destinations.test.cjs && node tests/ui-compact-products.test.cjs && node tests/ui-product-actions.test.cjs && node tests/shopping-group.test.cjs && node tests/ui-modal.test.cjs",
     "build": "node --check public/app.js && node --check public/sw.js && node --check api/compra.js && node --check lib/shopping.cjs && node --check lib/catalog.cjs && node --check lib/ticket-parser.cjs && node --check lib/pdf-text.cjs && node --check lib/tickets.cjs && node --check api/ticket.js && node --check lib/finance.cjs && node --check lib/push.cjs && node --check lib/push-policy.cjs && node --check api/push.js && node --check lib/auth.cjs && node --check lib/db.cjs && node --check lib/domain.cjs && node --check tests/pdf-integration.test.cjs && node --check public/intro.js && node scripts/build-branding.cjs",
     "test:pdf": "node tests/pdf-integration.test.cjs"
   },
