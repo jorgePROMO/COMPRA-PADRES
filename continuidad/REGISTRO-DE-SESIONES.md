@@ -298,3 +298,5 @@ Registro activo de avances. Historial técnico completo de v0.1–v0.41 conserva
 
 ## 2026-12-05 — Recogida conjunta y precio común
 - D-086: el responsable detectó en preview v0.8.2 que no existe recogida de ambos destinos y el precio provisional solo afecta a una línea. v0.8.3 incorpora Recoger todo con confirmación, grupo por referencia/modalidad, validación de versión de compra y líneas, una transacción idempotente; precio común para referencia y bases comparables en compra activa (unidad separada de kg/piezas), incluye carro y nuevas líneas, restauración común. Mantener suma de etiquetas de paquetes variables separada por destino; no cambiar catálogo/histórico ni trasladar tarifa a siguiente compra. Precios antiguos divergentes se corrigen al volver a guardar, no migración silenciosa. Tests dominio y DOM añadidos, CI/preview pendientes. Sin datos reales ni cambios de permisos.
+
+- Añadida prueba de backend con MongoDB simulado para precio compartido y recogida conjunta; no acredita transacción real Atlas.
