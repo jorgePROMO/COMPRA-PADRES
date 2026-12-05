@@ -47,3 +47,5 @@ Conservar los 191 casos funcionales del doc 09. G2 requiere aprobar ruta real de
 ## Evidencia integrada 2026-12-05
 - G2-07 parcial: recogida de una de dos unidades y devolución verificadas por responsable en dos sesiones reales del preview; retirada posterior y registro de cuatro operaciones alternadas verificados en Atlas. No acredita concurrencia G2-03, reintentos G2-04/05/09, ni todos los destinos y modalidades.
 - G2-01/14 parciales: autorización real y escritura desde navegador de ordenador y PWA iPhone, rechazo 401 sin sesión comprobado anteriormente. Pendientes revocación HTTP, reuso de código, origen inválido, mínimo privilegio final y demás controles.
+
+- G2-10 parcial: cierre real secuencial y conservación de pendientes en una nueva compra, detalle e importes contrastados en Atlas; falta cierre HTTP concurrente y reintentos. Precio provisional común verificado por responsable, no aceptación de alerta ni concurrencia G2-12. Blob G2-15 bloqueado por permisos 403 al crear almacén privado.
