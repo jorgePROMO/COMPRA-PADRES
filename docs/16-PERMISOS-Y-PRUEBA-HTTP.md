@@ -45,3 +45,5 @@ Cierre real desde PC con rol mínimo y creación de nueva compra confirmados. In
 Recepción física de la notificación de cierre confirmada con nuevo rol, tras desbloquear iPhone. Siguiente control: subida y conciliación de ticket ficticio correspondiente a compra de 0,95.
 
 Subida y lectura real del ticket ficticio 05 confirmadas con rol mínimo, incluyendo identificación y huella. Pendiente vinculación/conciliación.
+
+Flujo de vinculación y conciliación de unidad fija del ticket 05 verificado en entorno remoto con rol mínimo. Quedan concurrencia remota y resto de G2.
