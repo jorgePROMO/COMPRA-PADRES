@@ -37,3 +37,5 @@ Resultado: CI 47537382586, 54/54 correctos. Crear un rol de ensayo nuevo, no edi
 Asignación verificada el 2026-12-05 mediante Atlas API y capturas del responsable. Usuario de Vercel con único rol mínimo y ámbito Cluster0. Auditoría temporal de permisos efectivos preparada, no altera documentos; no sustituye pruebas funcionales.
 
 Auditoría real desde PWA confirmada: 39/39 sondas, identidad correcta, privilegios exactos sí. No se requiere modificar roles; probar escrituras de negocio y conservar rol anterior sin asignar a Vercel como contingencia durante G2.
+
+Prueba de escrituras remotas positiva bajo rol mínimo: cuatro operaciones de negocio persistidas, catálogo y precios correctos, cantidades y destinos conservados. Cierre, subida y push aún pendientes tras cambio de rol.

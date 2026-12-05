@@ -106,3 +106,5 @@ Conservar los 191 casos funcionales del doc 09. G2 requiere aprobar ruta real de
 - G2-01: 39/39 sondas de auditoría bajo rol local; preview v0.8.11 desplegada. Pendiente informe remoto autenticado.
 
 - G2-01: auditoría real v0.8.11 desde PWA: 39/39, identidad correcta y privilegios exactos confirmados por connectionStatus. Pendiente rechazo credencial remota inválida y flujos funcionales de escritura tras cambio de rol.
+
+- G2-01/07/12: cuatro operaciones funcionales reales bajo rol mínimo confirmadas por capturas y Atlas; aceptación de precio, alta de producto, incremento y recogida parcial. Pendientes cierre, subida y push bajo rol mínimo y concurrencia remota.
