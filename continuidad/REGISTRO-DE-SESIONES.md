@@ -318,3 +318,6 @@ Registro activo de avances. Historial técnico completo de v0.1–v0.41 conserva
 
 ## 2026-12-05 — Alta de catálogo verificada
 - CI 47517983733 éxito y preview dpl_13s42kbwfXcBc36HifiLXeXMP2fs READY. Atlas confirma aviso de alta ACEPTADO, una referencia activa LECHE con literal LECHE FICTICIA y tarifa 1,20 por unidad, alias normalizado leche y línea de ticket identificada. Detalle cerrado sigue sin producto_conciliado_id, compra sin asignar 1,20, pendiente ABUELA aún libre. No consta confirmación explícita de equivalencia de compra; indicar al responsable volver a abrir detalle de ticket y confirmar mismo producto. No se modifican datos ni permisos.
+
+## 2026-12-05 — Conciliación y aprendizaje del catálogo
+- Responsable aporta captura de conciliación completa. Atlas confirma compra y ticket CONCILIADA, total 1,20, CASA real 1,20, ABUELA 0,00, no asignado 0,00, detalle con producto_conciliado_id y estimación congelada intacta. Alias leche validado, línea pendiente ABUELA promovida a la referencia canónica activa de 1,20/unidad, sin provisional. Preparado segundo PDF ficticio de una unidad del mismo literal, fecha posterior y factura distinta, precio 1,50; probar aviso y cambio de referencia sin vincular segundo ticket. No se modificaron datos ni permisos. Evidencia de caso simple; no acredita conciliación compleja ni concurrencia.
