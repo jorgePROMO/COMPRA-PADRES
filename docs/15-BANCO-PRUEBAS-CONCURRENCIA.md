@@ -87,3 +87,6 @@ Conservar los 191 casos funcionales del doc 09. G2 requiere aprobar ruta real de
 
 - G2-16: CI 47534152273, 35 documentos restaurados en 13 colecciones con 47 comprobaciones correctas; falta copia de originales y estrategia real.
 - G2-15: nuevo banco con MongoDB/PDF reales y Blob simulado para pérdida de respuesta, deduplicación y recuperación; pendiente ejecución.
+
+- G2-15: CI 47534705155, 15/15 fallos y recuperación con Blob simulado, lector y transacciones reales. Pendiente acceso directo anónimo y respaldo real.
+- G2-12: ensayo concurrente sobre manejador real con MongoDB local añadido, pendiente CI.

@@ -3,7 +3,8 @@
 // Runs after the full backup test on a disposable local replica. No external credentials.
 const assert=require("node:assert/strict");
 const {MongoClient,Int32}=require("mongodb");
-const {randomBytes,createHash}=require("node:crypto");
+const {randomBytes,createHash,randomUUID}=require("node:crypto");
+const S=require("../lib/shopping.cjs");
 const T=require("../lib/tickets.cjs");
 const {pdf}=require("./fixtures/pdf.cjs");
 if(process.env.GITHUB_ACTIONS!=="true"||process.env.CP_LOCAL_G2!=="true")throw Error("CI only");
@@ -74,6 +75,39 @@ async function main(){
   check("restored original matches bytes",Buffer.compare(await T.readOriginal(db,id,load),bytes)===0);
   check("no duplicate alerts after retries",await count("avisos",{ticket_id:id})===2);
   console.log("G2 storage failure/recovery checks passed:",n);
+  const storageChecks=n;
+  // The earlier backup fixture includes a validated observation and pending price alert.
+  const second=randomBytes(32).toString("base64url"),reqB={headers:{cookie:"__Host-cp_session="+second}};
+  await db.collection("dispositivos").insertOne({dispositivo_id:"ci_price",estado:"ACTIVO",creado_en:new Date(),version:new Int32(1),preferencias_push:prefs,sesion_hash:hash(second)});
+  const historic=await db.collection("detalle_compras").find({}).sort({_id:1}).toArray();
+  const old=await db.collection("compras").find({estado:"CERRADA"}).sort({_id:1}).toArray();
+  const open=await db.collection("compras").findOne({estado:"ABIERTA"});
+  const purchaseId=open.compra_id;
+  const op=(action,fields)=>({action,operationId:randomUUID(),purchaseId,...fields});
+  const mutate=(actor,body)=>S.mutate(client,db,actor,body);
+  const snapshot=async()=>{const session=client.startSession();try{return await session.withTransaction(()=>S.snapshot(db,session),{readConcern:{level:"snapshot"}});}finally{await session.endSession();}};
+  const add=quantity=>op("add",{productId:"backup-p",destination:"CASA",mode:"UD",quantity:String(quantity)});
+  await mutate(req,add(2));
+  let view=await snapshot(),line=view.lines.find(l=>l.productId==="backup-p");
+  check("price fixture starts at catalog 1.20",line.pending==="2.000"&&line.pendingCents===240);
+  await mutate(req,op("price",{lineId:line.id,version:line.version,purchaseVersion:view.version,price:"1.30"}));
+  view=await snapshot();line=view.lines.find(l=>l.productId==="backup-p");
+  check("provisional 1.30 established before concurrent operations",line.provisional==="1.300000"&&line.pendingCents===260);
+  const accept=op("acceptPriceOnly",{alertId:"backup-a",alertVersion:1}),increment=add(3);
+  const results=await Promise.all([mutate(req,accept),mutate(reqB,increment)]);
+  check("concurrent price acceptance and increment both commit",results.every(x=>x.ok&&!x.replayed));
+  const after=await snapshot(),updated=after.lines.find(l=>l.productId==="backup-p");
+  check("five units conserved with accepted reference and provisional intact",updated.pending==="5.000"&&updated.reference==="1.500000"&&updated.provisional==="1.300000"&&updated.pendingCents===650);
+  check("both concurrent operations increment version once",after.version===view.version+2);
+  check("catalog price and alert committed",Number((await db.collection("productos").findOne({producto_id:"backup-p"})).precio_actual.toString())===1.5&&(await db.collection("avisos").findOne({aviso_id:"backup-a"})).estado==="ACEPTADO");
+  check("replayed price acceptance is idempotent",(await mutate(req,accept)).replayed===true);
+  await assert.rejects(mutate(reqB,op("acceptPriceOnly",{alertId:"backup-a",alertVersion:1})),err=>err.status===409);
+  check("obsolete acceptance leaves version unchanged",(await snapshot()).version===after.version);
+  await mutate(req,op("price",{lineId:updated.id,version:updated.version,purchaseVersion:after.version,price:null}));
+  const restored=(await snapshot()).lines.find(l=>l.productId==="backup-p");
+  check("removing provisional uses accepted reference for all five units",restored.provisional===null&&restored.pendingCents===750);
+  check("historical detail and closed purchase unchanged",JSON.stringify(historic)===JSON.stringify(await db.collection("detalle_compras").find({}).sort({_id:1}).toArray())&&JSON.stringify(old)===JSON.stringify(await db.collection("compras").find({estado:"CERRADA"}).sort({_id:1}).toArray()));
+  console.log("G2 concurrent price and provisional checks passed:",n-storageChecks);
  }finally{await client.close();}
 }
 main().catch(e=>{console.error("G2 STORAGE FAIL:",e.message);process.exitCode=1;});
