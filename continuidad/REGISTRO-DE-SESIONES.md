@@ -278,3 +278,6 @@ Registro activo de avances. Historial técnico completo de v0.1–v0.41 conserva
 
 ## 2026-12-05 — Primera prueba iPhone y corrección selector destino
 - Capturas del responsable acreditan acceso a lista y lectura, con defecto de renderizado de selector. Corregido array no expandido en replaceChildren; estado accesible aria-pressed, cache v4 y prueba DOM con jsdom fijado para prevenir regresión. v0.8.1; CI/preview y nueva comprobación móvil pendientes. No datos reales ni cambios en permisos.
+
+## 2026-12-05 — Corrección de selector desplegada
+- CI run 47499976455, job 145611561906, commit 93b3db8fec1d3ca3d16ccbea0b845c0277550c4f: éxito incluidas pruebas DOM de ambos botones, selección y destino en diálogo de alta libre. Preview pruebas-vercel dpl_21rK7qEL8d7qSRuoTZw2a3kuNBS5 READY del mismo commit; HTTP 200 app.js corregido y sw.js cache v4, API state 401 sin sesión. Pendiente recarga y prueba física de escritura, segunda sesión, PWA, Blob y push. No datos reales ni cambios en permisos.

@@ -9,7 +9,7 @@ Todos los aprobados en doc 13: lista única sincronizada, CASA/ABUELA, cantidade
 MongoDB Atlas Free (M0), Vercel y almacenamiento privado separado (Blob privado candidato). Sin Supabase ni suscripciones nuevas. Atlas: `Cluster0` (Free M0, AWS París) accesible desde el conector. Antes de las pruebas solo se mostraban `admin` y `local`; inventario previo del conector: seis bases ficticias (cinco ensayos superados y una parcial), más una restauración ficticia confirmada por el responsable, además de admin/local; ninguna base de producción. Pendientes esquema completo (incluidas colecciones técnicas), usuario de ejecución, conexión desde Vercel y G2. Esquema propuesto doc 14; G2 doc 15. No hay base operativa ni ingesta real. Originales intactos. Se conserva respaldo de v0.41 en rama `archivo-arquitectura-anterior-v0.41`, no usar sus instrucciones en nuevas sesiones.
 
 ## Próximo paso concreto
-Corregido defecto de selector CASA/ABUELA en v0.8.1; verificar CI y preview, recargar iPhone conservando la sesión y comprobar botones y alta de producto ficticio. La captura del responsable acredita pantalla de lista sincronizada, no instalación PWA ni sincronización entre dos móviles.
+Selector CASA/ABUELA v0.8.1 corregido, CI superado y preview READY verificado; recargar iPhone conservando sesión y comprobar botones y alta de producto ficticio. La captura del responsable acredita pantalla de lista sincronizada, no instalación PWA ni sincronización entre dos móviles.
 
 D-084 identidad visual v0.8.0 verificada en CI y preview. Próximo paso: abrir preview estable en iPhone, comprobar bienvenida, instalar PWA y canjear autorización de prueba; comprobar sesión persistente y escrituras sincronizadas desde dos dispositivos. Después PDF/Blob privado, avisos y push. No activar originales ni producción antes de G2. Evitar rondas manuales y concentrar trabajo en bloques completos.
 
@@ -124,3 +124,6 @@ CI run 47497623074, job 145604195875, commit a782e0e911b52046af0c79973fa0426250e
 
 ## Primera prueba móvil y corrección de interfaz (2026-12-05)
 Capturas del responsable: lista autorizada visible, presupuesto cero, indicador de sincronización, navegación y pestañas. Selector destino mostraba literalmente [object HTMLButtonElement] por pasar un array sin expandir a replaceChildren. v0.8.1 corrige expansión, aria-pressed y cache shell v4; añade prueba DOM reproducible de botones, cambio de destino y apertura de alta libre con destino correcto. Prueba CI y preview pendientes en este commit; no modificar datos ni habilitar ingesta. No se acredita instalación en pantalla de inicio, bienvenida visual ni dos sesiones.
+
+## Corrección de selector verificada (2026-12-05)
+CI run 47499976455, job 145611561906, commit 93b3db8fec1d3ca3d16ccbea0b845c0277550c4f: éxito incluidas pruebas DOM de ambos botones, selección y destino en diálogo de alta libre. Preview pruebas-vercel dpl_21rK7qEL8d7qSRuoTZw2a3kuNBS5 READY del mismo commit; HTTP 200 app.js corregido y sw.js cache v4, API state 401 sin sesión. Pendiente recarga y prueba física de escritura, segunda sesión, PWA, Blob y push. No datos reales ni cambios en permisos.
