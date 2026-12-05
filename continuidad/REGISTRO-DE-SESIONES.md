@@ -284,3 +284,5 @@ Registro activo de avances. Historial técnico completo de v0.1–v0.41 conserva
 
 ## 2026-12-05 — Lista compacta y retirada explícita
 - Responsable confirma retirada de pendientes y plegado por defecto (D-085). v0.8.2 implementa acordeones, resumen, confirmación por destino, cache v5 y prueba DOM de refresco/retirada/aislamiento. CI y preview pendientes. No se modifican datos ni permisos.
+
+- Primer CI falló por alcance del eval del test DOM; corregido usando evento online, pendiente nueva ejecución.

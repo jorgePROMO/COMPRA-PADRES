@@ -132,3 +132,5 @@ CI run 47499976455, job 145611561906, commit 93b3db8fec1d3ca3d16ccbea0b845c02775
 
 ## Lista compacta y retirada de pendientes (2026-12-05)
 D-085: productos plegados por defecto en ambas vistas, resumen por destino y cantidades, + independiente y controles al desplegar; conservar expansión durante refrescos y reiniciar al cambiar compra. Acción Quitar por destino con confirmación de toda cantidad pendiente, reutiliza reduce con versión y operación idempotente; no altera carro, otro destino ni catálogo. Reducción parcial sigue disponible en diálogo. Prueba DOM añadida, CI y preview pendientes en este commit. Sin cambios en datos reales ni permisos.
+
+Primer CI 47504661626 falló en el test nuevo al invocar refresh desde otro eval estricto de jsdom (ReferenceError); corregida prueba para disparar evento online real y esperar actualización DOM. Código de aplicación sin cambios; pendiente reejecución.

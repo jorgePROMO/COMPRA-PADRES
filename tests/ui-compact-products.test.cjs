@@ -31,7 +31,7 @@ const wait=async predicate=>{for(let i=0;i<100;i++){if(predicate())return;await 
     assert.equal(toggle().getAttribute("aria-expanded"),"false");assert.equal(details().hidden,true);
     assert.match(toggle().textContent,/CASA.*2 ud\..*ABUELA.*1 ud\./);
     toggle().click();assert.equal(details().hidden,false);
-    await w.eval("refresh()");assert.equal(details().hidden,false);
+    const previous=details();w.dispatchEvent(new w.Event("online"));await wait(()=>details()!==previous);assert.equal(details().hidden,false);
     toggle().click();assert.equal(details().hidden,true);
     toggle().click();remove().click();assert.match(d.querySelector("#dialog").textContent,/Leche · CASA · 2 ud/);
     d.querySelector("#dialog footer button").click();assert.equal(writes.length,0);
