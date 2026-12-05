@@ -69,3 +69,5 @@ Conservar los 191 casos funcionales del doc 09. G2 requiere aprobar ruta real de
 - Evidencia adicional: exclusión de ALTA_PRODUCTO para PWA con categoría desactivada, sin eliminar el aviso interno, mientras CAMBIO_PRECIO del mismo ticket consta ENVIADO. Pendiente confirmar recepción física del nuevo aviso y navegación.
 
 - Preferencias restauradas y avisos internos confirmados; navegación pendiente. Prueba manual de recordatorio limitada a Preview ficticio, no acredita automatización diaria.
+
+- Evidencia adicional: TICKET_PENDIENTE manual de ensayo recibido al primer intento y navegación a SUBIR TICKET confirmada; las cuatro categorías cuentan con recepción física. No acredita cron diario ni navegación del resto de categorías.
