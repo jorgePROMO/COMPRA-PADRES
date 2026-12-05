@@ -27,4 +27,9 @@ test("over transfer denied",()=>assert.throws(()=>D.transferCounts({pending:1000
 test("package actual sum prevails",()=>assert.equal(D.packageCartCents(2000,"EUR_PAQUETE_ESTIMADO",745,650),745));
 test("provisional sum not used with other base",()=>assert.equal(D.packageCartCents(2000,"EUR_UD",745,650),650));
 test("empty cart has zero total",()=>assert.equal(D.packageCartCents(0,"EUR_PAQUETE_ESTIMADO",745,650),0));
+const row=(id,dest,p,c,v=1)=>({linea_id:id,destino:dest,modalidad:"UD",version:v,cantidad_pendiente:p,cantidad_recogida:c,cantidad_descartada:0});
+test("collect whole group preserves destinations and prior cart",()=>{const lines=[row("c","CASA",2,1),row("a","ABUELA",1,0)];const plan=D.groupPickup(lines,[{lineId:"c",version:1},{lineId:"a",version:1}]);assert.deepEqual(plan.map(x=>[x.line.destino,x.next]),[["CASA",{pending:0,cart:3000,discarded:0}],["ABUELA",{pending:0,cart:1000,discarded:0}]]);});
+test("collect whole group rejects stale line",()=>assert.throws(()=>D.groupPickup([row("c","CASA",2,0,2)],[{lineId:"c",version:1}]),e=>e.status===409));
+test("collect whole group rejects omitted destination",()=>assert.throws(()=>D.groupPickup([row("c","CASA",2,0),row("a","ABUELA",1,0)],[{lineId:"c",version:1}]),e=>e.status===409));
+test("unit and weight price families stay separate",()=>{assert.deepEqual(D.priceModes("UD"),["UD"]);assert.deepEqual(D.priceModes("KG"),["KG","PIEZAS_ESTIMADAS"]);assert.equal(D.priceBaseCompatible("EUR_UD","KG"),false);assert.equal(D.priceBaseCompatible("EUR_KG","PIEZAS_ESTIMADAS"),true);});
 console.log(n+" domain checks passed");

@@ -125,3 +125,5 @@ Aprobación expresa del responsable: «Autorizo la opción A. Mantén el coste d
 | D-084 | APROBADA | 2026-12-05: usar «Pareja sonriente con lista de compras.webp» como icono móvil, favicon e imagen de bienvenida breve (1 s visible y 0,5 s de fundido). Mantener arte original, generar tamaños y optimizar, omitir animación si carga lenta. |
 
 | D-085 | APROBADA | 2026-12-05: productos plegados por defecto con resumen de cantidades por destino y controles al desplegar. Permitir quitar producto de pendientes. Implementación: retirada por destino con confirmación, sin alterar carro ni otro destino; se mantiene reducción parcial. |
+
+| D-086 | APROBADA | 2026-12-05: recoger todas las cantidades pendientes del mismo producto de ambos destinos de una vez; un precio provisional común por referencia y base comparable en la compra activa, sin cambiar catálogo/histórico. Conservar recogida individual y suma específica de etiquetas de paquetes variables. |

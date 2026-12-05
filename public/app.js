@@ -121,7 +121,7 @@ function paintShop(){
     const summary=el("span",{class:"product-summary"},rows.map(l=>el("span",{class:"destination-summary"},el("span",{class:"tag"+(l.destination==="ABUELA"?" ab":"")},l.destination),el("span",{},quantity(l[currentView],l.mode)))));
     const amounts=rows.map(l=>l[currentView+"Cents"]);
     const total=amounts.some(n=>n===null)?"Precio pendiente":cash(amounts.reduce((sum,n)=>sum+n,0));
-    const details=el("div",{id:detailId,class:"group-details"},rows.map(l=>{
+    const details=el("div",{id:detailId,class:"group-details"},el("div",{class:"group-actions"},currentView==="pending"&&rows.length>1?act("Recoger todo",()=>pickAllDialog(rows),"primary"):null,act("Precio del producto",()=>priceDialog(first),"outline")),rows.map(l=>{
       const action=act(currentView==="pending"?"Recoger":"Editar",()=>lineDialog(l,currentView),"smallbutton");
       const remove=currentView==="pending"?act("Quitar",()=>removePending(l),"danger smallbutton"):null;
       if(remove)remove.setAttribute("aria-label","Quitar "+l.name+" de "+l.destination);
@@ -180,6 +180,21 @@ function addDialog(p){
   mode.addEventListener("change",()=>q.input.value=mode.value==="KG"?"0,1":"1");
   modal("Añadir "+p.name,msg("Destino: "+destination),el("label",{for:"add-mode"},"Tipo de cantidad"),mode,...q.nodes,el("label",{for:"add-where"},"¿Dónde lo añadimos?"),where,msg("Directamente al carro añade unidades nuevas; no recoge las que ya estaban pendientes."),footer("Añadir",()=>mutate({action:"add",purchaseId,productId:p.id,name:p.id?undefined:p.name,destination,mode:mode.value,where:where.value,quantity:q.input.value.trim()})));
 }
+function pickAllDialog(rows){
+  if(blocked())return;
+  const purchaseId=state.purchaseId,purchaseVersion=state.version;
+  modal("Recoger todo · "+rows[0].name,...rows.map(l=>msg(l.destination+" · "+quantity(l.pending,l.mode))),msg("Se recogerán todas las cantidades pendientes de este producto, respetando cada destino."),footer("Confirmar recogida",()=>mutate({action:"pickAll",purchaseId,purchaseVersion,lineId:rows[0].id,lines:rows.map(l=>({lineId:l.id,version:l.version}))})));
+}
+function priceDialog(l){
+  if(blocked())return;
+  const purchaseId=state.purchaseId,purchaseVersion=state.version;
+  const peers=state.lines.filter(x=>x.referenceId===l.referenceId&&(l.mode==="UD"?x.mode==="UD":x.mode!=="UD"));
+  const prices=[...new Set(peers.map(x=>x.provisional).filter(x=>x!==null))];
+  const base=l.base==="DESCONOCIDA"?(l.mode==="UD"?"€/ud.":"€/kg"):baseLabel[l.base];
+  const price=field("Precio provisional ("+base+")",prices.length===1?String(Number(prices[0])).replace(".",","):"","shared-price");
+  const payload={action:"price",purchaseId,purchaseVersion,lineId:l.id,version:l.version};
+  modal("Precio de "+l.name,msg("El precio se aplica a CASA y ABUELA, tanto a pendientes como al carro de esta compra. No cambia el catálogo ni los históricos."),...price.nodes,prices.length>1?msg("Hay precios distintos: introduce el precio común."):null,footer("Guardar precio",()=>mutate({...payload,price:price.input.value.trim()})),act("Restaurar referencia",()=>mutate({...payload,price:null}),"outline wide mt"));
+}
 function removePending(l){
   if(blocked())return;
   const purchaseId=state.purchaseId;
@@ -187,14 +202,14 @@ function removePending(l){
 }
 function lineDialog(l,from){
   if(blocked())return;
-  const purchaseId=state.purchaseId,common={purchaseId,lineId:l.id,version:l.version};
+  const purchaseId=state.purchaseId,common={purchaseId,lineId:l.id,version:l.version},purchaseVersion=state.version;
   const q=quantityField(from==="pending"?"Cantidad que vas a recoger":"Cantidad que quieres retirar o cambiar de destino",decimal.format(Number(l[from])),"line-qty",()=>l.mode==="KG"?0.1:1);
   const other=l.destination==="CASA"?"ABUELA":"CASA";
   const target=state.lines.find(x=>x.referenceId===l.referenceId&&x.mode===l.mode&&x.destination===other);
   const packageTotal=field("Importe total de estos paquetes (€)",l.cartTotal===null?"":String(Number(l.cartTotal)).replace(".",","),"package-total");
   const reason=choices("difference",[["keep",from==="pending"?"Mantener el resto pendiente":"Devolver a pendientes"],["discard",from==="pending"?"No comprar el resto":"No comprar estas unidades"]]);
   const price=field("Precio provisional ("+(l.base==="DESCONOCIDA"?(l.mode==="KG"?"€/kg":l.mode==="PIEZAS_ESTIMADAS"?"€/kg":"€/ud."):baseLabel[l.base])+")",l.provisional===null?"":String(Number(l.provisional)).replace(".",","),"line-price");
-  modal(l.name,msg(l.destination+" · "+quantity(l[from],l.mode)),...q.nodes,el("label",{for:"difference"},from==="pending"?"Si recoges menos…":"¿Qué hacemos con lo retirado?"),reason,act(from==="pending"?"Confirmar recogida":"Confirmar retirada",()=>mutate({...common,action:from==="pending"?"pick":"return",quantity:q.input.value.trim(),discard:reason.value==="discard"}),"primary wide mt"),from==="pending"?act("Quitar cantidad de pendientes",()=>mutate({...common,action:"reduce",quantity:q.input.value.trim(),discard:true}),"outline wide mt"):null,act("Cambiar destino a "+other,()=>mutate({...common,action:"transfer",destination:other,where:from,targetVersion:target?.version??null,quantity:q.input.value.trim()}),"outline wide mt"),from==="cart"?act("Añadir extras al carro",()=>mutate({...common,action:"extra",quantity:q.input.value.trim()}),"outline wide mt"):null,l.cartTotal!==null?el("div",{class:"notice"},"Si cambias las cantidades del carro, se restablecerá el importe total provisional."):null,el("hr"),...price.nodes,msg("Solo afecta a esta compra, no al catálogo."),el("div",{class:"row mt wrap"},act("Guardar precio",()=>mutate({...common,action:"price",price:price.input.value.trim()})),act("Restaurar referencia",()=>mutate({...common,action:"price",price:null}),"outline")),from==="cart"&&l.base==="EUR_PAQUETE_ESTIMADO"?el("div",{class:"mt"},...packageTotal.nodes,msg("Suma los importes de las etiquetas si cada paquete tiene un precio distinto."),act("Guardar importe total",()=>mutate({...common,action:"cartTotal",total:packageTotal.input.value.trim()}),"primary wide mt"),act("Volver a la estimación",()=>mutate({...common,action:"cartTotal",total:null}),"outline wide mt")):null,button("Cerrar",()=>dialog.close(),"outline wide mt"));
+  modal(l.name,msg(l.destination+" · "+quantity(l[from],l.mode)),...q.nodes,el("label",{for:"difference"},from==="pending"?"Si recoges menos…":"¿Qué hacemos con lo retirado?"),reason,act(from==="pending"?"Confirmar recogida":"Confirmar retirada",()=>mutate({...common,action:from==="pending"?"pick":"return",quantity:q.input.value.trim(),discard:reason.value==="discard"}),"primary wide mt"),from==="pending"?act("Quitar cantidad de pendientes",()=>mutate({...common,action:"reduce",quantity:q.input.value.trim(),discard:true}),"outline wide mt"):null,act("Cambiar destino a "+other,()=>mutate({...common,action:"transfer",destination:other,where:from,targetVersion:target?.version??null,quantity:q.input.value.trim()}),"outline wide mt"),from==="cart"?act("Añadir extras al carro",()=>mutate({...common,action:"extra",quantity:q.input.value.trim()}),"outline wide mt"):null,l.cartTotal!==null?el("div",{class:"notice"},"Si cambias las cantidades del carro, se restablecerá el importe total provisional."):null,el("hr"),...price.nodes,msg("Se aplica a CASA y ABUELA en esta compra, no al catálogo."),el("div",{class:"row mt wrap"},act("Guardar precio",()=>mutate({...common,action:"price",purchaseVersion,price:price.input.value.trim()})),act("Restaurar referencia",()=>mutate({...common,action:"price",purchaseVersion,price:null}),"outline")),from==="cart"&&l.base==="EUR_PAQUETE_ESTIMADO"?el("div",{class:"mt"},...packageTotal.nodes,msg("Suma los importes de las etiquetas si cada paquete tiene un precio distinto."),act("Guardar importe total",()=>mutate({...common,action:"cartTotal",total:packageTotal.input.value.trim()}),"primary wide mt"),act("Volver a la estimación",()=>mutate({...common,action:"cartTotal",total:null}),"outline wide mt")):null,button("Cerrar",()=>dialog.close(),"outline wide mt"));
 }
 function closePurchase(){
   if(blocked())return;const purchaseId=state.purchaseId,version=state.version;
