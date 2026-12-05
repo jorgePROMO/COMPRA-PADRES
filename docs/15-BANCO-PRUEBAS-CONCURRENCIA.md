@@ -65,3 +65,5 @@ Conservar los 191 casos funcionales del doc 09. G2 requiere aprobar ruta real de
 - Evidencia adicional: notificación COMPRA_FINALIZADA recibida físicamente tras tercer intento, confirmada ENVIADO en Atlas; corrección de cabecera Topic/urgencia efectiva. No acredita otras categorías, exclusión, preferencias negativas, recordatorios programados ni reintentos autónomos.
 
 - Evidencia adicional: CAMBIO_PRECIO y ALTA_PRODUCTO enviados al primer intento y visibles en pantalla bloqueada de iPhone. No prueba negativa de preferencias ni recordatorio programado; quedan pendientes.
+
+- Evidencia adicional: exclusión de ALTA_PRODUCTO para PWA con categoría desactivada, sin eliminar el aviso interno, mientras CAMBIO_PRECIO del mismo ticket consta ENVIADO. Pendiente confirmar recepción física del nuevo aviso y navegación.
