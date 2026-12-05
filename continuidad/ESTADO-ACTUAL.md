@@ -9,6 +9,8 @@ Todos los aprobados en doc 13: lista única sincronizada, CASA/ABUELA, cantidade
 MongoDB Atlas Free (M0), Vercel y almacenamiento privado separado (Blob privado candidato). Sin Supabase ni suscripciones nuevas. Atlas: `Cluster0` (Free M0, AWS París) accesible desde el conector. Antes de las pruebas solo se mostraban `admin` y `local`; inventario previo del conector: seis bases ficticias (cinco ensayos superados y una parcial), más una restauración ficticia confirmada por el responsable, además de admin/local; ninguna base de producción. Pendientes esquema completo (incluidas colecciones técnicas), usuario de ejecución, conexión desde Vercel y G2. Esquema propuesto doc 14; G2 doc 15. No hay base operativa ni ingesta real. Originales intactos. Se conserva respaldo de v0.41 en rama `archivo-arquitectura-anterior-v0.41`, no usar sus instrucciones en nuevas sesiones.
 
 ## Próximo paso concreto
+v0.8.2: acordeón de productos y retirada directa de pendientes por destino, aprobados por responsable; verificar CI y preview, probar retirada real y transición al carro. Captura móvil v0.8.1 muestra selector correcto y producto de prueba en ambos destinos; no acredita sincronización entre dos sesiones.
+
 Selector CASA/ABUELA v0.8.1 corregido, CI superado y preview READY verificado; recargar iPhone conservando sesión y comprobar botones y alta de producto ficticio. La captura del responsable acredita pantalla de lista sincronizada, no instalación PWA ni sincronización entre dos móviles.
 
 D-084 identidad visual v0.8.0 verificada en CI y preview. Próximo paso: abrir preview estable en iPhone, comprobar bienvenida, instalar PWA y canjear autorización de prueba; comprobar sesión persistente y escrituras sincronizadas desde dos dispositivos. Después PDF/Blob privado, avisos y push. No activar originales ni producción antes de G2. Evitar rondas manuales y concentrar trabajo en bloques completos.
@@ -127,3 +129,6 @@ Capturas del responsable: lista autorizada visible, presupuesto cero, indicador 
 
 ## Corrección de selector verificada (2026-12-05)
 CI run 47499976455, job 145611561906, commit 93b3db8fec1d3ca3d16ccbea0b845c0277550c4f: éxito incluidas pruebas DOM de ambos botones, selección y destino en diálogo de alta libre. Preview pruebas-vercel dpl_21rK7qEL8d7qSRuoTZw2a3kuNBS5 READY del mismo commit; HTTP 200 app.js corregido y sw.js cache v4, API state 401 sin sesión. Pendiente recarga y prueba física de escritura, segunda sesión, PWA, Blob y push. No datos reales ni cambios en permisos.
+
+## Lista compacta y retirada de pendientes (2026-12-05)
+D-085: productos plegados por defecto en ambas vistas, resumen por destino y cantidades, + independiente y controles al desplegar; conservar expansión durante refrescos y reiniciar al cambiar compra. Acción Quitar por destino con confirmación de toda cantidad pendiente, reutiliza reduce con versión y operación idempotente; no altera carro, otro destino ni catálogo. Reducción parcial sigue disponible en diálogo. Prueba DOM añadida, CI y preview pendientes en este commit. Sin cambios en datos reales ni permisos.

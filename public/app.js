@@ -2,6 +2,8 @@
 const $=id=>document.getElementById(id);
 const main=$("main"),dialog=$("dialog");
 let state=null,page="shop",view="pending",dest="CASA",busy=false,stale=true,pendingOperation=null,refreshId=0,searchId=0,searchTimer,toastTimer,authorized=false;
+const expandedProducts=new Set();
+let expansionPurchase=null;
 const euro=new Intl.NumberFormat("es-ES",{style:"currency",currency:"EUR"});
 const decimal=new Intl.NumberFormat("es-ES",{maximumFractionDigits:3,useGrouping:false});
 const cash=n=>n===null?"Precio pendiente":euro.format(n/100);
@@ -49,7 +51,7 @@ async function api(route,body,params={}){
 }
 function errorText(e){return e instanceof ApiError?e.message:"Sin conexión con la aplicación";}
 function unauthorized(){
-  refreshId++;searchId++;state=null;authorized=false;stale=true;pendingOperation=null;busy=false;
+  expandedProducts.clear();expansionPurchase=null;refreshId++;searchId++;state=null;authorized=false;stale=true;pendingOperation=null;busy=false;
   $("nav").hidden=true;$("alerts").disabled=true;$("settings").disabled=true;$("alert-count").hidden=true;
   if(dialog.open)dialog.close();
   controls();enrollment();
@@ -101,6 +103,7 @@ function shop(){
 }
 function paintShop(){
   if(!state||!$("budget"))return;
+  if(expansionPurchase!==state.purchaseId){expandedProducts.clear();expansionPurchase=state.purchaseId;}
   const t=state.totals;
   const active=state.lines.filter(l=>Number(l.pending)>0||Number(l.cart)>0),completed=active.filter(l=>Number(l.pending)===0&&Number(l.cart)>0).length;
   $("budget").replaceChildren(panel(msg(t.unknown?"Presupuesto estimado parcial":"Presupuesto estimado"),el("div",{class:"amount"},cash(t.CASA+t.ABUELA)),el("div",{class:"summary"},["CASA","ABUELA"].map(d=>el("div",{class:"mini"},d,el("strong",{},cash(t[d]))))),el("div",{class:"row between muted"},el("span",{},"Pendiente: "+cash(t.pending)),el("span",{},"En el carro: "+cash(t.cart))),t.unknown?el("div",{class:"notice"},"Hay productos sin precio o peso conocido."):null,active.length?el("div",{class:"progress-text"},el("progress",{max:active.length,value:completed}),msg(completed+" de "+active.length+" líneas completas")):null));
@@ -112,10 +115,27 @@ function paintShop(){
     if(!groups.has(key))groups.set(key,[]);
     groups.get(key).push(l);
   }
-  const cards=[...groups.values()].sort((a,b)=>a[0].name.localeCompare(b[0].name,"es")).map(rows=>{
-    const first=rows[0];
+  const cards=[...groups.entries()].sort((a,b)=>a[1][0].name.localeCompare(b[1][0].name,"es")).map(([key,rows],i)=>{
+    const first=rows[0],currentView=view,groupKey=currentView+"|"+key;
+    const expanded=expandedProducts.has(groupKey),detailId="group-detail-"+i;
+    const summary=el("span",{class:"product-summary"},rows.map(l=>el("span",{class:"destination-summary"},el("span",{class:"tag"+(l.destination==="ABUELA"?" ab":"")},l.destination),el("span",{},quantity(l[currentView],l.mode)))));
+    const amounts=rows.map(l=>l[currentView+"Cents"]);
+    const total=amounts.some(n=>n===null)?"Precio pendiente":cash(amounts.reduce((sum,n)=>sum+n,0));
+    const details=el("div",{id:detailId,class:"group-details"},rows.map(l=>{
+      const action=act(currentView==="pending"?"Recoger":"Editar",()=>lineDialog(l,currentView),"smallbutton");
+      const remove=currentView==="pending"?act("Quitar",()=>removePending(l),"danger smallbutton"):null;
+      if(remove)remove.setAttribute("aria-label","Quitar "+l.name+" de "+l.destination);
+      return el("div",{class:"lineitem"},el("div",{class:"info"},el("div",{},el("span",{class:"tag"+(l.destination==="ABUELA"?" ab":"")},l.destination),el("span",{class:"qty"},quantity(l[currentView],l.mode))),msg(cash(l[currentView+"Cents"])+(l.provisional!==null||currentView==="cart"&&l.cartTotal!==null?" · provisional":l.base==="EUR_PAQUETE_ESTIMADO"?" · aproximado":""))),el("div",{class:"line-actions"},action,remove));
+    }));
+    details.hidden=!expanded;
+    const arrow=el("span",{class:"group-arrow","aria-hidden":"true"},expanded?"▴":"▾");
+    const toggle=el("button",{type:"button",class:"group-toggle","aria-expanded":String(expanded),"aria-controls":detailId,on:()=>{
+      const open=details.hidden;
+      if(open)expandedProducts.add(groupKey);else expandedProducts.delete(groupKey);
+      details.hidden=!open;toggle.setAttribute("aria-expanded",String(open));arrow.textContent=open?"▴":"▾";
+    }},el("span",{class:"group-description"},el("strong",{class:"group-name"},first.name),summary,el("span",{class:"group-price"},total)),arrow);
     const add=act("+",()=>addDialog({id:first.productId,name:first.name,modes:[first.mode]}),"iconbtn");add.setAttribute("aria-label","Añadir "+first.name+" a "+dest);
-    return el("article",{class:"group"},el("div",{class:"row"},el("h3",{},first.name),add),rows.map(l=>el("div",{class:"lineitem"},el("div",{class:"info"},el("div",{},el("span",{class:"tag"+(l.destination==="ABUELA"?" ab":"")},l.destination),el("span",{class:"qty"},quantity(l[view],l.mode))),el("p",{class:"muted"},cash(l[view+"Cents"])+(l.provisional!==null||view==="cart"&&l.cartTotal!==null?" · provisional":l.base==="EUR_PAQUETE_ESTIMADO"?" · aproximado":""))),act(view==="pending"?"Recoger":"Editar",()=>lineDialog(l,view),"smallbutton"))));
+    return el("article",{class:"group"},el("div",{class:"row group-header"},toggle,add),details);
   });
   $("lines").replaceChildren(...(cards.length?cards:[empty(view==="pending"?"No hay productos pendientes.":"Todavía no hay productos en el carro.")]));
   controls();
@@ -159,6 +179,11 @@ function addDialog(p){
   const where=choices("add-where",[["pending","A pendientes"],["cart","Directamente al carro"]],"pending");
   mode.addEventListener("change",()=>q.input.value=mode.value==="KG"?"0,1":"1");
   modal("Añadir "+p.name,msg("Destino: "+destination),el("label",{for:"add-mode"},"Tipo de cantidad"),mode,...q.nodes,el("label",{for:"add-where"},"¿Dónde lo añadimos?"),where,msg("Directamente al carro añade unidades nuevas; no recoge las que ya estaban pendientes."),footer("Añadir",()=>mutate({action:"add",purchaseId,productId:p.id,name:p.id?undefined:p.name,destination,mode:mode.value,where:where.value,quantity:q.input.value.trim()})));
+}
+function removePending(l){
+  if(blocked())return;
+  const purchaseId=state.purchaseId;
+  modal("Quitar de pendientes",msg(l.name+" · "+l.destination+" · "+quantity(l.pending,l.mode)),msg("Se quitará esta cantidad pendiente. Lo que ya está en el carro y el otro destino no cambian."),footer("Quitar",()=>mutate({action:"reduce",purchaseId,lineId:l.id,version:l.version,quantity:String(l.pending),discard:true}),"danger"));
 }
 function lineDialog(l,from){
   if(blocked())return;

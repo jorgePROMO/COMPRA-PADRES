@@ -281,3 +281,6 @@ Registro activo de avances. Historial técnico completo de v0.1–v0.41 conserva
 
 ## 2026-12-05 — Corrección de selector desplegada
 - CI run 47499976455, job 145611561906, commit 93b3db8fec1d3ca3d16ccbea0b845c0277550c4f: éxito incluidas pruebas DOM de ambos botones, selección y destino en diálogo de alta libre. Preview pruebas-vercel dpl_21rK7qEL8d7qSRuoTZw2a3kuNBS5 READY del mismo commit; HTTP 200 app.js corregido y sw.js cache v4, API state 401 sin sesión. Pendiente recarga y prueba física de escritura, segunda sesión, PWA, Blob y push. No datos reales ni cambios en permisos.
+
+## 2026-12-05 — Lista compacta y retirada explícita
+- Responsable confirma retirada de pendientes y plegado por defecto (D-085). v0.8.2 implementa acordeones, resumen, confirmación por destino, cache v5 y prueba DOM de refresco/retirada/aislamiento. CI y preview pendientes. No se modifican datos ni permisos.
