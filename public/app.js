@@ -298,10 +298,10 @@ async function loadHabitual(){
   }catch(e){if(e.status===401)unauthorized();}
 }
 
-async function pushRequest(body){
+async function pushRequest(body,route){
   const options={cache:"no-store",credentials:"same-origin"};
   if(body){options.method="POST";options.headers={"Content-Type":"application/json"};options.body=JSON.stringify(body);}
-  const res=await fetch("/api/push",options);
+  const res=await fetch("/api/push"+(route?"?"+new URLSearchParams({route}):""),options);
   let data;try{data=await res.json();}catch{throw new ApiError(res.status>=400?res.status:503,"Respuesta no disponible");}
   if(!res.ok)throw new ApiError(res.status,data.error||"No se pudo completar");
   return data;
@@ -342,7 +342,17 @@ async function pushSettings(){
       }catch(e){if(e.status===401)unauthorized();else notice.textContent=errorText(e);}
       finally{saving=false;activation.disabled=false;}
     },"primary wide mt",!data.enabled||!supportedPush());
-    main.replaceChildren(el("h2",{},"Configuración"),panel(el("h3",{},"Notificaciones de este teléfono"),msg("Tus preferencias son independientes del otro móvil. Los avisos internos siguen disponibles."),!data.enabled?el("div",{class:"notice"},"El envío todavía no está activado en el servidor."):!supportedPush()?el("div",{class:"notice"},"Instala la aplicación en la pantalla de inicio y ábrela desde allí."):msg("Permiso del teléfono: "+(Notification.permission==="granted"?"concedido":Notification.permission==="denied"?"bloqueado":"pendiente")),activation,...boxes,notice));
+    const retryNotice=button("Reintentar aviso pendiente (prueba)",async()=>{
+      if(saving)return;saving=true;retryNotice.disabled=true;
+      try{
+        const result=await pushRequest({},"retry");
+        if(result.sent)notice.textContent="Aviso aceptado por el servicio de envío. Comprueba el teléfono.";
+        else if(result.reports?.length){const d=result.reports[0];notice.textContent="Envío fallido: "+d.stage+(d.status?" · HTTP "+d.status:"")+(d.reason?" · "+d.reason:"")+(d.code?" · "+d.code:"");}
+        else notice.textContent="No hay un aviso listo para reintentar en este teléfono.";
+      }catch(e){if(e.status===401)unauthorized();else notice.textContent=errorText(e);}
+      finally{saving=false;retryNotice.disabled=false;}
+    },"outline wide mt",!data.enabled||!data.subscribed||!data.preferences.general||!Object.keys(labels).some(k=>k!=="general"&&data.preferences[k]));
+    main.replaceChildren(el("h2",{},"Configuración"),panel(el("h3",{},"Notificaciones de este teléfono"),msg("Tus preferencias son independientes del otro móvil. Los avisos internos siguen disponibles."),!data.enabled?el("div",{class:"notice"},"El envío todavía no está activado en el servidor."):!supportedPush()?el("div",{class:"notice"},"Instala la aplicación en la pantalla de inicio y ábrela desde allí."):msg("Permiso del teléfono: "+(Notification.permission==="granted"?"concedido":Notification.permission==="denied"?"bloqueado":"pendiente")),activation,...boxes,retryNotice,notice));
   }catch(e){if(e.status===401)unauthorized();else if(page==="settings")main.replaceChildren(panel(msg(errorText(e)),button("Reintentar",pushSettings)));}
 }
 

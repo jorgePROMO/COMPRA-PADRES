@@ -16,6 +16,7 @@ module.exports=async(req,res)=>{
     if(req.method==="POST")A.checkOrigin(req);
     const {db}=await database();
     if(req.method==="GET")return send(200,await Push.settings(db,req));
+    if(route==="retry")return send(200,await Push.retryOwn(db,req));
     let body=req.body;
     if(typeof body==="string"){if(Buffer.byteLength(body)>8192)fail(413,"Petición demasiado grande");try{body=JSON.parse(body);}catch{fail(400,"JSON inválido");}}
     if(!body||typeof body!=="object"||Array.isArray(body)||Buffer.byteLength(JSON.stringify(body))>8192)fail(400,"Preferencias inválidas");

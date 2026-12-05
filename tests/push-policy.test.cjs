@@ -15,4 +15,8 @@ test("non allowlisted host rejected",()=>assert.equal(P.endpointAllowed("https:/
 test("non TLS or credentials or port rejected",()=>assert.equal(P.endpointAllowed("http://fcm.googleapis.com/a")||P.endpointAllowed("https://user@fcm.googleapis.com/a")||P.endpointAllowed("https://fcm.googleapis.com:444/a"),false));
 test("Madrid day uses local date",()=>assert.equal(P.madridDay(new Date("2026-07-01T22:30:00Z")),"2026-07-02"));
 test("generic payload without purchase data",()=>assert.deepEqual(Object.keys(P.payload("TICKET_PENDIENTE")).sort(),["body","page","title"]));
+const Push=require("../lib/push.cjs");
+test("safe provider diagnostics",()=>assert.deepEqual(Push.diagnostic({statusCode:403,body:'{"reason":"BadJwtToken","secret":"never log"}',message:"secret endpoint"},"provider"),{stage:"provider",status:403,reason:"BadJwtToken",code:null}));
+test("unknown provider body and error code discarded",()=>assert.deepEqual(Push.diagnostic({body:'{"reason":"private token"}',code:"secret"},"decrypt"),{stage:"decrypt",status:null,reason:null,code:null}));
+test("network timeout classified",()=>assert.equal(Push.diagnostic({code:"ETIMEDOUT"},"provider").code,"ETIMEDOUT"));
 console.log(n+" push policy checks passed");
