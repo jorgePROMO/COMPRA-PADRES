@@ -10,8 +10,8 @@ const row=(id,dest,pending,cart,ref="milk",mode="UD",base="DESCONOCIDA")=>({line
 const data={compras:[{compra_id:"buy",estado:"ABIERTA",version:int(1)}],dispositivos:[{dispositivo_id:"d",estado:"ACTIVO",sesion_hash:hash(token)}],lista_activa:[row("c","CASA",2,1),row("a","ABUELA",1,0),row("other","CASA",1,0,"other"),row("kg","CASA",1,0,"milk","KG","EUR_KG")],operaciones_idempotentes:[],productos:[],avisos:[]};
 const matches=(doc,filter)=>Object.entries(filter).every(([k,v])=>v&&typeof v==="object"&&"$in" in v?v.$in.includes(doc[k]):String(doc[k])===String(v));
 const db={collection(name){const rows=data[name];assert.ok(rows,name);return {
- async findOne(filter){return rows.find(x=>matches(x,filter))??null;},
- find(filter){const a=rows.filter(x=>matches(x,filter));return {limit(){return this;},async toArray(){return a;}};},
+ async findOne(filter){const doc=rows.find(x=>matches(x,filter));return doc?{...doc}:null;},
+ find(filter){const a=rows.filter(x=>matches(x,filter));return {limit(){return this;},async toArray(){return a.map(x=>({...x}));}};},
  async countDocuments(filter){return rows.filter(x=>matches(x,filter)).length;},
  async updateOne(filter,update){const x=rows.find(y=>matches(y,filter));if(!x)return {matchedCount:0};Object.assign(x,update.$set);for(const [k,v] of Object.entries(update.$inc??{}))x[k]=int(Number(x[k])+Number(v));return {matchedCount:1};},
  async insertOne(doc){rows.push(doc);return {insertedId:doc.linea_id};}
