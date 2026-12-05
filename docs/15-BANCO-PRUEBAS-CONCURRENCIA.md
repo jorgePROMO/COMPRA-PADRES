@@ -95,3 +95,6 @@ Conservar los 191 casos funcionales del doc 09. G2 requiere aprobar ruta real de
 - G2-15: ruta autenticada temporal de auditoría de privacidad en preview ficticio añadida; CI y resultado real pendientes.
 
 - G2-15: auditoría simulada y guardias superados, ruta preview desplegada; falta informe autorizado con solicitudes directas anónimas al Blob.
+
+- G2-15: captura de auditoría real autorizada, cuatro archivos íntegros por SHA-256, cuatro HTTP 403 directos anónimos, cero expuestos. Con recuperación y fallos simulados, evidencia positiva; respaldo conjunto pendiente G2-16.
+- G2-01: matriz mínima revisada y banco autenticado local preparado; pendiente ejecución y aplicación Atlas.

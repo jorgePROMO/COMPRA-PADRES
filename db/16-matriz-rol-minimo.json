@@ -1,0 +1,63 @@
+{
+  "productos": [
+    "find",
+    "insert",
+    "update"
+  ],
+  "equivalencias": [
+    "find",
+    "insert",
+    "update"
+  ],
+  "historico_precios": [
+    "find",
+    "insert"
+  ],
+  "lista_activa": [
+    "find",
+    "insert",
+    "update",
+    "remove"
+  ],
+  "compras": [
+    "find",
+    "insert",
+    "update"
+  ],
+  "detalle_compras": [
+    "find",
+    "insert",
+    "update"
+  ],
+  "tickets": [
+    "find",
+    "insert",
+    "update"
+  ],
+  "detalle_tickets": [
+    "find",
+    "insert",
+    "update"
+  ],
+  "avisos": [
+    "find",
+    "insert",
+    "update"
+  ],
+  "configuracion": [
+    "find"
+  ],
+  "operaciones_idempotentes": [
+    "find",
+    "insert"
+  ],
+  "dispositivos": [
+    "find",
+    "update"
+  ],
+  "entregas_push": [
+    "find",
+    "insert",
+    "update"
+  ]
+}
