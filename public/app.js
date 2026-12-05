@@ -104,7 +104,7 @@ function paintShop(){
   const t=state.totals;
   const active=state.lines.filter(l=>Number(l.pending)>0||Number(l.cart)>0),completed=active.filter(l=>Number(l.pending)===0&&Number(l.cart)>0).length;
   $("budget").replaceChildren(panel(msg(t.unknown?"Presupuesto estimado parcial":"Presupuesto estimado"),el("div",{class:"amount"},cash(t.CASA+t.ABUELA)),el("div",{class:"summary"},["CASA","ABUELA"].map(d=>el("div",{class:"mini"},d,el("strong",{},cash(t[d]))))),el("div",{class:"row between muted"},el("span",{},"Pendiente: "+cash(t.pending)),el("span",{},"En el carro: "+cash(t.cart))),t.unknown?el("div",{class:"notice"},"Hay productos sin precio o peso conocido."):null,active.length?el("div",{class:"progress-text"},el("progress",{max:active.length,value:completed}),msg(completed+" de "+active.length+" líneas completas")):null));
-  $("destinations").replaceChildren(["CASA","ABUELA"].map(d=>button(d,()=>{dest=d;paintShop();},dest===d?"on":"")));
+  $("destinations").replaceChildren(...["CASA","ABUELA"].map(d=>{const b=button(d,()=>{dest=d;paintShop();},dest===d?"on":"");b.setAttribute("aria-pressed",String(dest===d));return b;}));
   $("views").replaceChildren(button("PENDIENTES",()=>{view="pending";paintShop();},view==="pending"?"on":""),button("EN EL CARRO",()=>{view="cart";paintShop();},view==="cart"?"on":""));
   const groups=new Map();
   for(const l of state.lines.filter(l=>Number(l[view])>0)){
