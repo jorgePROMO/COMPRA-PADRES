@@ -112,3 +112,5 @@ Conservar los 191 casos funcionales del doc 09. G2 requiere aprobar ruta real de
 - G2-01/10: cierre funcional bajo rol mínimo confirmado en Atlas, detalle histórico y pendientes conservados. Push aceptado por proveedor al primer intento, recepción física no confirmada; no acredita cierre concurrente.
 
 - G2-01/10: recepción física de COMPRA_FINALIZADA confirmada por responsable después de desbloquear iPhone, modo Trabajo activo. Cierre y push con rol mínimo acreditados; no cierre concurrente ni causa exacta de demora. Subida bajo rol mínimo pendiente.
+
+- G2-01/15: quinto PDF ficticio subido y validado bajo rol mínimo; suma exacta, identificación canónica y SHA-256 del archivo entregado coincidente con registro Atlas. Pendiente conciliación explícita y recuperación conjunta de archivos/datos.
