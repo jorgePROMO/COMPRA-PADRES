@@ -268,3 +268,6 @@ Registro activo de avances. Historial técnico completo de v0.1–v0.41 conserva
 
 ## 2026-12-04 — Primer despliegue y acceso de prueba
 - Hobby confirmado por responsable. Creado proyecto Vercel vinculado al repositorio; primer build main READY clasificado producción sin secretos de conexión ni datos. Separada rama pruebas-vercel, preview READY con código c96feceb1519ac7bb65aba465e150ff0ae8d2ea7; variables MongoDB solo preview, origen rama exacto, usuario restringido dedicado creado y contraseña transferida al servidor sin publicar. GET raíz 200 y ruta state 401 de aplicación sin sesión. Alta ficticia de un solo uso preparada (hash, caducidad, sin código en repo). Pendiente navegador, alta, escritura y sincronización; Blob/push no activados. Sin datos reales ni servicios contratados.
+
+## 2026-12-05 — Identidad visual D-084
+- Original aprobado conservado como asset; generación de iconos PNG, maskable, WebP de introducción, favicon, Apple touch, manifest, notificaciones, caché y bienvenida de 1 s + 0,5 s. Dependencia de compilación fijada; sintaxis verificada, pendiente CI y preview. Sin datos reales.

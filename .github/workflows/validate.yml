@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
     paths:
+      - 'assets/**'
+      - 'scripts/**'
       - 'api/**'
       - 'lib/**'
       - 'public/**'

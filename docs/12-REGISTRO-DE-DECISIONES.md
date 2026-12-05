@@ -121,3 +121,5 @@ Aprobación expresa del responsable: «Autorizo la opción A. Mantén el coste d
 | D-082 | APROBADA | 2026-12-04: iniciar código de aplicación real en GitHub inmediatamente, no prototipo; integrar pruebas de base y desarrollo, desplegar en Vercel cuando lista para probar. Mantener funcionalidad acordada, coste cero, seguridad esencial y prohibición de datos reales antes de G2. No implica autorización de puesta en producción. |
 
 | D-083 | CONFIRMADA | 2026-12-04: los tickets de Mercadona llegan por correo y los usuarios adjuntarán el PDF manualmente; conservar opción futura de fotografía/OCR para tickets de otros supermercados. Prioridad de implementación: PDF digital Mercadona; captura/OCR multicomercio como mejora secundaria, no bloqueo de primera entrega. No acceder al correo automáticamente ni contratar servicios. |
+
+| D-084 | APROBADA | 2026-12-05: usar «Pareja sonriente con lista de compras.webp» como icono móvil, favicon e imagen de bienvenida breve (1 s visible y 0,5 s de fundido). Mantener arte original, generar tamaños y optimizar, omitir animación si carga lenta. |
