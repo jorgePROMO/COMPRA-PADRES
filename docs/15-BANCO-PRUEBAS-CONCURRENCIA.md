@@ -55,3 +55,5 @@ Conservar los 191 casos funcionales del doc 09. G2 requiere aprobar ruta real de
 - G2-15 parcial: responsable confirma reenvío de PDF validado sin nuevo ticket; único registro en Atlas, vínculo explícito a compra cerrada y total no asignado hasta identificación. Pendiente acceso anónimo, recuperación de original y duplicado de factura con distinta huella.
 
 - Evidencia adicional G2-15: alta de producto, equivalencia explícita y conciliación íntegra de una unidad de precio fijo en un único destino; referencia canónica heredada por pendiente de otro destino. No acredita todos los escenarios de conciliación ni G2-12 de cambio de precio.
+
+- G2-12 parcial: segundo PDF de mismo producto detecta cambio 1,20→1,50; capturas acreditan precio y presupuesto anteriores hasta aceptar, actualización posterior de catálogo/habituales/lista y desaparición del aviso. Atlas confirma observaciones, aviso aceptado y compra histórica intacta. Pendiente concurrencia HTTP, provisional activo y otras modalidades.
