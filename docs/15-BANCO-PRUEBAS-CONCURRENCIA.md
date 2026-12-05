@@ -61,3 +61,5 @@ Conservar los 191 casos funcionales del doc 09. G2 requiere aprobar ruta real de
 - G2-07 evidencia adicional: recogida agrupada de 3 unidades, CASA 2 y ABUELA 1, confirmada por capturas y Atlas, importes 3,00 y 1,50. Pendiente devolución separada posterior y otras modalidades; no acredita concurrencia.
 
 - G2-07: devolución ABUELA tras recogida conjunta verificada; conserva CASA 2 recogidas y una ABUELA pendiente. Caso de unidades positivo; otras modalidades y concurrencia pendientes.
+
+- Evidencia adicional: notificación COMPRA_FINALIZADA recibida físicamente tras tercer intento, confirmada ENVIADO en Atlas; corrección de cabecera Topic/urgencia efectiva. No acredita otras categorías, exclusión, preferencias negativas, recordatorios programados ni reintentos autónomos.
