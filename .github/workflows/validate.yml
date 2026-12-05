@@ -67,6 +67,13 @@ jobs:
         env:
           CP_LOCAL_G2: 'true'
         run: node tests/g2-local-http.test.cjs
+      - name: Dump and restore full fictitious database
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker exec cp-g2 mongodump --host 127.0.0.1:27017 --db compra_padres_g2_0123456789abcdef0123 --archive=/tmp/cp-g2.archive --gzip
+          docker exec cp-g2 mongorestore --host 127.0.0.1:27017 --archive=/tmp/cp-g2.archive --gzip --nsFrom='compra_padres_g2_0123456789abcdef0123.*' --nsTo='compra_padres_g2_abcdef0123456789abcd.*' --stopOnError
+          docker exec -e CP_LOCAL_G2=true cp-g2 mongosh 'mongodb://127.0.0.1:27017/?directConnection=true' --quiet --file /schema/14-verificar-restauracion-integral.mongodb.js
       - name: Remove disposable database container
         if: always()
         run: docker rm -f cp-g2 || true

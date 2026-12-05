@@ -79,3 +79,6 @@ Conservar los 191 casos funcionales del doc 09. G2 requiere aprobar ruta real de
 - Banco local CI 47533290276: 38/38 correctas; evidencia de G2-03/04/05/06/07/08/09/10/11/14 a nivel API real sobre réplica local, no entorno remoto ni solapamiento interno instrumentado. G2-15 recuperación autorizada implementada; unit tests y nuevo CI pendientes, no recuperación real confirmada.
 
 - G2-15 parcial: 10 controles de recuperación e integridad con Blob simulado y 40 controles HTTP locales; nueva ruta original real en preview rechaza GET anónimo con 401. Pendientes recuperación física y denegación directa Blob.
+
+- G2-15: responsable confirma descarga del PDF original en preview autorizado, ruta con verificación de huella previa. Falta denegación directa anónima Blob y escenarios de fallos entre servicios.
+- G2-16: añadida restauración de las 13 colecciones de la réplica CI tras banco HTTP, pendiente ejecución. No cubre copia de originales Blob ni respaldo de producción.
