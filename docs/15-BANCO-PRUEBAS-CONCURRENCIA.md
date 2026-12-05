@@ -73,3 +73,5 @@ Conservar los 191 casos funcionales del doc 09. G2 requiere aprobar ruta real de
 - Evidencia adicional: TICKET_PENDIENTE manual de ensayo recibido al primer intento y navegación a SUBIR TICKET confirmada; las cuatro categorías cuentan con recepción física. No acredita cron diario ni navegación del resto de categorías.
 
 - G2-01/14: seis GET reales sin sesión de aplicación a lista, histórico, avisos, tickets, push y tarea diaria devuelven 401; no acredita rechazo de POST, canje/revocación ni mínimo privilegio final.
+
+- Banco `tests/g2-local-http.test.cjs` añadido, pendiente CI; API real y esquema real sobre réplica local desechable, no equivale a Preview/Atlas.

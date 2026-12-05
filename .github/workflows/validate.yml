@@ -6,6 +6,7 @@ on:
       - 'assets/**'
       - 'scripts/**'
       - 'api/**'
+      - 'db/**'
       - 'lib/**'
       - 'public/**'
       - 'tests/**'
@@ -39,3 +40,33 @@ jobs:
         run: npm test
       - name: Run actual synthetic PDF extraction
         run: npm run test:pdf
+
+  g2-local-replica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Install pinned dependencies
+        run: npm install --no-audit --no-fund
+      - name: Start disposable replica and apply actual schema
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run -d --name cp-g2 -p 127.0.0.1:27017:27017 -v "$PWD/db:/schema:ro" mongo:8.0.12 --replSet rs0 --bind_ip_all
+          for i in $(seq 1 60); do docker exec cp-g2 mongosh --quiet --eval 'db.adminCommand({ping:1})' && break; sleep 1; done
+          docker exec cp-g2 mongosh --quiet --eval 'rs.initiate({_id:"rs0",members:[{_id:0,host:"127.0.0.1:27017"}]})'
+          for i in $(seq 1 60); do docker exec cp-g2 mongosh --quiet --eval 'if(!db.hello().isWritablePrimary) quit(1)' && break; sleep 1; done
+          docker exec -e COMPRA_PADRES_SCHEMA_DB=compra_padres_g2_0123456789abcdef0123 cp-g2 mongosh --quiet --file /schema/01-indices.mongodb.js --file /schema/02-validadores-configuracion.mongodb.js --file /schema/10-esquema-tecnico.mongodb.js --file /schema/13-inicializar-aplicacion-prueba.mongodb.js
+      - name: Run real API handlers with local MongoDB transactions
+        env:
+          CP_LOCAL_G2: 'true'
+        run: node tests/g2-local-http.test.cjs
+      - name: Remove disposable database container
+        if: always()
+        run: docker rm -f cp-g2 || true
