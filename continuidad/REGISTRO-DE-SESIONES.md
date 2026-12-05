@@ -286,3 +286,6 @@ Registro activo de avances. Historial técnico completo de v0.1–v0.41 conserva
 - Responsable confirma retirada de pendientes y plegado por defecto (D-085). v0.8.2 implementa acordeones, resumen, confirmación por destino, cache v5 y prueba DOM de refresco/retirada/aislamiento. CI y preview pendientes. No se modifican datos ni permisos.
 
 - Primer CI falló por alcance del eval del test DOM; corregido usando evento online, pendiente nueva ejecución.
+
+## 2026-12-05 — v0.8.2 verificada y desplegada
+- CI 47504726022, job 145626312953, commit 2d0dc460e476c4fbcd97918cd9c931742aecb963: éxito, regresión DOM de plegado, refresco, cancelación, payload reduce por destino y conservación de carro/otro destino con API simulada. Preview dpl_ARk1cqvNZnrTAU1h5jYVzcTWbevL READY del mismo commit. HTTP 200 para app.js, app.css y sw.js v5, 401 sin sesión. Pendiente comprobar retirada persistente y diseño físico en iPhone, sincronización entre dispositivos, Blob y push. No se modificaron datos ni permisos.
