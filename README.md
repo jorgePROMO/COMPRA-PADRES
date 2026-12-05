@@ -2,7 +2,7 @@
 
 Aplicación familiar para gestionar la lista de la compra de Mercadona, con catálogo personalizado, equivalencias, estimaciones e histórico.
 
-**Estado:** v0.42 (2026-12-04). Fase 1 cerrada; fase 2 — base de datos en curso. Arquitectura actual: MongoDB Atlas Free + Vercel. No hay aplicación operativa ni ingesta real.
+**Estado:** aplicación v0.8.0 (2026-12-05). Fase 1 cerrada; fase 2 en validación integrada. MongoDB Atlas Free + Vercel. Preview disponible con datos ficticios; no producción operativa ni ingesta real. Las notas históricas inferiores se subordinan al estado actual de continuidad.
 
 ## Objetivo
 Una lista persistente compartida entre dos móviles, sin login cotidiano, destinos CASA/ABUELA, PENDIENTES/EN EL CARRO, importes estimados, avisos de precio y nuevos productos, habituales, tickets e histórico. PWA instalable y notificaciones configurables. Sin agentes IA en ejecución ni compras/pagos online.
@@ -21,7 +21,7 @@ Una lista persistente compartida entre dos móviles, sin login cotidiano, destin
 ## Continuidad
 Leer [AGENTS.md](AGENTS.md), [estado actual](continuidad/ESTADO-ACTUAL.md), [sesiones](continuidad/REGISTRO-DE-SESIONES.md) y [mensaje de reanudación](continuidad/MENSAJE-REANUDACION.md). El historial técnico previo está en rama `archivo-arquitectura-anterior-v0.41`; no es guía de implementación vigente.
 
-Siguiente: configurar Atlas Free, validar esquema y G2 con datos ficticios, después importar siete tickets privados. No avanzar fases ni contratar automáticamente.
+Siguiente: prueba de PWA en iPhone y alta de prueba, sincronización, Blob y push, completar G2 con datos ficticios; solo después importar siete tickets privados. No avanzar fases ni contratar automáticamente.
 
 ## Aplicación (D-082)
 Código real en construcción: API Vercel `api/compra.js`, dominio y MongoDB en `lib/`, `npm test` para dominio. Configuración de prueba requiere `MONGODB_URI`, `MONGODB_DB` (solo namespace ficticio) y `APP_ORIGIN` HTTPS; no publicar valores. Pendiente interfaz, módulos restantes, instalación de dependencias y pruebas Atlas/Vercel. No desplegar ni usar datos reales aún.

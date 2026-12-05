@@ -1,6 +1,6 @@
 # Estado actual del proyecto — v0.42
 
-Actualizado 2026-12-04. Rama main. Fase 1 CERRADA; fase 2 VALIDACIÓN INTEGRADA y desarrollo real en paralelo (D-082). D-078 y D-081 aprobadas, D-079/080 propuestas técnicas pendientes de validar.
+Actualizado 2026-12-05. Rama main. Fase 1 CERRADA; fase 2 VALIDACIÓN INTEGRADA y desarrollo real en paralelo (D-082). D-078 y D-081 aprobadas, D-079/080 propuestas técnicas pendientes de validar.
 
 ## Requisitos que permanecen
 Todos los aprobados en doc 13: lista única sincronizada, CASA/ABUELA, cantidades por destino y modalidad, pendientes/carro, precios aceptados y provisionales, catálogo/alias progresivos, habituales, cierre consistente, tickets validados y vinculación explícita, histórico, avisos y cuatro push configurables, PWA sin login cotidiano. Diez entidades lógicas y 191 escenarios de prueba funcionales. No pedir más listas antiguas. Siete PDF de referencia estudiados; extracción de muestra cuadró totales, no lector independiente probado.
@@ -9,10 +9,10 @@ Todos los aprobados en doc 13: lista única sincronizada, CASA/ABUELA, cantidade
 MongoDB Atlas Free (M0), Vercel y almacenamiento privado separado (Blob privado candidato). Sin Supabase ni suscripciones nuevas. Atlas: `Cluster0` (Free M0, AWS París) accesible desde el conector. Antes de las pruebas solo se mostraban `admin` y `local`; inventario previo del conector: seis bases ficticias (cinco ensayos superados y una parcial), más una restauración ficticia confirmada por el responsable, además de admin/local; ninguna base de producción. Pendientes esquema completo (incluidas colecciones técnicas), usuario de ejecución, conexión desde Vercel y G2. Esquema propuesto doc 14; G2 doc 15. No hay base operativa ni ingesta real. Originales intactos. Se conserva respaldo de v0.41 en rama `archivo-arquitectura-anterior-v0.41`, no usar sus instrucciones en nuevas sesiones.
 
 ## Próximo paso concreto
-D-084 identidad visual implementada en v0.8.0; verificar CI y publicar en rama preview. Completar alta, prueba de lista desde dos sesiones, PDF/Blob privado, avisos y push. No activar originales ni producción antes de G2. Evitar rondas manuales y concentrar trabajo en bloques completos.
+D-084 identidad visual v0.8.0 verificada en CI y preview. Próximo paso: abrir preview estable en iPhone, comprobar bienvenida, instalar PWA y canjear autorización de prueba; comprobar sesión persistente y escrituras sincronizadas desde dos dispositivos. Después PDF/Blob privado, avisos y push. No activar originales ni producción antes de G2. Evitar rondas manuales y concentrar trabajo en bloques completos.
 
 ## Bloqueos
-Quedan pendientes la conectividad desde Vercel y el almacenamiento privado. Riesgo de pausa Free tras inactividad y límites; diseñar backup manual. G2 pendiente; no ingesta, despliegue ni compra de dominio.
+Preview Vercel accesible y API sin sesión devuelve 401 de aplicación; faltan canje real, escrituras y sincronización. Blob privado y push no habilitados, G2 pendiente. Riesgo de pausa Free y límites; backup final pendiente. No ingesta real, puesta en producción ni compra de dominio.
 
 ## Regla de actualización
 Actualizar este archivo y añadir entrada en REGISTRO-DE-SESIONES.md en mismo commit que cada avance; verificar main. No registrar secretos ni datos privados.
@@ -116,3 +116,6 @@ Responsable confirma Hobby gratuito y autoriza continuar. Creado proyecto compra
 
 ## Identidad visual aprobada (D-084, 2026-12-05)
 Versión 0.8.0. Original seleccionado por responsable «Pareja sonriente con lista de compras.webp» (1254x1254, 1862282 bytes); guardado como assets/logo-original.webp sin cambios, no se incorporan otros archivos de Drive ni su enlace privado. Generación reproducible en build con sharp fijado, PNG 32/48/180/192/512, máscara con margen, bienvenida WebP 640. Manifest, apple-touch-icon, favicon, icono push y caché estática actualizados. Introducción centrada 1 s + 0,5 s de fundido, movimiento reducido respetado, si carga lenta se omite para no bloquear la compra. Código de generación y sintaxis verificados; ejecución CI y nuevo preview pendientes. No se modifican datos ni habilitan originales reales.
+
+## CI y preview de identidad visual verificados (2026-12-05)
+CI run 47497623074, job 145604195875, commit a782e0e911b52046af0c79973fa0426250e359fe: éxito, generación de cinco tamaños PNG, maskable y WebP confirmada en logs; pruebas unitarias y PDF sintético correctas. Preview de pruebas-vercel del mismo commit READY, dpl_GdvzntEPkrYchYRpLaNDS99tf7pV; URL estable https://compra-padres-git-pruebas-vercel-jorgepromos-projects.vercel.app. Verificación HTTP 200 para raíz, manifest, intro.js, sw.js y siete imágenes (intro WebP 70966 bytes); state sin sesión devuelve 401 JSON y no-store. Atlas: base ficticia de 13 colecciones, una compra ABIERTA sin líneas, ingesta false. Nueva autorización individual ficticia para prueba iPhone, pendiente, de un solo uso, caduca 2026-12-05T20:00Z; solo hash en base, no código ni enlace temporal en repo. No se ha comprobado renderizado visual, instalación móvil, canje, escritura, sincronización, Blob ni push. Sin cambios de código o permisos, sin datos reales y sin contratación.
