@@ -37,6 +37,7 @@ async function main(){
   await db.collection("dispositivos").insertMany(ids.map((id,i)=>({dispositivo_id:id,estado:"PENDIENTE",creado_en:new Date(),version:new Int32(1),preferencias_push:prefs,alta_hash:hash(codes[i]),alta_expira_en:new Date(Date.now()+(i===2?-1000:600000))})));
   server=createServer((req,res)=>{const path=req.url.split("?")[0];const h=path==="/api/ticket"?ticket:path==="/api/push"?push:handler;h(req,res).catch(()=>{res.statusCode=500;res.end("{}");});});
   await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));base="http://127.0.0.1:"+server.address().port;
+  check("anonymous role audit denied",(await call("auditRole",{body:{}})).status===401);
   check("anonymous state denied",(await call("state")).status===401);
   check("anonymous history denied",(await call("history")).status===401);
   check("anonymous tickets denied",(await call("x",{endpoint:"ticket"})).status===401);
@@ -51,6 +52,7 @@ async function main(){
   check("cookie security and no-store",["Path=/","HttpOnly","Secure","SameSite=Strict"].every(x=>ea.cookie.includes(x))&&ea.cache.includes("no-store"));
   const ca=ea.cookie.split(";")[0],cb=eb.cookie.split(";")[0];
   check("two independent sessions",eb.status===200&&ca!==cb);
+  check("role audit disabled outside preview",(await call("auditRole",{cookie:ca,body:{}})).status===404);
   check("privacy audit disabled outside preview",(await call("auditOriginals",{endpoint:"ticket",cookie:ca})).status===404);
   check("authorized missing original returns 404",(await call("original&id=missing",{endpoint:"ticket",cookie:ca})).status===404);
   check("code replay rejected",(await call("enroll",{body:{token:codes[0]}})).status===401);

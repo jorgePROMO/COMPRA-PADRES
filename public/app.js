@@ -363,7 +363,15 @@ async function pushSettings(){
       }catch(e){if(e.status===401)unauthorized();else notice.textContent=errorText(e);}
       finally{saving=false;reminderTest.disabled=false;}
     },"outline wide mt",!data.subscribed||!data.preferences.general||!data.preferences.ticket_pendiente):null;
-    main.replaceChildren(el("h2",{},"Configuración"),panel(el("h3",{},"Notificaciones de este teléfono"),msg("Tus preferencias son independientes del otro móvil. Los avisos internos siguen disponibles."),!data.enabled?el("div",{class:"notice"},"El envío todavía no está activado en el servidor."):!supportedPush()?el("div",{class:"notice"},"Instala la aplicación en la pantalla de inicio y ábrela desde allí."):msg("Permiso del teléfono: "+(Notification.permission==="granted"?"concedido":Notification.permission==="denied"?"bloqueado":"pendiente")),activation,...boxes,retryNotice,reminderTest,notice));
+    const roleAudit=data.roleAudit?button("Comprobar seguridad de MongoDB",async()=>{
+      if(saving)return;saving=true;roleAudit.disabled=true;notice.textContent="Comprobando permisos…";
+      try{
+        const result=await api("auditRole",{});
+        notice.textContent=(result.superada?"Comprobación correcta":"Revisar permisos")+": "+result.correctas+"/"+result.total+". Identidad: "+(result.identidad_correcta===null?"no consultable":result.identidad_correcta?"correcta":"distinta")+". Privilegios exactos: "+(result.privilegios_exactos===null?"no consultables":result.privilegios_exactos?"sí":"no")+(result.fallos?.length?". "+result.fallos.map(x=>x.coleccion+" / "+x.accion+": "+x.resultado).join("; "):"");
+      }catch(e){if(e.status===401)unauthorized();else notice.textContent=errorText(e);}
+      finally{saving=false;roleAudit.disabled=false;}
+    },"outline wide mt"):null;
+    main.replaceChildren(el("h2",{},"Configuración"),panel(el("h3",{},"Notificaciones de este teléfono"),msg("Tus preferencias son independientes del otro móvil. Los avisos internos siguen disponibles."),!data.enabled?el("div",{class:"notice"},"El envío todavía no está activado en el servidor."):!supportedPush()?el("div",{class:"notice"},"Instala la aplicación en la pantalla de inicio y ábrela desde allí."):msg("Permiso del teléfono: "+(Notification.permission==="granted"?"concedido":Notification.permission==="denied"?"bloqueado":"pendiente")),activation,...boxes,retryNotice,reminderTest,roleAudit,notice));
   }catch(e){if(e.status===401)unauthorized();else if(page==="settings")main.replaceChildren(panel(msg(errorText(e)),button("Reintentar",pushSettings)));}
 }
 

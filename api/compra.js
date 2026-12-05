@@ -4,6 +4,7 @@ const A=require("../lib/auth.cjs");
 const S=require("../lib/shopping.cjs");
 const Catalog=require("../lib/catalog.cjs");
 const Push=require("../lib/push.cjs");
+const RoleAudit=require("../lib/role-audit.cjs");
 const {Problem,fail}=require("../lib/domain.cjs");
 async function body(req){
   if(!String(req.headers["content-type"]||"").startsWith("application/json"))fail(415,"Formato no válido");
@@ -26,6 +27,7 @@ module.exports=async(req,res)=>{
     if(req.method==="POST"){
       const data=await body(req);
       if(route==="enroll"){res.setHeader("Set-Cookie",await A.enroll(db,data.token));return send(200,{ok:true});}
+      if(route==="auditRole"){await A.device(db,req);const report=await RoleAudit.audit(db);await A.device(db,req);return send(200,report);}
       if(route!=="mutate")fail(404,"Ruta no encontrada");
       const result=await S.mutate(client,db,req,data);
       await Push.bestEffort(db);return send(200,result);

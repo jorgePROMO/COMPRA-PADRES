@@ -100,3 +100,5 @@ Conservar los 191 casos funcionales del doc 09. G2 requiere aprobar ruta real de
 - G2-01: matriz mínima revisada y banco autenticado local preparado; pendiente ejecución y aplicación Atlas.
 
 - G2-01: 54/54 controles CI 47537382586 sobre réplica local autenticada y rol exacto. Pendiente aplicar y verificar en Atlas y Vercel, incluidos push, rechazo credencial remota y TLS.
+
+- G2-01: rol mínimo asignado y verificado por Atlas API; auditoría remota no mutante preparada, pendiente CI y ejecución autorizada. No acredita todavía inserciones, cierre ni push tras cambio.

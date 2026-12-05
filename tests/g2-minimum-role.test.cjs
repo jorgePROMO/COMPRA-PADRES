@@ -61,6 +61,10 @@ async function main(){
   check("actual close, history and rollover with restricted role",after.purchaseId!==purchaseId&&!!await db.collection("detalle_compras").findOne({compra_id:purchaseId,producto_id:product.producto_id})&&after.lines.find(l=>l.productId===product.producto_id).pending==="1.000");
   check("no write to configuration",(await db.collection("configuracion").findOne({clave:"ingesta_habilitada"})).valor===false);
   console.log("G2 minimum privilege checks passed:",n);
+  process.env.VERCEL_ENV="preview";
+  const report=await require("../lib/role-audit.cjs").audit(db);
+  assert.equal(report.total,39);assert.equal(report.correctas,39);assert.equal(report.privilegios_exactos,true);assert.equal(report.identidad_correcta,false);assert.equal(report.superada,false); // local account deliberately has a different identity
+  console.log("G2 remote audit probe logic: 39/39; local identity distinguished");
  }finally{await client.close();}
 }
 main().catch(e=>{console.error("G2 MINIMUM FAIL:",e.message);process.exitCode=1;});
