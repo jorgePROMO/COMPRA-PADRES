@@ -315,3 +315,6 @@ Registro activo de avances. Historial técnico completo de v0.1–v0.41 conserva
 
 ## 2026-12-05 — Vínculo de ticket y corrección de modales
 - Responsable confirma reenvío de ticket validado sin duplicado y vínculo explícito; capturas de histórico real 1,20 y detalle. Atlas confirma único ticket VALIDADO/VINCULADO, versión 4, compra cerrada vinculada con total real 1,20, CASA/ABUELA real 0,00 y sin asignar 1,20, conciliación PENDIENTE y único aviso de alta pendiente. v0.8.5 filtra null/undefined en modal genérico, actualiza cache v7 y añade regresión DOM del detalle vinculado; CI/preview pendientes. Sin modificación de datos ni permisos.
+
+## 2026-12-05 — Alta de catálogo verificada
+- CI 47517983733 éxito y preview dpl_13s42kbwfXcBc36HifiLXeXMP2fs READY. Atlas confirma aviso de alta ACEPTADO, una referencia activa LECHE con literal LECHE FICTICIA y tarifa 1,20 por unidad, alias normalizado leche y línea de ticket identificada. Detalle cerrado sigue sin producto_conciliado_id, compra sin asignar 1,20, pendiente ABUELA aún libre. No consta confirmación explícita de equivalencia de compra; indicar al responsable volver a abrir detalle de ticket y confirmar mismo producto. No se modifican datos ni permisos.
