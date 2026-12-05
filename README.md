@@ -2,7 +2,7 @@
 
 Aplicación familiar para gestionar la lista de la compra de Mercadona, con catálogo personalizado, equivalencias, estimaciones e histórico.
 
-**Estado:** aplicación v0.8.8 (2026-12-05). Fase 1 cerrada; fase 2 en validación integrada. MongoDB Atlas Free + Vercel. Preview disponible con datos ficticios; no producción operativa ni ingesta real. Las notas históricas inferiores se subordinan al estado actual de continuidad.
+**Estado:** aplicación v0.8.9 (2026-12-05). Fase 1 cerrada; fase 2 en validación integrada. MongoDB Atlas Free + Vercel. Preview disponible con datos ficticios; no producción operativa ni ingesta real. Las notas históricas inferiores se subordinan al estado actual de continuidad.
 
 ## Objetivo
 Una lista persistente compartida entre dos móviles, sin login cotidiano, destinos CASA/ABUELA, PENDIENTES/EN EL CARRO, importes estimados, avisos de precio y nuevos productos, habituales, tickets e histórico. PWA instalable y notificaciones configurables. Sin agentes IA en ejecución ni compras/pagos online.

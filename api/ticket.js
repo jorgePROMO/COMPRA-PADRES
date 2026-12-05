@@ -19,7 +19,18 @@ module.exports=async(req,res)=>{
     if(req.method==="POST")A.checkOrigin(req);
     const {client,db}=await database();await A.device(db,req);
     const url=new URL(req.url,"http://internal");
-    if(req.method==="GET"){const id=url.searchParams.get("id");return send(200,id?await T.detail(db,id):await T.list(db));}
+    if(req.method==="GET"){
+      const id=url.searchParams.get("id");
+      if(url.searchParams.get("route")==="original"){
+        const pdf=await T.readOriginal(db,id);
+        await A.device(db,req);
+        res.setHeader("Content-Type","application/pdf");
+        res.setHeader("Content-Disposition",'attachment; filename="ticket-original.pdf"');
+        res.setHeader("Content-Length",pdf.length);
+        res.statusCode=200;return res.end(pdf);
+      }
+      return send(200,id?await T.detail(db,id):await T.list(db));
+    }
     const ticket=await T.upload(client,db,req,await bytes(req));await Push.bestEffort(db);return send(200,{ticket});
   }catch(e){if(e instanceof Problem)return send(e.status,{error:e.message});if(Number(e.code)===11000)return send(409,{error:"El ticket o factura ya está registrado. Reintenta o consulta los tickets."});console.error("Ticket API error",e.name,e.code??"");return send(503,{error:"No se pudo confirmar la subida. Reintenta el mismo archivo."});}
 };

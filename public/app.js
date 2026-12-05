@@ -420,7 +420,7 @@ async function ticketDetail(id){
     const t=data.ticket;
     const pick=choices("link-purchase",data.purchases.length?[["","Selecciona la compra"],...data.purchases.map(p=>[p.id,new Date(p.date).toLocaleDateString("es-ES")+" · "+money(p.estimated)+(p.partial?" (parcial)":"")])]:[["","No hay compras sin ticket"]]);
     const link=t.status==="VALIDADO"&&!t.purchaseId?panel(el("label",{for:"link-purchase"},"¿A qué compra corresponde?"),pick,act("Vincular ticket",()=>{if(!pick.value){toast("Selecciona una compra");return;}mutate({action:"linkTicket",purchaseId:state.purchaseId,ticketId:t.id,ticketVersion:t.version,closedPurchaseId:pick.value});},"primary wide mt"),msg("Se asignarán solo importes con coincidencia fiable de producto, cantidad y destino. El resto quedará sin asignar.")):null;
-    modal("Detalle de ticket",el("p",{},"Total: "+money(t.total)),msg("Suma leída: "+money(t.calculated)+" · "+t.status),t.reason?el("div",{class:"notice"},t.reason):null,...data.items.map(l=>ticketLineReview(data,l)),link,button("Cerrar",()=>dialog.close(),"wide mt"));
+    modal("Detalle de ticket",el("p",{},"Total: "+money(t.total)),msg("Suma leída: "+money(t.calculated)+" · "+t.status),t.reason?el("div",{class:"notice"},t.reason):null,...data.items.map(l=>ticketLineReview(data,l)),link,t.upload==="GUARDADO"?el("a",{class:"download-original outline wide mt",href:"/api/ticket?"+new URLSearchParams({route:"original",id:t.id}),download:"ticket-original.pdf"},"Descargar PDF original"):null,button("Cerrar",()=>dialog.close(),"wide mt"));
   }catch(e){if(e.status===401)unauthorized();else toast(errorText(e));}
 }
 

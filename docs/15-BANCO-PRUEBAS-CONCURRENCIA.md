@@ -75,3 +75,5 @@ Conservar los 191 casos funcionales del doc 09. G2 requiere aprobar ruta real de
 - G2-01/14: seis GET reales sin sesión de aplicación a lista, histórico, avisos, tickets, push y tarea diaria devuelven 401; no acredita rechazo de POST, canje/revocación ni mínimo privilegio final.
 
 - Banco `tests/g2-local-http.test.cjs` añadido, pendiente CI; API real y esquema real sobre réplica local desechable, no equivale a Preview/Atlas.
+
+- Banco local CI 47533290276: 38/38 correctas; evidencia de G2-03/04/05/06/07/08/09/10/11/14 a nivel API real sobre réplica local, no entorno remoto ni solapamiento interno instrumentado. G2-15 recuperación autorizada implementada; unit tests y nuevo CI pendientes, no recuperación real confirmada.
