@@ -1,6 +1,7 @@
 // Full schema restoration check, CI fixture only. Never connect to Atlas here.
 const source="compra_padres_g2_0123456789abcdef0123",target="compra_padres_g2_abcdef0123456789abcd";
-if(process.env.CP_LOCAL_G2!=="true"||db.getMongo().host!=="127.0.0.1:27017")throw Error("Local fixture only");
+const hello=db.adminCommand({hello:1});
+if(process.env.CP_LOCAL_G2!=="true"||hello.setName!=="rs0"||hello.me!=="127.0.0.1:27017")throw Error("Local fixture only");
 const src=db.getSiblingDB(source),dst=db.getSiblingDB(target);
 function stable(v){if(v===null||typeof v!=="object")return v;if(Array.isArray(v))return v.map(stable);return Object.fromEntries(Object.keys(v).sort().map(k=>[k,stable(v[k])]));}
 function canon(v){return JSON.stringify(stable(EJSON.serialize(v,{relaxed:false})));}
@@ -8,6 +9,7 @@ let n=0;
 function check(name,condition){if(!condition)throw Error("FAIL "+name);n++;print("OK G2 BACKUP: "+name);}
 const names=src.getCollectionNames().sort();
 check("13 collections",names.length===13&&canon(names)===canon(dst.getCollectionNames().sort()));
+check("all thirteen collections have sample records",names.every(name=>src.getCollection(name).countDocuments({})>0));
 for(const name of names){
  const a=src.getCollection(name),b=dst.getCollection(name);
  check(name+" BSON contents",canon(a.find({}).sort({_id:1}).toArray())===canon(b.find({}).sort({_id:1}).toArray()));

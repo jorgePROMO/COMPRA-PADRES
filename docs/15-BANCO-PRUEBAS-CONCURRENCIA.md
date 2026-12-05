@@ -82,3 +82,5 @@ Conservar los 191 casos funcionales del doc 09. G2 requiere aprobar ruta real de
 
 - G2-15: responsable confirma descarga del PDF original en preview autorizado, ruta con verificación de huella previa. Falta denegación directa anónima Blob y escenarios de fallos entre servicios.
 - G2-16: añadida restauración de las 13 colecciones de la réplica CI tras banco HTTP, pendiente ejecución. No cubre copia de originales Blob ni respaldo de producción.
+
+- Primer CI restauración integral: 28 documentos sin fallos, verificación posterior no ejecutada por guard incorrecto. Segundo ensayo corrige guard y puebla las 13 colecciones, pendiente resultado.

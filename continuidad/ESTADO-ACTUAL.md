@@ -210,3 +210,6 @@ CI 47533495132 jobs 145715708051 y 145715708285 éxito; 40/40 controles HTTP loc
 
 ## Descarga autorizada confirmada y restauración integral preparada (2026-12-05)
 Responsable confirma descarga y apertura correcta del PDF original en v0.8.9. La ruta ejecuta verificación SHA-256 antes de entregar; evidencia física de recuperación autorizada Blob, no prueba acceso directo anónimo ni verifica cuatro originales individualmente. Se amplía banco CI con mongodump/mongorestore de la réplica local tras pruebas HTTP; restauración con otro nombre, 13 colecciones y comparación BSON, índices (incluido orden de claves), opciones/validadores, cantidades, histórico, operaciones y estados de dispositivos. Sin exportar artefactos, secretos ni conectar a Atlas. Ejecución CI pendiente. No se modifican datos actuales.
+
+## Ajuste del banco de restauración (2026-12-05)
+CI 47533973979: banco HTTP 40/40, mongorestore recupera 28 documentos sin errores; verificador se detuvo por condición incorrecta db.getMongo().host. Sustituida por hello.setName y hello.me de la réplica local, mantenida bandera CI. Se añade semilla exclusivamente sintética en las siete colecciones vacías (incluido registro de entrega), para comparar registros en las 13 colecciones. Referencia PDF ficticia sin bytes en Blob; no equivale a recuperación del archivo. Nuevo CI pendiente.
