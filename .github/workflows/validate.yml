@@ -79,6 +79,12 @@ jobs:
         env:
           CP_LOCAL_G2: 'true'
         run: node tests/g2-storage-recovery.test.cjs
+      - name: Verify complex reconciliation and encrypted joint database/PDF recovery
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker exec -e COMPRA_PADRES_SCHEMA_DB=compra_padres_g2_22222222222222222222 cp-g2 mongosh --quiet --file /schema/01-indices.mongodb.js --file /schema/02-validadores-configuracion.mongodb.js --file /schema/10-esquema-tecnico.mongodb.js --file /schema/13-inicializar-aplicacion-prueba.mongodb.js
+          CP_LOCAL_G2=true node tests/g2-joint-recovery.test.cjs
       - name: Enforce exact collection role on authenticated local replica
         shell: bash
         run: |

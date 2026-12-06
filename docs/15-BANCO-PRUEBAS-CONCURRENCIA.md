@@ -116,3 +116,5 @@ Conservar los 191 casos funcionales del doc 09. G2 requiere aprobar ruta real de
 - G2-01/15: quinto PDF ficticio subido y validado bajo rol mínimo; suma exacta, identificación canónica y SHA-256 del archivo entregado coincidente con registro Atlas. Pendiente conciliación explícita y recuperación conjunta de archivos/datos.
 
 - G2-01/15: vinculación y conciliación real de ticket 05 bajo rol mínimo confirmadas por capturas y Atlas; estimación histórica intacta, total real asignado CASA 0,95, sin asignar cero, lista siguiente conservada. No acredita otros tipos de conciliación ni concurrencia.
+
+- G2-15/16: preparado banco CI de conciliación multibase y recuperación conjunta cifrada en réplica desechable, archivos privados simulados. Pendiente ejecución; recuperación real Atlas/Blob no acreditada.

@@ -1,10 +1,10 @@
 "use strict";
 // A completely invented, deterministic single-page digital PDF, no receipt originals.
-function pdf({total="6,10",extra=""}={}){
+function pdf({total="6,10",extra="",invoice="0000-000-000000"}={}){
   const literal=s=>"("+s.replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)").replace(/€/g,"\\200").replace(/ó/g,"\\363")+")";
   const line=(x,y,s)=>"BT /F1 10 Tf 1 0 0 1 "+x+" "+y+" Tm "+literal(s)+" Tj ET\n";
   let contents=line(20,560,"MERCADONA - TICKET FICTICIO")+
-    line(20,540,"01/02/2026 10:30 OP: 0")+line(20,520,"FACTURA SIMPLIFICADA: 0000-000-000000")+
+    line(20,540,"01/02/2026 10:30 OP: 0")+line(20,520,"FACTURA SIMPLIFICADA: "+invoice)+
     line(20,500,"Cnt.")+line(60,500,"Descripción")+line(245,500,"P. Unit")+line(330,500,"Importe")+
     line(20,480,"3")+line(60,480,"BOTE FICTICIO")+line(245,480,"1,20")+line(330,480,"3,60")+
     line(60,460,"FRUTA FICTICIA")+line(60,440,"1,250 kg")+line(245,440,"2,00 €/kg")+line(330,440,"2,50")+
