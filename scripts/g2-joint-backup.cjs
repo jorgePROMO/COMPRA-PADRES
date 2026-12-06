@@ -63,29 +63,40 @@ function selftest(){
  assert.throws(()=>manifest({...m,database:"production"}));
  p.fill(0);console.log("9 encrypted backup package checks passed");
 }
+// Fixed stage labels only: never print assertion values, paths, manifests or secrets.
+let stage="arguments";
+function loadInputs(args){
+ stage="initial manifest";const m=loadManifest(args[0]);
+ stage="final manifest and stability";assert.deepEqual(m,loadManifest(args[1]));
+ stage="PDF files, type and size";const files=fs.readdirSync(args[3]).filter(x=>x.toLowerCase().endsWith(".pdf")).map(x=>bounded(path.join(args[3],x),maxPdf));
+ for(const b of files)pdfValid(b);
+ stage="BSON gzip archive";const archive=bounded(args[2],maxArchive);archiveValid(archive);
+ stage="original hashes and package structure";const b=bundle(m,archive,files);verify(b);return b;
+}
 async function main(){
  const [mode,...args]=process.argv.slice(2);
- if(mode==="selftest"&&args.length===0){selftest();return;}
- if(!["seal","verify","extract"].includes(mode)||args.length!==({seal:5,verify:1,extract:2}[mode]))throw Error("Usage: seal BEFORE.json AFTER.json ARCHIVE.gz PDF_DIR OUTPUT.cpb | verify FILE.cpb | extract FILE.cpb NEW_PRIVATE_DIR | selftest");
- let p=await hidden("Backup passphrase (not displayed): "),again;
+ if(mode==="selftest"&&args.length===0){stage="selftest";selftest();return;}
+ if(!["preflight","seal","verify","extract"].includes(mode)||args.length!==({preflight:4,seal:5,verify:1,extract:2}[mode]))throw Error("Invalid arguments");
+ const b=["preflight","seal"].includes(mode)?loadInputs(args):null;
+ if(mode==="preflight"){console.log("PREFLIGHT OK:",b.manifest.collections.length,"collections,",b.manifest.collections.reduce((sum,c)=>sum+c.count,0),"documents,",b.originals.length,"PDFs; matching SHA-256 and manifests. No encrypted file created.");return;}
+ stage="passphrase input";let p=await hidden("Backup passphrase (not displayed): "),again;
  try{
+  stage="passphrase minimum length";assert.ok(p.length>=16);
   if(mode==="seal"){
-   again=await hidden("Repeat passphrase: ");assert.ok(p.equals(again),"Passphrases do not match");
-   const [before,after,archive,dir,out]=args,m=loadManifest(before);assert.deepEqual(m,loadManifest(after),"Database changed during export; retry from a stable source");
-   const files=fs.readdirSync(dir).filter(x=>x.toLowerCase().endsWith(".pdf")).map(x=>bounded(path.join(dir,x),maxPdf));
-   const b=bundle(m,bounded(archive,maxArchive),files),e=seal(b,p);assert.deepEqual(open(e,p),b);
-   fs.writeFileSync(out,e,{flag:"wx",mode:0o600});
-   assert.deepEqual(open(bounded(out,maxEnvelope),p),b);report(b);console.log("Encrypted file written; do not delete the original inputs until restoration is verified.");
+   stage="passphrase confirmation";again=await hidden("Repeat passphrase: ");assert.ok(p.equals(again));
+   stage="encryption and in-memory verification";const e=seal(b,p);assert.deepEqual(open(e,p),b);
+   stage="write encrypted file";fs.writeFileSync(args[4],e,{flag:"wx",mode:0o600});
+   stage="read back and authenticate encrypted file";assert.deepEqual(open(bounded(args[4],maxEnvelope),p),b);report(b);console.log("Encrypted file written; do not delete the original inputs until restoration is verified.");
   }else{
-   const b=open(bounded(args[0],maxEnvelope),p);report(b);
+   stage="authenticate and verify encrypted file";const restored=open(bounded(args[0],maxEnvelope),p);report(restored);
    if(mode==="extract"){
-    const dir=path.resolve(args[1]);fs.mkdirSync(dir,{mode:0o700});
-    fs.writeFileSync(path.join(dir,"archive.gz"),Buffer.from(b.archive,"base64"),{flag:"wx",mode:0o600});
-    fs.writeFileSync(path.join(dir,"manifest.json"),JSON.stringify(b.manifest,null,2),{flag:"wx",mode:0o600});
-    for(const f of b.originals)fs.writeFileSync(path.join(dir,f.sha256+".pdf"),Buffer.from(f.bytes,"base64"),{flag:"wx",mode:0o600});
+    stage="extract into new private directory";const dir=path.resolve(args[1]);fs.mkdirSync(dir,{mode:0o700});
+    fs.writeFileSync(path.join(dir,"archive.gz"),Buffer.from(restored.archive,"base64"),{flag:"wx",mode:0o600});
+    fs.writeFileSync(path.join(dir,"manifest.json"),JSON.stringify(restored.manifest,null,2),{flag:"wx",mode:0o600});
+    for(const f of restored.originals)fs.writeFileSync(path.join(dir,f.sha256+".pdf"),Buffer.from(f.bytes,"base64"),{flag:"wx",mode:0o600});
     console.log("Extracted into a new local directory. Plaintext; keep private and remove after restoration.");
    }
   }
  }finally{p.fill(0);again?.fill(0);}
 }
-if(require.main===module)main().catch(e=>{console.error("Backup stopped:",e instanceof assert.AssertionError?"Validation failed; no successful backup claimed.":e.message);process.exitCode=1;});
+if(require.main===module)main().catch(()=>{console.error("Backup stopped at: "+stage+". No successful backup claimed.");process.exitCode=1;});
