@@ -14,7 +14,7 @@ delete process.env.PUSH_TEST_ENABLED;delete process.env.TICKET_TEST_UPLOADS;
 const dbPath=require.resolve("../lib/db.cjs");
 // Inject the local connection only; the actual API, auth and business code are unchanged.
 require.cache[dbPath]={id:dbPath,filename:dbPath,loaded:true,exports:{database:async()=>({client,db})}};
-const handler=require("../api/compra.js"), ticket=require("../api/ticket.js"),push=require("../api/push.js");
+const handler=require("../api/compra.js"), ticket=require("../api/ticket.js"),push=require("../api/push.js"),A=require("../lib/auth.cjs");
 const token=()=>randomBytes(32).toString("base64url"),hash=x=>createHash("sha256").update(x).digest("hex");
 const prefs={general:false,cambios_precio:false,nuevos_productos:false,ticket_pendiente:false,compra_finalizada:false};
 let checks=0,server,base;
@@ -98,6 +98,26 @@ async function main(){
   await db.collection("dispositivos").updateOne({dispositivo_id:ids[0]},{$set:{estado:"REVOCADO",revocado_en:new Date()},$unset:{sesion_hash:"",suscripcion_cifrada:""},$inc:{version:new Int32(1)}});
   check("revoked session cannot read or write",(await call("state",{cookie:ca})).status===401&&(await mutation(ca,op(next.purchaseId,"add",{productId:null,name:"G2 FICTICIO",destination:"CASA",mode:"UD",quantity:"1"}))).status===401);
   check("other session unaffected",(await state(cb)).purchaseId===next.purchaseId);
+  // Absolute session expiry is enforced even if a stale browser still sends the cookie.
+  const expired=token(),expiredCookie="__Host-cp_session="+expired;
+  await db.collection("dispositivos").insertOne({dispositivo_id:"ci_session_expired",estado:"ACTIVO",creado_en:new Date(Date.now()-(A.SESSION_SECONDS+60)*1000),version:new Int32(1),preferencias_push:prefs,sesion_hash:hash(expired)});
+  check("expired active session cannot read or write",(await call("state",{cookie:expiredCookie})).status===401&&(await mutation(expiredCookie,op(next.purchaseId,"add",{productId:null,name:"EXPIRED FICTICIO",destination:"CASA",mode:"UD",quantity:"1"}))).status===401);
+  check("expired session cannot fetch push settings or tickets",(await call("x",{cookie:expiredCookie,endpoint:"push"})).status===401&&(await call("x",{cookie:expiredCookie,endpoint:"ticket"})).status===401);
+  check("expired session leaves purchase unchanged",(await state(cb)).version===next.version);
+  // Deterministic stale-snapshot race: read the valid session inside a transaction,
+  // commit revocation outside it, then try the guarded write from the old snapshot.
+  const raceToken=token(),raceReq={headers:{cookie:"__Host-cp_session="+raceToken}};
+  await db.collection("dispositivos").insertOne({dispositivo_id:"ci_race_revocation",estado:"ACTIVO",creado_en:new Date(),version:new Int32(1),preferencias_push:prefs,sesion_hash:hash(raceToken)});
+  const race=client.startSession();
+  try{
+    race.startTransaction({readConcern:{level:"snapshot"},writeConcern:{w:"majority"}});
+    assert.equal((await A.device(db,raceReq,race)).dispositivo_id,"ci_race_revocation");
+    await db.collection("dispositivos").updateOne({dispositivo_id:"ci_race_revocation"},{$set:{estado:"REVOCADO",revocado_en:new Date()},$unset:{sesion_hash:"",suscripcion_cifrada:""},$inc:{version:new Int32(1)}});
+    await assert.rejects(A.guardWrite(db,raceReq,race),err=>err.code===112||err.hasErrorLabel?.("TransientTransactionError"));
+    check("stale authorization snapshot conflicts with committed revocation",true);
+  }finally{if(race.inTransaction())await race.abortTransaction();await race.endSession();}
+  await assert.rejects(A.device(db,raceReq),err=>err.status===401);
+  check("revocation survives conflict and retry",(await state(cb)).version===next.version);
   console.log("G2 real handler / local replica checks passed:",checks);
  }finally{if(server)await new Promise(resolve=>server.close(resolve));await client.close();}
 }
