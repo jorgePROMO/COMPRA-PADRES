@@ -21,12 +21,16 @@ module.exports=async(req,res)=>{
   try{
     if(!["GET","POST"].includes(req.method))fail(405,"Método no permitido");
     if(req.method==="POST")A.checkOrigin(req);
-    const {client,db}=await database();
     const url=new URL(req.url,"http://internal");
     const route=url.searchParams.get("route")||"state";
+    // Deny missing/malformed credentials before acquiring any database connection.
+    const enrollment=req.method==="POST"&&route==="enroll";
+    if(!enrollment)A.requireCookie(req);
+    const data=req.method==="POST"?await body(req):undefined;
+    if(enrollment&&!A.isToken(data.token))fail(401,"Código incorrecto o caducado");
+    const {client,db}=await database();
     if(req.method==="POST"){
-      const data=await body(req);
-      if(route==="enroll"){res.setHeader("Set-Cookie",await A.enroll(db,data.token));return send(200,{ok:true});}
+      if(enrollment){res.setHeader("Set-Cookie",await A.enroll(db,data.token));return send(200,{ok:true});}
       if(route==="auditRole"){await A.device(db,req);const report=await RoleAudit.audit(db);await A.device(db,req);return send(200,report);}
       if(route!=="mutate")fail(404,"Ruta no encontrada");
       const result=await S.mutate(client,db,req,data);

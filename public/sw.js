@@ -1,6 +1,6 @@
 "use strict";
 // Cache static shell only. Never intercept API calls or cache purchase data.
-const CACHE="compra-padres-shell-v11";
+const CACHE="compra-padres-shell-v12";
 const ASSETS=["/","/app.css","/app.js","/manifest.webmanifest","/intro.js","/branding/icon-32.png","/branding/icon-48.png","/branding/icon-180.png","/branding/icon-192.png","/branding/icon-512.png","/branding/icon-maskable-512.png","/branding/intro.webp"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS))));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith("compra-padres-shell-")&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));

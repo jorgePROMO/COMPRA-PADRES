@@ -17,6 +17,7 @@ module.exports=async(req,res)=>{
   try{
     if(!["GET","POST"].includes(req.method))fail(405,"Método no permitido");
     if(req.method==="POST")A.checkOrigin(req);
+    A.requireCookie(req);
     const {client,db}=await database();await A.device(db,req);
     const url=new URL(req.url,"http://internal");
     if(req.method==="GET"){

@@ -13,7 +13,8 @@ process.env.APP_ORIGIN=fakeOrigin;
 delete process.env.PUSH_TEST_ENABLED;delete process.env.TICKET_TEST_UPLOADS;
 const dbPath=require.resolve("../lib/db.cjs");
 // Inject the local connection only; the actual API, auth and business code are unchanged.
-require.cache[dbPath]={id:dbPath,filename:dbPath,loaded:true,exports:{database:async()=>({client,db})}};
+let databaseCalls=0;
+require.cache[dbPath]={id:dbPath,filename:dbPath,loaded:true,exports:{database:async()=>{databaseCalls++;return {client,db};}}};
 const handler=require("../api/compra.js"), ticket=require("../api/ticket.js"),push=require("../api/push.js"),A=require("../lib/auth.cjs");
 const token=()=>randomBytes(32).toString("base64url"),hash=x=>createHash("sha256").update(x).digest("hex");
 const prefs={general:false,cambios_precio:false,nuevos_productos:false,ticket_pendiente:false,compra_finalizada:false};
@@ -44,6 +45,8 @@ async function main(){
   check("anonymous privacy audit denied",(await call("auditOriginals",{endpoint:"ticket"})).status===401);
   check("anonymous original denied",(await call("original&id=fixture",{endpoint:"ticket"})).status===401);
   check("anonymous push settings denied",(await call("x",{endpoint:"push"})).status===401);
+  check("malformed enrollment rejected",(await call("enroll",{body:{token:"invalid"}})).status===401);
+  check("anonymous and malformed requests never reach database",databaseCalls===0);
   check("wrong origin rejected",(await call("enroll",{body:{token:codes[0]},origin:"https://invalid.example"})).status===403);
   check("expired token rejected",(await call("enroll",{body:{token:codes[2]}})).status===401);
   const enroll=await Promise.all([call("enroll",{body:{token:codes[0]}}),call("enroll",{body:{token:codes[0]}})]);

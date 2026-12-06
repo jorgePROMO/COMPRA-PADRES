@@ -4,6 +4,7 @@ const main=$("main"),dialog=$("dialog");
 let state=null,page="shop",view="pending",dest="CASA",busy=false,stale=true,pendingOperation=null,refreshId=0,searchId=0,searchTimer,toastTimer,authorized=false;
 const expandedProducts=new Set();
 let expansionPurchase=null;
+let awaitingEnrollment=false,refreshInFlight=0,refreshFailures=0,nextRefreshAt=0,retryAllowedAt=0;
 const euro=new Intl.NumberFormat("es-ES",{style:"currency",currency:"EUR"});
 const decimal=new Intl.NumberFormat("es-ES",{maximumFractionDigits:3,useGrouping:false});
 const cash=n=>n===null?"Precio pendiente":euro.format(n/100);
@@ -37,13 +38,17 @@ function controls(){
   for(const b of document.querySelectorAll("[data-mutation]"))b.disabled=blocked();
 }
 function act(text,on,cls=""){const b=button(text,on,cls,blocked());b.dataset.mutation="1";return b;}
-class ApiError extends Error{constructor(status,message){super(message);this.status=status;}}
+class ApiError extends Error{constructor(status,message,retryAfter=0){super(message);this.status=status;this.retryAfter=retryAfter;}}
+function rateDelay(res){const raw=res.headers?.get?.("retry-after");if(!raw)return 60000;const seconds=Number(raw);const delay=Number.isFinite(seconds)?seconds*1000:Date.parse(raw)-Date.now();return Math.max(10000,Math.min(600000,Number.isFinite(delay)?delay:60000));}
+function refreshBackoff(e){refreshFailures++;const exponential=Math.min(120000,10000*2**Math.min(refreshFailures-1,4));nextRefreshAt=Date.now()+Math.max(exponential,e.status===429?(e.retryAfter||60000):0);}
+function automaticRefresh(){if(!document.hidden&&!busy&&!pendingOperation&&!awaitingEnrollment&&!refreshInFlight&&Date.now()>=nextRefreshAt)refresh();}
 async function api(route,body,params={}){
   const q=new URLSearchParams({route,...params}),controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
   try{
     const options={cache:"no-store",credentials:"same-origin",signal:controller.signal};
     if(body!==undefined){options.method="POST";options.headers={"Content-Type":"application/json"};options.body=JSON.stringify(body);}
     const res=await fetch("/api/compra?"+q,options);
+    if(res.status===429)throw new ApiError(429,"Demasiadas peticiones. Vuelve a intentarlo en unos instantes.",rateDelay(res));
     let json;try{json=await res.json();}catch{throw new ApiError(res.status>=400?res.status:503,"Respuesta no disponible");}
     if(!res.ok)throw new ApiError(res.status,json.error||"No se pudo completar");
     return json;
@@ -51,6 +56,8 @@ async function api(route,body,params={}){
 }
 function errorText(e){return e instanceof ApiError?e.message:"Sin conexión con la aplicación";}
 function unauthorized(){
+  if(awaitingEnrollment&&!authorized)return;
+  awaitingEnrollment=true;refreshFailures=0;nextRefreshAt=0;retryAllowedAt=0;
   expandedProducts.clear();expansionPurchase=null;refreshId++;searchId++;state=null;authorized=false;stale=true;pendingOperation=null;busy=false;
   $("nav").hidden=true;$("alerts").disabled=true;$("settings").disabled=true;$("alert-count").hidden=true;
   if(dialog.open)dialog.close();
@@ -69,11 +76,11 @@ function enrollment(){
 }
 async function refresh(){
   if(busy)return;
-  const seq=++refreshId;
+  const seq=++refreshId;refreshInFlight++;
   try{
     const data=await api("state");
     if(seq!==refreshId)return;
-    const was=authorized;state=data;authorized=true;stale=false;
+    const was=authorized;state=data;authorized=true;stale=false;awaitingEnrollment=false;refreshFailures=0;nextRefreshAt=0;
     $("nav").hidden=false;$("alerts").disabled=false;$("settings").disabled=false;
     $("alert-count").hidden=!state.alertCount;$("alert-count").textContent=String(state.alertCount);
     status("Lista sincronizada · "+new Date().toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"}));
@@ -81,9 +88,9 @@ async function refresh(){
   }catch(e){
     if(seq!==refreshId)return;
     if(e.status===401){unauthorized();return;}
-    stale=true;status(errorText(e)+" · No se han confirmado cambios.",true);
+    stale=true;refreshBackoff(e);status(errorText(e)+" · No se han confirmado cambios.",true);
     if(!authorized)main.replaceChildren(panel(el("h2",{},"No hay conexión"),msg("La aplicación aún no puede acceder a la lista compartida."),button("Volver a intentar",refresh,"primary wide mt")));
-  }finally{controls();}
+  }finally{refreshInFlight--;controls();}
 }
 function show(next){
   if(!authorized)return;page=next;searchId++;clearTimeout(searchTimer);
@@ -226,15 +233,17 @@ async function mutate(payload){
 }
 async function retry(){
   if(!pendingOperation||busy)return;
+  if(Date.now()<retryAllowedAt){toast("Espera unos instantes y reintenta el mismo cambio.");return;}
   busy=true;refreshId++;controls();
   if(dialog.open)dialog.close();
   try{
     const result=await api("mutate",pendingOperation);
-    pendingOperation=null;
+    pendingOperation=null;retryAllowedAt=0;
     if(result.results){const ok=result.results.filter(r=>r.ok).length;toast(ok+" precios aceptados · "+(result.results.length-ok)+" pendientes");}
     else toast("Cambio guardado");
   }catch(e){
     if(e.status===401){unauthorized();return;}
+    if(e.status===429){stale=true;retryAllowedAt=Date.now()+(e.retryAfter||60000);status("Demasiadas peticiones. Reintenta el mismo cambio después de unos instantes.",true);return;}
     if(e.status&&e.status<500){pendingOperation=null;toast(errorText(e));}
     else{stale=true;status("No se ha podido confirmar el cambio. Reintenta la misma operación.",true);return;}
   }finally{busy=false;controls();}
@@ -435,8 +444,8 @@ async function ticketDetail(id){
 for(const b of $("nav").querySelectorAll("button"))b.addEventListener("click",()=>show(b.dataset.page));
 $("alerts").addEventListener("click",()=>show("alerts"));$("settings").addEventListener("click",()=>show("settings"));$("retry").addEventListener("click",retry);
 $("alerts").disabled=true;$("settings").disabled=true;
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh();});
-window.addEventListener("online",refresh);window.addEventListener("offline",()=>{stale=true;status("Sin conexión · la lista puede no estar actualizada",true);controls();});
-setInterval(()=>{if(!document.hidden&&!busy&&!pendingOperation)refresh();},10000);
+document.addEventListener("visibilitychange",automaticRefresh);
+window.addEventListener("online",()=>{if(!awaitingEnrollment&&!pendingOperation&&!busy){refreshFailures=0;nextRefreshAt=0;automaticRefresh();}});window.addEventListener("offline",()=>{stale=true;status("Sin conexión · la lista puede no estar actualizada",true);controls();});
+setInterval(automaticRefresh,10000);
 if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});
 refresh();

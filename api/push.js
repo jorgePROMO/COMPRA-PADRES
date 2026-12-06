@@ -14,6 +14,7 @@ module.exports=async(req,res)=>{
       const {db}=await database();await Push.daily(db);return send(200,{sent:await Push.drain(db,6)});
     }
     if(req.method==="POST")A.checkOrigin(req);
+    A.requireCookie(req);
     const {db}=await database();
     if(req.method==="GET")return send(200,await Push.settings(db,req));
     if(route==="retry")return send(200,await Push.retryOwn(db,req));
