@@ -38,6 +38,8 @@ jobs:
         run: npm run build
       - name: Run unit tests
         run: npm test
+      - name: Verify encrypted backup package utility
+        run: node scripts/g2-joint-backup.cjs selftest
       - name: Run actual synthetic PDF extraction
         run: npm run test:pdf
 
@@ -85,6 +87,12 @@ jobs:
           set -euo pipefail
           docker exec -e COMPRA_PADRES_SCHEMA_DB=compra_padres_g2_22222222222222222222 cp-g2 mongosh --quiet --file /schema/01-indices.mongodb.js --file /schema/02-validadores-configuracion.mongodb.js --file /schema/10-esquema-tecnico.mongodb.js --file /schema/13-inicializar-aplicacion-prueba.mongodb.js
           CP_LOCAL_G2=true node tests/g2-joint-recovery.test.cjs
+      - name: Verify read-only backup manifest on the joint fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker exec -e COMPRA_PADRES_BACKUP_SOURCE=compra_padres_g2_22222222222222222222 -e COMPRA_PADRES_BACKUP_MANIFEST=/tmp/cp-g2-manifest.json cp-g2 mongosh 'mongodb://127.0.0.1:27017/?directConnection=true' --quiet --file /schema/17-manifiesto-respaldo.mongodb.js
+          docker exec cp-g2 sh -c 'test -s /tmp/cp-g2-manifest.json'
       - name: Verify push reminder queue with simulated provider
         shell: bash
         run: |
