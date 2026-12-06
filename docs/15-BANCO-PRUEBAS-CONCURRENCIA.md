@@ -136,3 +136,5 @@ Conservar los 191 casos funcionales del doc 09. G2 requiere aprobar ruta real de
 - G2-01/14/17: CI 47624898095 correcto, 51 HTTP locales, nuevas pruebas de revocación/expiración/entrada sin DB, DOM backoff, resto de bancos correctos. Preview v0.8.12 READY y 401 de tres rutas vía conector. WAF pendiente, no acreditar prueba remota completa.
 
 - G2-17: regla WAF configurada manualmente y banco HTTP independiente acotado preparado, pendiente ejecución.
+
+- G2-17: ejecución 47630547798 confirma 429 real, acceso estático no afectado y recuperación de ventana; 17 sondas anónimas correctas. Concurrencia autenticada pendiente de ejecución desde PC con dos sesiones temporales y lista ficticia intacta al inicio.
