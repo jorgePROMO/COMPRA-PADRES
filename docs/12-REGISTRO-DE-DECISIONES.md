@@ -127,3 +127,5 @@ Aprobación expresa del responsable: «Autorizo la opción A. Mantén el coste d
 | D-085 | APROBADA | 2026-12-05: productos plegados por defecto con resumen de cantidades por destino y controles al desplegar. Permitir quitar producto de pendientes. Implementación: retirada por destino con confirmación, sin alterar carro ni otro destino; se mantiene reducción parcial. |
 
 | D-086 | APROBADA | 2026-12-05: recoger todas las cantidades pendientes del mismo producto de ambos destinos de una vez; un precio provisional común por referencia y base comparable en la compra activa, sin cambiar catálogo/histórico. Conservar recogida individual y suma específica de etiquetas de paquetes variables. |
+
+| D-087 | APROBADA (compra y conexión); detalle técnico adoptado | 2026-12-06: responsable elige y compra micompra.casa en Vercel, autoriza conexión al proyecto. Se reserva raíz para producción tras G2; pruebas.micompra.casa asociado solo a pruebas-vercel. DNS y HTTPS pendientes. Mantener autorización propia y no alterar protección global ni activar producción. |
