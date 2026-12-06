@@ -134,3 +134,5 @@ Conservar los 191 casos funcionales del doc 09. G2 requiere aprobar ruta real de
 - CI 47624727780: banco MongoDB integrado completo correcto (incluye 51 HTTP con cero llamadas DB en entrada anónima/malformada). Validación DOM anterior falla porque JSDOM simula página oculta por defecto y el ensayo de reconexión espera refresco en primer plano. Se configura ese ensayo como visible, sin modificar lógica ni aserciones. Repetir CI completo; candidato todavía no desplegado.
 
 - G2-01/14/17: CI 47624898095 correcto, 51 HTTP locales, nuevas pruebas de revocación/expiración/entrada sin DB, DOM backoff, resto de bancos correctos. Preview v0.8.12 READY y 401 de tres rutas vía conector. WAF pendiente, no acreditar prueba remota completa.
+
+- G2-17: regla WAF configurada manualmente y banco HTTP independiente acotado preparado, pendiente ejecución.

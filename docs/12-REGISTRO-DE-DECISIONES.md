@@ -131,3 +131,5 @@ Aprobación expresa del responsable: «Autorizo la opción A. Mantén el coste d
 | D-087 | APROBADA (compra y conexión); detalle técnico adoptado | 2026-12-06: responsable elige y compra micompra.casa en Vercel, autoriza conexión al proyecto. Se reserva raíz para producción tras G2; pruebas.micompra.casa asociado solo a pruebas-vercel. DNS y HTTPS pendientes. Mantener autorización propia y no alterar protección global ni activar producción. |
 
 | D-088 | DETALLE TÉCNICO EJECUTADO | 2026-12-06: excepción de protección Vercel solo en pruebas.micompra.casa para conseguir acceso PWA estable, comprobación 17/17 sin sesión, sistema propio de autorización intacto. Sin desactivar protección global ni publicar datos reales. |
+
+| D-089 | APROBADA | 2026-12-06: responsable autoriza tarifa WAF mostrada 0,50 USD/millón de peticiones permitidas, bloqueadas gratis. Regla exclusiva API pruebas.micompra.casa 120/60s/IP, 429. No autoriza otros servicios ni producción. |

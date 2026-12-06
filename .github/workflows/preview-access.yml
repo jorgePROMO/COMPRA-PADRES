@@ -10,7 +10,7 @@ permissions:
 jobs:
   public-preview-smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 4
     steps:
       - name: Verify real HTTPS without cookies or deployment bypass
         shell: bash
@@ -43,4 +43,36 @@ jobs:
             await check("/api/push?route=testReminder",401,post(origin,{}));
             console.log("Public preview HTTPS checks passed:",count);
           })().catch(e=>{console.error("Preview check failed:",e.message);process.exitCode=1;});
+          NODE
+      - name: Bounded rate limit check on authorized preview only
+        shell: bash
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const assert=require("node:assert/strict");
+          const origin="https://pruebas.micompra.casa";
+          const get=async path=>{
+            const r=await fetch(origin+path,{redirect:"manual",signal:AbortSignal.timeout(10000),cache:"no-store"});
+            await r.arrayBuffer();
+            return r.status;
+          };
+          (async()=>{
+            const counts={401:0,429:0};
+            // Align with the next minute, avoiding a fixed-window boundary during the burst.
+            const delay=60000-Date.now()%60000+1000;
+            if(delay>1000)await new Promise(r=>setTimeout(r,delay));
+            const start=Date.now();
+            for(let i=0;i<140 && !counts[429];i+=10){
+              const batch=await Promise.all(Array.from({length:10},()=>get("/api/compra?route=state")));
+              for(const status of batch){assert.ok(status===401||status===429,"Unexpected status "+status);counts[status]++;}
+              if(Date.now()-start>45000)break;
+            }
+            console.log("Bounded WAF probe:",JSON.stringify(counts));
+            assert.ok(counts[401]>0&&counts[429]>0,"No rate limit observed in bounded probe");
+            assert.equal(await get("/"),200,"Static shell must remain accessible");
+            // Do not continue hitting the limited route. Wait for the next window.
+            await new Promise(r=>setTimeout(r,60000-Date.now()%60000+2000));
+            assert.equal(await get("/api/compra?route=state"),401,"Normal unauthorized response after window reset");
+            console.log("WAF verified: 429, shell unaffected, window reset");
+          })().catch(e=>{console.error(e.message);process.exitCode=1;});
           NODE
