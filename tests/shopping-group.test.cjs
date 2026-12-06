@@ -7,16 +7,17 @@ const D=require("../lib/domain.cjs");
 const dec=n=>Decimal128.fromString(String(n)),int=n=>new Int32(n);
 const token="a".repeat(43),req={headers:{cookie:"__Host-cp_session="+token}};
 const row=(id,dest,pending,cart,ref="milk",mode="UD",base="DESCONOCIDA")=>({linea_id:id,compra_id:"buy",provisional_id:ref,nombre_libre:"Leche",destino:dest,modalidad:mode,base_precio:base,version:int(1),cantidad_pendiente:dec(pending),cantidad_recogida:dec(cart),cantidad_descartada:dec(0)});
-const data={compras:[{compra_id:"buy",estado:"ABIERTA",version:int(1)}],dispositivos:[{dispositivo_id:"d",estado:"ACTIVO",sesion_hash:hash(token)}],lista_activa:[row("c","CASA",2,1),row("a","ABUELA",1,0),row("other","CASA",1,0,"other"),row("kg","CASA",1,0,"milk","KG","EUR_KG")],operaciones_idempotentes:[],productos:[],avisos:[]};
-const matches=(doc,filter)=>Object.entries(filter).every(([k,v])=>v&&typeof v==="object"&&"$in" in v?v.$in.includes(doc[k]):String(doc[k])===String(v));
+const data={compras:[{compra_id:"buy",estado:"ABIERTA",version:int(1)}],dispositivos:[{dispositivo_id:"d",estado:"ACTIVO",creado_en:new Date(),version:int(1),sesion_hash:hash(token)}],lista_activa:[row("c","CASA",2,1),row("a","ABUELA",1,0),row("other","CASA",1,0,"other"),row("kg","CASA",1,0,"milk","KG","EUR_KG")],operaciones_idempotentes:[],productos:[],avisos:[]};
+const matches=(doc,filter)=>Object.entries(filter).every(([k,v])=>v&&typeof v==="object"&&"$in" in v?v.$in.includes(doc[k]):v&&typeof v==="object"&&"$gt" in v&&"$lte" in v?doc[k]>v.$gt&&doc[k]<=v.$lte:String(doc[k])===String(v));
 const db={collection(name){const rows=data[name];assert.ok(rows,name);return {
  async findOne(filter){const doc=rows.find(x=>matches(x,filter));return doc?{...doc}:null;},
  find(filter){const a=rows.filter(x=>matches(x,filter));return {limit(){return this;},async toArray(){return a.map(x=>({...x}));}};},
  async countDocuments(filter){return rows.filter(x=>matches(x,filter)).length;},
  async updateOne(filter,update){const x=rows.find(y=>matches(y,filter));if(!x)return {matchedCount:0};Object.assign(x,update.$set);for(const [k,v] of Object.entries(update.$inc??{}))x[k]=int(Number(x[k])+Number(v));return {matchedCount:1};},
+ async findOneAndUpdate(filter,update){const x=rows.find(y=>matches(y,filter));if(!x)return null;Object.assign(x,update.$set);for(const [k,v] of Object.entries(update.$inc??{}))x[k]=int(Number(x[k])+Number(v));return {...x};},
  async insertOne(doc){rows.push(doc);return {insertedId:doc.linea_id};}
 };}};
-const client={startSession(){return {async withTransaction(fn){const prior=Object.fromEntries(Object.entries(data).map(([k,rows])=>[k,rows.map(r=>({...r}))]));try{return await fn();}catch(e){for(const k of Object.keys(prior))data[k]=prior[k];throw e;}},async endSession(){}};}};
+const client={startSession(){return {inTransaction(){return true;},async withTransaction(fn){const prior=Object.fromEntries(Object.entries(data).map(([k,rows])=>[k,rows.map(r=>({...r}))]));try{return await fn();}catch(e){for(const k of Object.keys(prior))data[k]=prior[k];throw e;}},async endSession(){}};}};
 let n=0;const run=body=>mutate(client,db,req,{purchaseId:"buy",operationId:"op"+(++n),...body});
 const get=id=>data.lista_activa.find(l=>l.linea_id===id);
 (async()=>{

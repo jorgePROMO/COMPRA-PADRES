@@ -23,5 +23,5 @@ check("one open and one closed purchase",dst.compras.countDocuments({estado:"ABI
 check("four pending units restored",dst.lista_activa.find().toArray().reduce((n,l)=>n+Number(l.cantidad_pendiente.toString()),0)===4);
 check("historical quantity and total preserved",dst.detalle_compras.countDocuments({})===1&&Number(dst.detalle_compras.findOne().cantidad_recogida.toString())===2&&Number(dst.detalle_compras.findOne().importe_estimado_cierre.toString())===3);
 check("operation ledger nonempty",dst.operaciones_idempotentes.countDocuments({})>0);
-check("revoked and active device states restored",dst.dispositivos.countDocuments({estado:"REVOCADO"})===1&&dst.dispositivos.countDocuments({estado:"ACTIVO"})===1);
+check("revoked and active device states restored",dst.dispositivos.countDocuments({estado:"REVOCADO"})===2&&dst.dispositivos.countDocuments({estado:"ACTIVO"})===2&&dst.dispositivos.countDocuments({estado:"PENDIENTE"})===1&&dst.dispositivos.findOne({dispositivo_id:"ci_race_revocation"}).estado==="REVOCADO"&&dst.dispositivos.findOne({dispositivo_id:"ci_session_expired"}).creado_en.getTime()<Date.now()-365*86400000);
 print("G2 full-schema restore checks passed: "+n);
