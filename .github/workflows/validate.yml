@@ -89,7 +89,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          docker exec -e COMPRA_PADRES_SCHEMA_DB=compra_padres_g2_33333333333333333333 cp-g2 mongosh --quiet --file /schema/01-indices.mongodb.js --file /schema/02-validadores-configuracion.mongodb.js --file /schema/10-esquema-tecnico.mongodb.js --file /schema/13-inicializar-aplicacion-prueba.mongodb.js
+          docker exec -e COMPRA_PADRES_SCHEMA_DB=compra_padres_g2_44444444444444444444 cp-g2 mongosh --quiet --file /schema/01-indices.mongodb.js --file /schema/02-validadores-configuracion.mongodb.js --file /schema/10-esquema-tecnico.mongodb.js --file /schema/13-inicializar-aplicacion-prueba.mongodb.js
           CP_LOCAL_G2=true node tests/g2-push-queue.test.cjs
       - name: Enforce exact collection role on authenticated local replica
         shell: bash

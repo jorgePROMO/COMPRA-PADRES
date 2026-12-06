@@ -7,7 +7,7 @@ const Push=require("../lib/push.cjs"),P=require("../lib/push-policy.cjs"),A=requ
 const webPush=require("web-push");
 if(process.env.GITHUB_ACTIONS!=="true"||process.env.CP_LOCAL_G2!=="true")throw Error("CI only");
 const client=new MongoClient("mongodb://127.0.0.1:27017/?replicaSet=rs0&directConnection=true",{serverSelectionTimeoutMS:10000});
-const db=client.db("compra_padres_g2_33333333333333333333");
+const db=client.db("compra_padres_g2_44444444444444444444");
 const q=db.collection("entregas_push"),d=db.collection("dispositivos"),c=db.collection("compras");
 const all={general:true,cambios_precio:true,nuevos_productos:true,ticket_pendiente:true,compra_finalizada:true};
 let checks=0,calls=[],providerError=null;
@@ -32,6 +32,8 @@ async function main(){
   assert.equal(hello.me,"127.0.0.1:27017");assert.equal(hello.setName,"rs0");
   assert.equal((await db.collection("configuracion").findOne({clave:"ingesta_habilitada"})).valor,false);
   assert.equal(await q.countDocuments({}),0);
+  assert.equal(await d.countDocuments({}),0);
+  assert.equal(await c.countDocuments({estado:"CERRADA"}),0);
   Object.assign(process.env,{PUSH_TEST_ENABLED:"true",VAPID_PUBLIC_KEY:"fixture",VAPID_PRIVATE_KEY:"fixture",VAPID_SUBJECT:"https://example.com",PUSH_ENCRYPTION_KEY:randomBytes(32).toString("base64url"),VERCEL_ENV:"preview",MONGODB_DB:db.databaseName});
   webPush.sendNotification=async(sub,body,options)=>{calls.push({device:sub.endpoint.split("/").pop(),body:JSON.parse(body),options});if(providerError)throw providerError;return {statusCode:201};};
   const req=await device("ci_push_a");
