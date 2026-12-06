@@ -458,3 +458,6 @@ Registro activo de avances. Historial técnico completo de v0.1–v0.41 conserva
 
 ## 2026-12-06 — CI push superada y aislamiento corregido
 - 2026-12-06: CI 47634852826 éxito ambos jobs; log confirma 17/17 cola push, 212 controles integrados (51 HTTP, 47 restauración, 15 almacenamiento, 10 precios, 18 conjunto, 17 push, 54 permisos). Revisión posterior detecta que namespace de cola 333... coincide con destino restaurado del banco conjunto; aunque pasó, no acredita aislamiento limpio. Se cambia exclusivamente banco push a 444... y se añade guardia de colecciones técnicas vacías y ninguna compra cerrada previa. Pendiente repetir CI; no cambia código de producción, no despliegue, cron, Atlas ni datos reales.
+
+## 2026-12-06 — CI push aislada superada y lectura Atlas
+- 2026-12-06: repetición CI 47635659561 éxito ambos jobs; logs 17/17 push sobre namespace 444... limpio, 212/212 controles integrados. Atlas de solo lectura confirma Cluster0 FREE IDLE, compra abierta conocida v1 intacta, cinco originales guardados, dos dispositivos nuevo origen ACTIVOS, iPhone con cinco preferencias true y PC false; no existe recordatorio de prueba del nuevo dispositivo hoy. No envío físico acreditado, no respaldo remoto conjunto ni cron. Candidato apto para preview, pendiente confirmar despliegue y recordatorio manual en iPhone. No ingesta ni producción.
