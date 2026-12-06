@@ -47,3 +47,5 @@ Recepción física de la notificación de cierre confirmada con nuevo rol, tras 
 Subida y lectura real del ticket ficticio 05 confirmadas con rol mínimo, incluyendo identificación y huella. Pendiente vinculación/conciliación.
 
 Flujo de vinculación y conciliación de unidad fija del ticket 05 verificado en entorno remoto con rol mínimo. Quedan concurrencia remota y resto de G2.
+
+Dominio de ensayo propio: protección Vercel exceptuada solo para pruebas.micompra.casa, comprobación real 17/17 independiente sin credenciales, origen autorizado exacto, rutas de datos privadas. Dos altas temporales pendientes separadas para PC/PWA; no publicar códigos. No se acredita limitación duradera de tráfico ni sesión revocada remota nuevo origen.

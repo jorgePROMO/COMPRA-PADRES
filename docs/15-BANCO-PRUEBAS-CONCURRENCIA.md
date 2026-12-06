@@ -122,3 +122,5 @@ Conservar los 191 casos funcionales del doc 09. G2 requiere aprobar ruta real de
 - CI 47622457895: banco conjunto parcial 12 controles positivos; falso negativo por orden de enumeración de índices, se corrige comparación canónica y conserva orden de campos compuestos. Repetición pendiente.
 
 - G2-15/16: CI 47622587757, 18/18 controles conjuntos positivos: dos conciliaciones complejas, BSON y PDF cifrados, verificación de huella, restauración de namespace aislado y revocación de sesiones. Blob simulado; no equivale a recuperación remota.
+
+- G2-01/14: 47622880883 intento 2 17/17 desde runner GitHub sin cookies ni bypass: shell/manifest 200, diez GET privados 401, origen incorrecto 403, token inválido y tres POST anónimos 401. Excepción exclusivamente alias pruebas.micompra.casa. Pendiente canje real y revocación en nuevo origen, rechazo credencial DB inválida remota y concurrencia.
