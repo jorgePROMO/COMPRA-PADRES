@@ -84,7 +84,8 @@ async function main(){
   check("all thirteen collections restored",JSON.stringify(collections)===JSON.stringify((await restored.listCollections().toArray()).map(x=>x.name).sort()));
   for(const name of collections){
    const from=await db.collection(name).find({}).sort({_id:1}).toArray(),to=await restored.collection(name).find({}).sort({_id:1}).toArray();assert.deepEqual(to,from,name);
-   assert.deepEqual(await restored.collection(name).indexes(),await db.collection(name).indexes(),name+" indexes");
+   const indexes=async database=>(await database.collection(name).indexes()).map(index=>({...index,key:Object.entries(index.key)})).sort((a,b)=>a.name.localeCompare(b.name));
+   assert.deepEqual(await indexes(restored),await indexes(db),name+" indexes");
    const [f]=await db.listCollections({name}).toArray(),[t]=await restored.listCollections({name}).toArray();assert.deepEqual(t.options,f.options,name+" validators");
   }
   check("BSON contents, indexes and validators match every collection",true);
