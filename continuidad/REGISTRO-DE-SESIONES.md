@@ -440,3 +440,6 @@ Registro activo de avances. Historial técnico completo de v0.1–v0.41 conserva
 
 ## 2026-12-06 — Corrección entorno DOM de reconexión
 - CI 47624727780: banco MongoDB integrado completo correcto (incluye 51 HTTP con cero llamadas DB en entrada anónima/malformada). Validación DOM anterior falla porque JSDOM simula página oculta por defecto y el ensayo de reconexión espera refresco en primer plano. Se configura ese ensayo como visible, sin modificar lógica ni aserciones. Repetir CI completo; candidato todavía no desplegado.
+
+## 2026-12-06 — v0.8.12 validada y publicada en preview
+- 2026-12-06: CI 47624898095 éxito de ambos jobs, incluido DOM de alta y backoff. Se avanza únicamente pruebas-vercel a 3e5b76499e4ca3440254c52611de2be27023fad4; despliegue dpl_ESmCrBMnRwvWjRQL7eAowvf4k4Xm READY. Alias pruebas.micompra.casa apunta al nuevo despliegue y conserva una excepción acotada; SW v12 HTTP 200 no-cache y state/ticket/push 401 no-store vía conector. No prueba autenticada nueva ni prueba independiente nueva todavía. No tocar rol, credenciales, datos reales o raíz. WAF lectura denegada; intervención UI necesaria. Propuesta 120/60s/IP para API del host de pruebas, no activar hasta revisar plan/reglas, verificar 429 con prueba limitada. iPhone nuevo activo; PC pendiente a última lectura.
