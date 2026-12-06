@@ -48,6 +48,20 @@ async function hidden(label){
  function onData(s){for(const c of s){if(c==="\u0003"){finish(Error("Canceled"));return;}if(c==="\r"||c==="\n"){finish();return;}if(c==="\u007f"||c==="\b"){value=value.slice(0,-1);continue;}if(c>=" ")value+=c;}}
  input.on("data",onData);});
 }
+// PowerShell Read-Host -AsSecureString bridge: base64 is transport, not encryption.
+function decodePipe(raw,count){
+ assert.ok(Buffer.isBuffer(raw)&&raw.length<=8192);
+ const lines=raw.toString("ascii").trimEnd().split(/\r?\n/);
+ assert.equal(lines.length,count);
+ const values=[];
+ try{for(const line of lines){assert.ok(/^[A-Za-z0-9+/]+={0,2}$/.test(line));const b=Buffer.from(line,"base64");values.push(b);assert.equal(b.toString("base64"),line);}return values;}
+ catch(e){for(const b of values)b.fill(0);throw e;}
+}
+function pipeSecrets(count){
+ assert.ok(!process.stdin.isTTY,"Redirected private stdin required");
+ const raw=fs.readFileSync(0);
+ try{return decodePipe(raw,count);}finally{raw.fill(0);}
+}
 function selftest(){
  const p=Buffer.from("fixture-only-strong-passphrase"),m={version:1,database:"compra_padres_g2_55555555555555555555",collections:names.map(name=>({name,count:name==="tickets"?2:0,documents_sha256:"a".repeat(64),indexes_sha256:"b".repeat(64),options_sha256:"c".repeat(64)})),originals:[]};
  const a=Buffer.from("%PDF-fixture 1"),b=Buffer.from("%PDF-fixture 2");m.originals=[{id:"one",sha256:sha(a)},{id:"two",sha256:sha(b)}];
@@ -61,7 +75,11 @@ function selftest(){
  assert.throws(()=>verify({...v,archive_sha256:"0".repeat(64)}));
  assert.throws(()=>verify({...v,originals:v.originals.map(x=>({...x,id:"wrong"}))}));
  assert.throws(()=>manifest({...m,database:"production"}));
- p.fill(0);console.log("9 encrypted backup package checks passed");
+ const pipe=Buffer.from(p.toString("base64")+"\r\n"+p.toString("base64")+"\r\n"),pair=decodePipe(pipe,2);
+ assert.ok(pair[0].equals(p)&&pair[1].equals(p));pair.forEach(x=>x.fill(0));pipe.fill(0);
+ assert.throws(()=>decodePipe(Buffer.from("invalid!\n"),1));
+ assert.throws(()=>decodePipe(Buffer.from("YQ==\n"),2));
+ p.fill(0);console.log("12 encrypted backup package and private stdin checks passed");
 }
 // Fixed stage labels only: never print assertion values, paths, manifests or secrets.
 let stage="arguments";
@@ -74,16 +92,17 @@ function loadInputs(args){
  stage="original hashes and package structure";const b=bundle(m,archive,files);verify(b);return b;
 }
 async function main(){
- const [mode,...args]=process.argv.slice(2);
+ const [command,...args]=process.argv.slice(2),piped=["seal-stdin","verify-stdin","extract-stdin"].includes(command),mode=piped?command.slice(0,-6):command;
  if(mode==="selftest"&&args.length===0){stage="selftest";selftest();return;}
  if(!["preflight","seal","verify","extract"].includes(mode)||args.length!==({preflight:4,seal:5,verify:1,extract:2}[mode]))throw Error("Invalid arguments");
  const b=["preflight","seal"].includes(mode)?loadInputs(args):null;
  if(mode==="preflight"){console.log("PREFLIGHT OK:",b.manifest.collections.length,"collections,",b.manifest.collections.reduce((sum,c)=>sum+c.count,0),"documents,",b.originals.length,"PDFs; matching SHA-256 and manifests. No encrypted file created.");return;}
- stage="passphrase input";let p=await hidden("Backup passphrase (not displayed): "),again;
+ stage="passphrase input";let p,again;
  try{
+  if(piped){[p,again]=pipeSecrets(mode==="seal"?2:1);}else p=await hidden("Backup passphrase (not displayed): ");
   stage="passphrase minimum length";assert.ok(p.length>=16);
   if(mode==="seal"){
-   stage="passphrase confirmation";again=await hidden("Repeat passphrase: ");assert.ok(p.equals(again));
+   stage="passphrase confirmation";if(!piped)again=await hidden("Repeat passphrase: ");assert.ok(p.equals(again));
    stage="encryption and in-memory verification";const e=seal(b,p);assert.deepEqual(open(e,p),b);
    stage="write encrypted file";fs.writeFileSync(args[4],e,{flag:"wx",mode:0o600});
    stage="read back and authenticate encrypted file";assert.deepEqual(open(bounded(args[4],maxEnvelope),p),b);report(b);console.log("Encrypted file written; do not delete the original inputs until restoration is verified.");
@@ -97,6 +116,6 @@ async function main(){
     console.log("Extracted into a new local directory. Plaintext; keep private and remove after restoration.");
    }
   }
- }finally{p.fill(0);again?.fill(0);}
+ }finally{p?.fill(0);again?.fill(0);}
 }
 if(require.main===module)main().catch(()=>{console.error("Backup stopped at: "+stage+". No successful backup claimed.");process.exitCode=1;});
