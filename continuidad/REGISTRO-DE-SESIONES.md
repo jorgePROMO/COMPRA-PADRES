@@ -437,3 +437,6 @@ Registro activo de avances. Historial técnico completo de v0.1–v0.41 conserva
 
 ## 2026-12-06 — Protección de entrada y recuperación de conexión
 - 2026-12-06: CI 47624519765 correcto tras ajuste de fixtures (v0.8.12 seguridad de sesión). Se amplía candidato sin cambios de esquema: rechazo de cookies ausentes/malformadas y token de alta malformado antes de abrir conexión MongoDB; nuevo banco cuenta llamadas cero. UI: evitar repintar/borrar formulario de alta por polling, focus o reconexión; backoff exponencial de actualización con Retry-After 429, conservar identificador de operación si 429, recuperar lectura al volver conexión, cache shell v12. Se añade prueba DOM de alta y backoff. Pendiente CI completo y despliegue. No sustituye WAF distribuido ni prueba remota de concurrencia.
+
+## 2026-12-06 — Corrección entorno DOM de reconexión
+- CI 47624727780: banco MongoDB integrado completo correcto (incluye 51 HTTP con cero llamadas DB en entrada anónima/malformada). Validación DOM anterior falla porque JSDOM simula página oculta por defecto y el ensayo de reconexión espera refresco en primer plano. Se configura ese ensayo como visible, sin modificar lógica ni aserciones. Repetir CI completo; candidato todavía no desplegado.
