@@ -1,0 +1,46 @@
+name: Verificar acceso anónimo al dominio de pruebas
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/preview-access.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-preview-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify real HTTPS without cookies or deployment bypass
+        shell: bash
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const assert=require("node:assert/strict");
+          const origin="https://pruebas.micompra.casa";
+          let count=0;
+          async function check(path,status,opts={},validator=()=>{}){
+            const r=await fetch(origin+path,{...opts,redirect:"manual",signal:AbortSignal.timeout(12000)});
+            assert.equal(r.status,status,path);
+            const body=await r.text();
+            if(path.startsWith("/api/"))assert.match(r.headers.get("cache-control")||"",/no-store/);
+            validator(body,r);
+            count++;
+            console.log("OK preview HTTPS:",path,status);
+          }
+          (async()=>{
+            await check("/",200,{},(body,r)=>{assert.match(body,/<title>Mi compra<\/title>/);assert.match(r.headers.get("strict-transport-security")||"",/max-age=/);assert.match(r.headers.get("content-security-policy")||"",/frame-ancestors 'none'/);});
+            await check("/manifest.webmanifest",200,{},body=>{const m=JSON.parse(body);assert.equal(m.name,"Mi compra");assert.equal(m.start_url,"/");assert.equal(m.display,"standalone");});
+            for(const path of ["/api/compra?route=state","/api/compra?route=history","/api/compra?route=alerts","/api/compra?route=habitual","/api/compra?route=search&q=leche","/api/ticket","/api/ticket?route=original&id=missing","/api/push","/api/push?route=daily","/api/ticket?route=auditOriginals"]){
+              await check(path,401,{},body=>assert.equal(typeof JSON.parse(body).error,"string"));
+            }
+            const post=(o,body)=>({method:"POST",headers:{Origin:o,"Content-Type":"application/json"},body:JSON.stringify(body)});
+            await check("/api/compra?route=enroll",403,post("https://invalid.example", {token:"invalid"}));
+            await check("/api/compra?route=enroll",401,post(origin,{token:"invalid"}));
+            await check("/api/compra?route=mutate",401,post(origin,{operationId:"anonymous-probe",purchaseId:"invalid",action:"add",name:"FICTICIO",mode:"UD",destination:"CASA",quantity:"1"}));
+            await check("/api/compra?route=auditRole",401,post(origin,{}));
+            await check("/api/push?route=testReminder",401,post(origin,{}));
+            console.log("Public preview HTTPS checks passed:",count);
+          })().catch(e=>{console.error("Preview check failed:",e.message);process.exitCode=1;});
+          NODE

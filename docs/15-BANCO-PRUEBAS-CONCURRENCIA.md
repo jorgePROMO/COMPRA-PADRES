@@ -120,3 +120,5 @@ Conservar los 191 casos funcionales del doc 09. G2 requiere aprobar ruta real de
 - G2-15/16: preparado banco CI de conciliación multibase y recuperación conjunta cifrada en réplica desechable, archivos privados simulados. Pendiente ejecución; recuperación real Atlas/Blob no acreditada.
 
 - CI 47622457895: banco conjunto parcial 12 controles positivos; falso negativo por orden de enumeración de índices, se corrige comparación canónica y conserva orden de campos compuestos. Repetición pendiente.
+
+- G2-15/16: CI 47622587757, 18/18 controles conjuntos positivos: dos conciliaciones complejas, BSON y PDF cifrados, verificación de huella, restauración de namespace aislado y revocación de sesiones. Blob simulado; no equivale a recuperación remota.
