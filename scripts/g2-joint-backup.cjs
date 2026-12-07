@@ -5,7 +5,7 @@ const crypto=require("node:crypto"),zlib=require("node:zlib");
 const magic=Buffer.from("CP-G2-JOINT-V1\n"),maxArchive=32*1024*1024,maxPdf=4*1024*1024,maxEnvelope=100*1024*1024;
 const sha=b=>crypto.createHash("sha256").update(b).digest("hex");
 const isSha=v=>typeof v==="string"&&/^[a-f0-9]{64}$/.test(v);
-const dbName=v=>typeof v==="string"&&/^compra_padres_g2_[0-9a-f]{20}$/.test(v);
+const dbName=v=>typeof v==="string"&&(/^compra_padres_g2_[0-9a-f]{20}$/.test(v)||(v==="compra_padres"&&process.env.COMPRA_PADRES_BACKUP_REAL==="EXPORT_REAL_REFERENCE_SNAPSHOT"));
 const names=["avisos","compras","configuracion","detalle_compras","detalle_tickets","dispositivos","entregas_push","equivalencias","historico_precios","lista_activa","operaciones_idempotentes","productos","tickets"];
 function manifest(m){
  assert.equal(m.version,1);assert.ok(dbName(m.database));

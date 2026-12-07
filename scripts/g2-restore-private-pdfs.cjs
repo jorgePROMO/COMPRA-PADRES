@@ -8,14 +8,15 @@ function privateUrl(value,pathname){
  const u=new URL(value);assert.ok(u.protocol==="https:"&&u.hostname.endsWith(".private.blob.vercel-storage.com")&&!u.username&&!u.password&&!u.port&&!u.search&&!u.hash&&u.pathname==="/"+pathname);return u.href;
 }
 function prepare(m,target,read){
- assert.ok(m.version===1&&pattern.test(m.database)&&pattern.test(target)&&m.database!==target);
+ const real=m.database==="compra_padres"&&process.env.COMPRA_PADRES_BACKUP_REAL==="EXPORT_REAL_REFERENCE_SNAPSHOT";
+ assert.ok(m.version===1&&(pattern.test(m.database)||real)&&(real?/^compra_padres_recuperacion_[0-9a-f]{20}$/.test(target):pattern.test(target))&&m.database!==target);
  assert.ok(Array.isArray(m.originals)&&m.originals.length<=256&&m.collections.find(x=>x.name==="tickets").count===m.originals.length);
  assert.equal(new Set(m.originals.map(x=>x.sha256)).size,m.originals.length);
  assert.equal(new Set(m.originals.map(x=>x.id)).size,m.originals.length);
  return m.originals.map(x=>{
   assert.ok(typeof x.id==="string"&&x.id.length>=1&&x.id.length<=128&&typeof x.sha256==="string"&&/^[a-f0-9]{64}$/.test(x.sha256));
   const b=read(x.sha256+".pdf");assert.ok(Buffer.isBuffer(b)&&b.length>=5&&b.length<=4*1024*1024&&b.subarray(0,5).toString()==="%PDF-"&&hash(b)===x.sha256);
-  return {...x,bytes:b,pathname:"g2/"+target+"/"+x.sha256+".pdf"};
+  return {...x,bytes:b,pathname:(real?"recovery/":"g2/")+target+"/"+x.sha256+".pdf"};
  });
 }
 async function recover(rows,sdk,request,token){
@@ -65,7 +66,7 @@ async function main(){
  stage="validate local PDF inputs";let totalBytes=0;const rows=prepare(m,target,name=>{const f=path.join(dir,name),s=fs.lstatSync(f);assert.ok(s.isFile()&&!s.isSymbolicLink()&&s.size<=4*1024*1024);totalBytes+=s.size;assert.ok(totalBytes<=48*1024*1024);return fs.readFileSync(f);});
  stage="private token input";assert.ok(!process.stdin.isTTY);const raw=fs.readFileSync(0);let token;
  try{const encoded=raw.toString("ascii").trim();assert.ok(/^[A-Za-z0-9+/]+={0,2}$/.test(encoded));const b=Buffer.from(encoded,"base64");try{token=b.toString("utf8");assert.ok(/^vercel_blob_rw_[A-Za-z0-9_]+$/.test(token));}finally{b.fill(0);}}finally{raw.fill(0);}
- stage="load pinned SDK";const sdk=await import("@vercel/blob");
+ stage="load pinned SDK";if(m.database==="compra_padres"){const store=process.env.COMPRA_PADRES_RECOVERY_STORE_ID,sourceStore=process.env.COMPRA_PADRES_ORIGINAL_STORE_ID,previewStore=process.env.COMPRA_PADRES_PREVIEW_STORE_ID;assert.ok([store,sourceStore,previewStore].every(x=>/^[a-zA-Z0-9_]{5,64}$/.test(x??""))&&new Set([store,sourceStore,previewStore].map(x=>x.toLowerCase())).size===3&&token.startsWith("vercel_blob_rw_"+store+"_"));}const sdk=await import("@vercel/blob");
  const results=await recover(rows,sdk,fetch,token);
  stage="write local verification report";fs.writeFileSync(out,JSON.stringify({version:1,source:m.database,target,results},null,2),{flag:"wx",mode:0o600});
  console.log("PRIVATE PDF RESTORE VERIFIED:",results.length,"files. Source untouched. Database references still need remapping.");

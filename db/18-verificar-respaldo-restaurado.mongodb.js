@@ -6,7 +6,8 @@
   const fs=require("node:fs"),crypto=require("node:crypto");
   const source=process.env.COMPRA_PADRES_BACKUP_SOURCE,target=process.env.COMPRA_PADRES_BACKUP_TARGET,mode=process.env.COMPRA_PADRES_RESTORE_MODE;
   const pattern=/^compra_padres_g2_[0-9a-f]{20}$/;
-  if(!pattern.test(source??"")||!pattern.test(target??"")||target===source||!["empty","compare"].includes(mode))throw Error("guard");
+  const real=source==="compra_padres"&&process.env.COMPRA_PADRES_BACKUP_REAL==="EXPORT_REAL_REFERENCE_SNAPSHOT";
+  if((!pattern.test(source??"")&&!real)||(real?!/^compra_padres_recuperacion_[0-9a-f]{20}$/.test(target??""):!pattern.test(target??""))||target===source||!["empty","compare"].includes(mode))throw Error("guard");
   const m=JSON.parse(fs.readFileSync(process.env.COMPRA_PADRES_RESTORE_MANIFEST,"utf8"));
   const names=["avisos","compras","configuracion","detalle_compras","detalle_tickets","dispositivos","entregas_push","equivalencias","historico_precios","lista_activa","operaciones_idempotentes","productos","tickets"];
   if(m.version!==1||m.database!==source||JSON.stringify(m.collections.map(x=>x.name))!==JSON.stringify(names))throw Error("manifest");
@@ -31,7 +32,7 @@
   check("ingestion disabled",dst.configuracion.findOne({clave:"ingesta_habilitada"})?.valor===false);
   check("one open purchase",dst.compras.countDocuments({estado:"ABIERTA"})===1);
   const originals=dst.tickets.find({estado_subida:"GUARDADO"},{_id:0,ticket_id:1,huella_sha256:1,archivo_privado_id:1}).sort({ticket_id:1}).toArray();
-  check("original PDF references match snapshot",JSON.stringify(originals.map(t=>({id:t.ticket_id,sha256:t.huella_sha256})))===JSON.stringify(m.originals)&&originals.every(t=>t.archivo_privado_id==="g2/"+source+"/"+t.huella_sha256+".pdf"));
+  check("original PDF references match snapshot",JSON.stringify(originals.map(t=>({id:t.ticket_id,sha256:t.huella_sha256})))===JSON.stringify(m.originals)&&originals.every(t=>t.archivo_privado_id===(real?"real/":"g2/")+source+"/"+t.huella_sha256+".pdf"));
   print("EXACT RESTORE VERIFIED: "+names.length+" collections; "+m.collections.reduce((sum,c)=>sum+c.count,0)+" documents; "+originals.length+" PDF references.");
   // Only after exact comparison, quarantine the disconnected restored namespace.
   stage="quarantine restored sessions";

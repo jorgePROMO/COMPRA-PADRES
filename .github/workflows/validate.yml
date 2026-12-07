@@ -100,6 +100,27 @@ jobs:
         env:
           CP_LOCAL_G2: 'true'
         run: node tests/initial-reference-import.test.cjs
+      - name: Verify initial real-name snapshot and isolated restore using only synthetic references
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/ref-fixture
+          node -e 'const fs=require("fs"),{pdf}=require("./tests/fixtures/pdf.cjs"); for(let i=0;i<7;i++)fs.writeFileSync("/tmp/ref-fixture/"+i+".pdf",pdf({invoice:"0000-000-"+String(i).padStart(6,"0")}));'
+          docker exec -e COMPRA_PADRES_BACKUP_SOURCE=compra_padres -e COMPRA_PADRES_BACKUP_REAL=EXPORT_REAL_REFERENCE_SNAPSHOT -e COMPRA_PADRES_BACKUP_MANIFEST=/tmp/ref-before.json cp-g2 mongosh --quiet --file /schema/17-manifiesto-respaldo.mongodb.js
+          docker exec cp-g2 mongodump --host 127.0.0.1:27017 --db compra_padres --archive=/tmp/ref.gz --gzip
+          docker exec -e COMPRA_PADRES_BACKUP_SOURCE=compra_padres -e COMPRA_PADRES_BACKUP_REAL=EXPORT_REAL_REFERENCE_SNAPSHOT -e COMPRA_PADRES_BACKUP_MANIFEST=/tmp/ref-after.json cp-g2 mongosh --quiet --file /schema/17-manifiesto-respaldo.mongodb.js
+          docker cp cp-g2:/tmp/ref-before.json /tmp/ref-before.json
+          docker cp cp-g2:/tmp/ref-after.json /tmp/ref-after.json
+          docker cp cp-g2:/tmp/ref.gz /tmp/ref.gz
+          export COMPRA_PADRES_BACKUP_REAL=EXPORT_REAL_REFERENCE_SNAPSHOT
+          printf '%s\n%s\n' 'ZmljdHVyZS1vbmx5LXN0cm9uZy1wYXNzcGhyYXNl' 'ZmljdHVyZS1vbmx5LXN0cm9uZy1wYXNzcGhyYXNl' | node scripts/g2-joint-backup.cjs seal-stdin /tmp/ref-before.json /tmp/ref-after.json /tmp/ref.gz /tmp/ref-fixture /tmp/ref.cpb
+          printf '%s\n' 'ZmljdHVyZS1vbmx5LXN0cm9uZy1wYXNzcGhyYXNl' | node scripts/g2-joint-backup.cjs extract-stdin /tmp/ref.cpb /tmp/ref-extracted
+          docker cp /tmp/ref-extracted/archive.gz cp-g2:/tmp/ref-extracted.gz
+          docker cp /tmp/ref-extracted/manifest.json cp-g2:/tmp/ref-extracted.json
+          docker exec -e COMPRA_PADRES_BACKUP_REAL=EXPORT_REAL_REFERENCE_SNAPSHOT -e COMPRA_PADRES_BACKUP_SOURCE=compra_padres -e COMPRA_PADRES_BACKUP_TARGET=compra_padres_recuperacion_11111111111111111111 -e COMPRA_PADRES_RESTORE_MANIFEST=/tmp/ref-extracted.json -e COMPRA_PADRES_RESTORE_MODE=empty cp-g2 mongosh --quiet --file /schema/18-verificar-respaldo-restaurado.mongodb.js
+          docker exec cp-g2 mongorestore --host 127.0.0.1:27017 --archive=/tmp/ref-extracted.gz --gzip --nsFrom='compra_padres.*' --nsTo='compra_padres_recuperacion_11111111111111111111.*' --stopOnError
+          docker exec -e COMPRA_PADRES_BACKUP_REAL=EXPORT_REAL_REFERENCE_SNAPSHOT -e COMPRA_PADRES_BACKUP_SOURCE=compra_padres -e COMPRA_PADRES_BACKUP_TARGET=compra_padres_recuperacion_11111111111111111111 -e COMPRA_PADRES_RESTORE_MANIFEST=/tmp/ref-extracted.json -e COMPRA_PADRES_RESTORE_MODE=compare cp-g2 mongosh --quiet --file /schema/18-verificar-respaldo-restaurado.mongodb.js
+          echo "INITIAL SNAPSHOT encrypted package and isolated database recovery verified"
       - name: Dump and restore full fictitious database
         shell: bash
         run: |
