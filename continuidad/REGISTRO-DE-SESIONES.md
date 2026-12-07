@@ -494,3 +494,6 @@ Registro activo de avances. Historial técnico completo de v0.1–v0.41 conserva
 
 ## CI recuperación PDF y consumo observado (2026-12-07)
 2026-12-07: CI 47779664983 ambos jobs SUCCESS, utilidad privada con Blob simulado 6 controles positivos. Captura responsable confirma almacén existente privado compra-padres-tickets-pruebas, CDG1, almacenamiento 176 kB, medio 164 kB, 5 operaciones simples, 7 avanzadas, transferencia 599 kB; espacio de equipo muestra Pro, no acredita facturación total ni coste marginal cero. Próximo PC: SDK fijado 2.9.0 en carpeta local separada, token del almacén solo por entrada privada stdin, recuperar cinco PDF desde extracción autenticada al namespace de restauración y comprobar readback y rechazo anónimo; remapeo posterior. No se han leído secretos ni modificado almacén o Atlas.
+
+## Herramienta local Blob verificada (2026-12-07)
+2026-12-07: responsable confirma instalación local SDK Blob 2.9.0 mediante npm.cmd (npm.ps1 bloqueado por política de Windows, no se cambió la política), 31 paquetes y 6/6 controles simulados de recuperación privada. Token existente localizado por responsable sin compartir valor. Próximo ejecutar recuperación efectiva de cinco PDF desde directorio extraído hacia namespace restaurado, usando entrada privada stdin; no sobrescribir origen. Aún no se ha subido ni remapeado ningún PDF.
