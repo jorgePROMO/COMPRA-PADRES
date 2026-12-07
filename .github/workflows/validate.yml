@@ -76,6 +76,17 @@ jobs:
         env:
           CP_LOCAL_G2: 'true'
         run: node tests/g2-local-http.test.cjs
+      - name: Repeat actual schema initialization without changing data
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker exec -e COMPRA_PADRES_BACKUP_SOURCE=compra_padres_g2_0123456789abcdef0123 -e COMPRA_PADRES_BACKUP_MANIFEST=/tmp/init-before.json cp-g2 mongosh --quiet --file /schema/17-manifiesto-respaldo.mongodb.js
+          docker exec -e COMPRA_PADRES_SCHEMA_DB=compra_padres_g2_0123456789abcdef0123 cp-g2 mongosh --quiet --file /schema/01-indices.mongodb.js --file /schema/02-validadores-configuracion.mongodb.js --file /schema/10-esquema-tecnico.mongodb.js --file /schema/13-inicializar-aplicacion-prueba.mongodb.js
+          docker exec -e COMPRA_PADRES_BACKUP_SOURCE=compra_padres_g2_0123456789abcdef0123 -e COMPRA_PADRES_BACKUP_MANIFEST=/tmp/init-after.json cp-g2 mongosh --quiet --file /schema/17-manifiesto-respaldo.mongodb.js
+          docker exec cp-g2 cmp /tmp/init-before.json /tmp/init-after.json
+          echo "G2-13 exact initialization repeat verified"
+      - name: Audit production dependency tree
+        run: npm audit --omit=dev --audit-level=high
       - name: Dump and restore full fictitious database
         shell: bash
         run: |

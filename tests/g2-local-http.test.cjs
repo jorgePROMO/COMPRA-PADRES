@@ -13,8 +13,8 @@ process.env.APP_ORIGIN=fakeOrigin;
 delete process.env.PUSH_TEST_ENABLED;delete process.env.TICKET_TEST_UPLOADS;
 const dbPath=require.resolve("../lib/db.cjs");
 // Inject the local connection only; the actual API, auth and business code are unchanged.
-let databaseCalls=0;
-require.cache[dbPath]={id:dbPath,filename:dbPath,loaded:true,exports:{database:async()=>{databaseCalls++;return {client,db};}}};
+let databaseCalls=0, databaseUnavailable=false;
+require.cache[dbPath]={id:dbPath,filename:dbPath,loaded:true,exports:{database:async()=>{databaseCalls++;if(databaseUnavailable)throw Error('fixture database unavailable');return {client,db};}}};
 const handler=require("../api/compra.js"), ticket=require("../api/ticket.js"),push=require("../api/push.js"),A=require("../lib/auth.cjs");
 const token=()=>randomBytes(32).toString("base64url"),hash=x=>createHash("sha256").update(x).digest("hex");
 const prefs={general:false,cambios_precio:false,nuevos_productos:false,ticket_pendiente:false,compra_finalizada:false};
@@ -101,6 +101,16 @@ async function main(){
   await db.collection("dispositivos").updateOne({dispositivo_id:ids[0]},{$set:{estado:"REVOCADO",revocado_en:new Date()},$unset:{sesion_hash:"",suscripcion_cifrada:""},$inc:{version:new Int32(1)}});
   check("revoked session cannot read or write",(await call("state",{cookie:ca})).status===401&&(await mutation(ca,op(next.purchaseId,"add",{productId:null,name:"G2 FICTICIO",destination:"CASA",mode:"UD",quantity:"1"}))).status===401);
   check("other session unaffected",(await state(cb)).purchaseId===next.purchaseId);
+  // Simulated connection-acquisition failure, not a remote Atlas outage.
+  const beforeOutage=await state(cb),outageOp=op(next.purchaseId,"add",{productId:null,name:"OUTAGE FICTICIO",destination:"CASA",mode:"UD",quantity:"1"});
+  databaseUnavailable=true;
+  try{
+   const failed=await mutation(cb,outageOp),read=await call("state",{cookie:cb});
+   check("database unavailable fails closed on write and read",failed.status===503&&read.status===503&&failed.cache.includes("no-store")&&read.cache.includes("no-store"));
+   check("unavailable database returns generic errors",typeof failed.data.error==="string"&&!failed.data.error.includes("fixture database unavailable")&&typeof read.data.error==="string"&&!read.data.error.includes("fixture database unavailable"));
+  }finally{databaseUnavailable=false;}
+  check("outage did not change purchase or ledger",JSON.stringify(await state(cb))===JSON.stringify(beforeOutage)&&await db.collection("operaciones_idempotentes").countDocuments({operacion_id:outageOp.operationId})===0);
+  check("connection restored and original state readable",(await state(cb)).purchaseId===next.purchaseId);
   // Absolute session expiry is enforced even if a stale browser still sends the cookie.
   const expired=token(),expiredCookie="__Host-cp_session="+expired;
   await db.collection("dispositivos").insertOne({dispositivo_id:"ci_session_expired",estado:"ACTIVO",creado_en:new Date(Date.now()-(A.SESSION_SECONDS+60)*1000),version:new Int32(1),preferencias_push:prefs,sesion_hash:hash(expired)});

@@ -17,7 +17,7 @@
   if(s.entregas_push.countDocuments({estado:"PROCESANDO"})!==0)throw Error("Push worker active; abort");
   const collections=names.map(name=>{
     const col=s.getCollection(name),count=Number(col.countDocuments({}));
-    if(count>1000)throw Error("Fixture exceeds backup test limit");
+    if(count>10000)throw Error("Fixture exceeds backup test limit");
     const docs=col.find({}).sort({_id:1}).toArray();
     if(docs.length!==count)throw Error("Concurrent change; abort");
     const indexes=col.getIndexes().sort((a,b)=>a.name.localeCompare(b.name)).map(x=>({...x,key:Object.entries(x.key)}));
@@ -28,7 +28,7 @@
     if(typeof t.ticket_id!=="string"||! /^[a-f0-9]{64}$/.test(t.huella_sha256??"")||t.archivo_privado_id!=="g2/"+source+"/"+t.huella_sha256+".pdf")throw Error("Invalid original reference");
     return {id:t.ticket_id,sha256:t.huella_sha256};
   });
-  if(!originals.length||originals.length>8||new Set(originals.map(x=>x.sha256)).size!==originals.length)throw Error("Expected 1–8 distinct fixture originals");
+  if(originals.length>256||new Set(originals.map(x=>x.sha256)).size!==originals.length)throw Error("Expected 0–256 distinct fixture originals");
   const result={version:1,database:source,collections,originals};
   fs.writeFileSync(output,JSON.stringify(result,null,2),{flag:"wx",mode:0o600});
   print("Manifest written: "+collections.length+" collections; "+collections.reduce((sum,c)=>sum+c.count,0)+" documents; "+originals.length+" PDF originals.");

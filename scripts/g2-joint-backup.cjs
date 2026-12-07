@@ -10,8 +10,8 @@ const names=["avisos","compras","configuracion","detalle_compras","detalle_ticke
 function manifest(m){
  assert.equal(m.version,1);assert.ok(dbName(m.database));
  assert.deepEqual(m.collections.map(x=>x.name),names);
- for(const x of m.collections){assert.ok(Number.isInteger(x.count)&&x.count>=0&&x.count<=1000);for(const k of ["documents_sha256","indexes_sha256","options_sha256"])assert.ok(isSha(x[k]));}
- assert.ok(Array.isArray(m.originals)&&m.originals.length>=1&&m.originals.length<=8);
+ for(const x of m.collections){assert.ok(Number.isInteger(x.count)&&x.count>=0&&x.count<=10000);for(const k of ["documents_sha256","indexes_sha256","options_sha256"])assert.ok(isSha(x[k]));}
+ assert.ok(Array.isArray(m.originals)&&m.originals.length<=256);
  assert.equal(m.collections.find(x=>x.name==="tickets").count,m.originals.length);
  assert.equal(new Set(m.originals.map(x=>x.id)).size,m.originals.length);
  assert.equal(new Set(m.originals.map(x=>x.sha256)).size,m.originals.length);
@@ -23,6 +23,7 @@ function pdfValid(b){assert.ok(Buffer.isBuffer(b)&&b.length>=5&&b.length<=maxPdf
 function bundle(m,archive,files){
  manifest(m);archiveValid(archive);
  assert.equal(files.length,m.originals.length,"Incorrect PDF count");
+ assert.ok(archive.length+files.reduce((sum,b)=>sum+b.length,0)<=48*1024*1024,"Backup exceeds aggregate test byte limit");
  const byHash=new Map();for(const b of files){pdfValid(b);const h=sha(b);assert.ok(!byHash.has(h),"Duplicate PDF");byHash.set(h,b);}
  return {version:1,manifest:m,archive_sha256:sha(archive),archive:archive.toString("base64"),originals:m.originals.map(x=>{const b=byHash.get(x.sha256);assert.ok(b,"Missing expected PDF");return {id:x.id,sha256:x.sha256,bytes:b.toString("base64")};})};
 }
@@ -79,14 +80,20 @@ function selftest(){
  assert.ok(pair[0].equals(p)&&pair[1].equals(p));pair.forEach(x=>x.fill(0));pipe.fill(0);
  assert.throws(()=>decodePipe(Buffer.from("invalid!\n"),1));
  assert.throws(()=>decodePipe(Buffer.from("YQ==\n"),2));
- p.fill(0);console.log("12 encrypted backup package and private stdin checks passed");
+ const many=Array.from({length:12},(_,i)=>Buffer.from("%PDF-synthetic "+i)),archive=Buffer.from(v.archive,"base64");
+ for(const inputs of [[],many]){
+  const manifestFixture={...m,collections:m.collections.map(x=>x.name==="tickets"?{...x,count:inputs.length}:x),originals:inputs.map((b,i)=>({id:"pdf"+i,sha256:sha(b)}))};
+  const b=bundle(manifestFixture,archive,inputs);assert.deepEqual(open(seal(b,p),p),b);
+ }
+ assert.throws(()=>manifest({...m,originals:Array.from({length:257},()=>m.originals[0])}));
+ p.fill(0);console.log("15 encrypted backup package and private stdin checks passed");
 }
 // Fixed stage labels only: never print assertion values, paths, manifests or secrets.
 let stage="arguments";
 function loadInputs(args){
  stage="initial manifest";const m=loadManifest(args[0]);
  stage="final manifest and stability";assert.deepEqual(m,loadManifest(args[1]));
- stage="PDF files, type and size";const files=fs.readdirSync(args[3]).filter(x=>x.toLowerCase().endsWith(".pdf")).map(x=>bounded(path.join(args[3],x),maxPdf));
+ stage="PDF files, type and size";const filenames=fs.readdirSync(args[3]).filter(x=>x.toLowerCase().endsWith(".pdf"));assert.equal(filenames.length,m.originals.length);let bytes=0;const files=filenames.map(x=>{const f=path.join(args[3],x);bytes+=fs.lstatSync(f).size;assert.ok(bytes<=48*1024*1024);return bounded(f,maxPdf);});
  for(const b of files)pdfValid(b);
  stage="BSON gzip archive";const archive=bounded(args[2],maxArchive);archiveValid(archive);
  stage="original hashes and package structure";const b=bundle(m,archive,files);verify(b);return b;
