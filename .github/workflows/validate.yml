@@ -117,9 +117,12 @@ jobs:
           printf '%s\n' 'ZmljdHVyZS1vbmx5LXN0cm9uZy1wYXNzcGhyYXNl' | node scripts/g2-joint-backup.cjs extract-stdin /tmp/ref.cpb /tmp/ref-extracted
           docker cp /tmp/ref-extracted/archive.gz cp-g2:/tmp/ref-extracted.gz
           docker cp /tmp/ref-extracted/manifest.json cp-g2:/tmp/ref-extracted.json
-          docker exec -e COMPRA_PADRES_BACKUP_REAL=EXPORT_REAL_REFERENCE_SNAPSHOT -e COMPRA_PADRES_BACKUP_SOURCE=compra_padres -e COMPRA_PADRES_BACKUP_TARGET=compra_padres_recuperacion_11111111111111111111 -e COMPRA_PADRES_RESTORE_MANIFEST=/tmp/ref-extracted.json -e COMPRA_PADRES_RESTORE_MODE=empty cp-g2 mongosh --quiet --file /schema/18-verificar-respaldo-restaurado.mongodb.js
-          docker exec cp-g2 mongorestore --host 127.0.0.1:27017 --archive=/tmp/ref-extracted.gz --gzip --nsFrom='compra_padres.*' --nsTo='compra_padres_recuperacion_11111111111111111111.*' --stopOnError
-          docker exec -e COMPRA_PADRES_BACKUP_REAL=EXPORT_REAL_REFERENCE_SNAPSHOT -e COMPRA_PADRES_BACKUP_SOURCE=compra_padres -e COMPRA_PADRES_BACKUP_TARGET=compra_padres_recuperacion_11111111111111111111 -e COMPRA_PADRES_RESTORE_MANIFEST=/tmp/ref-extracted.json -e COMPRA_PADRES_RESTORE_MODE=compare cp-g2 mongosh --quiet --file /schema/18-verificar-respaldo-restaurado.mongodb.js
+          RECOVERY_NAME=compra_padres_rec_11111111111111111111
+          test "${#RECOVERY_NAME}" -eq 38
+          if docker exec -e COMPRA_PADRES_BACKUP_REAL=EXPORT_REAL_REFERENCE_SNAPSHOT -e COMPRA_PADRES_BACKUP_SOURCE=compra_padres -e COMPRA_PADRES_BACKUP_TARGET=compra_padres_recuperacion_11111111111111111111 -e COMPRA_PADRES_RESTORE_MANIFEST=/tmp/ref-extracted.json -e COMPRA_PADRES_RESTORE_MODE=empty cp-g2 mongosh --quiet --file /schema/18-verificar-respaldo-restaurado.mongodb.js; then echo "Oversized recovery name accepted"; exit 1; fi
+          docker exec -e COMPRA_PADRES_BACKUP_REAL=EXPORT_REAL_REFERENCE_SNAPSHOT -e COMPRA_PADRES_BACKUP_SOURCE=compra_padres -e COMPRA_PADRES_BACKUP_TARGET=compra_padres_rec_11111111111111111111 -e COMPRA_PADRES_RESTORE_MANIFEST=/tmp/ref-extracted.json -e COMPRA_PADRES_RESTORE_MODE=empty cp-g2 mongosh --quiet --file /schema/18-verificar-respaldo-restaurado.mongodb.js
+          docker exec cp-g2 mongorestore --host 127.0.0.1:27017 --archive=/tmp/ref-extracted.gz --gzip --nsFrom='compra_padres.*' --nsTo='compra_padres_rec_11111111111111111111.*' --stopOnError
+          docker exec -e COMPRA_PADRES_BACKUP_REAL=EXPORT_REAL_REFERENCE_SNAPSHOT -e COMPRA_PADRES_BACKUP_SOURCE=compra_padres -e COMPRA_PADRES_BACKUP_TARGET=compra_padres_rec_11111111111111111111 -e COMPRA_PADRES_RESTORE_MANIFEST=/tmp/ref-extracted.json -e COMPRA_PADRES_RESTORE_MODE=compare cp-g2 mongosh --quiet --file /schema/18-verificar-respaldo-restaurado.mongodb.js
           echo "INITIAL SNAPSHOT encrypted package and isolated database recovery verified"
       - name: Dump and restore full fictitious database
         shell: bash

@@ -7,13 +7,19 @@
   const source=process.env.COMPRA_PADRES_BACKUP_SOURCE,target=process.env.COMPRA_PADRES_BACKUP_TARGET,mode=process.env.COMPRA_PADRES_RESTORE_MODE;
   const pattern=/^compra_padres_g2_[0-9a-f]{20}$/;
   const real=source==="compra_padres"&&process.env.COMPRA_PADRES_BACKUP_REAL==="EXPORT_REAL_REFERENCE_SNAPSHOT";
-  if((!pattern.test(source??"")&&!real)||(real?!/^compra_padres_recuperacion_[0-9a-f]{20}$/.test(target??""):!pattern.test(target??""))||target===source||!["empty","compare"].includes(mode))throw Error("guard");
+  if((!pattern.test(source??"")&&!real)||(real?!/^compra_padres_rec_[0-9a-f]{20}$/.test(target??""):!pattern.test(target??""))||target===source||!["empty","compare"].includes(mode))throw Error("guard");
+  stage="manifest";
   const m=JSON.parse(fs.readFileSync(process.env.COMPRA_PADRES_RESTORE_MANIFEST,"utf8"));
   const names=["avisos","compras","configuracion","detalle_compras","detalle_tickets","dispositivos","entregas_push","equivalencias","historico_precios","lista_activa","operaciones_idempotentes","productos","tickets"];
   if(m.version!==1||m.database!==source||JSON.stringify(m.collections.map(x=>x.name))!==JSON.stringify(names))throw Error("manifest");
+  stage="destination name and collection registry";
   const dst=db.getSiblingDB(target);
   if(mode==="empty"){
-   if(dst.getCollectionNames().length!==0||db.adminCommand({listDatabases:1,nameOnly:true}).databases.some(d=>d.name===target))throw Error("target exists");
+   stage="destination collections";
+   if(dst.getCollectionNames().length!==0)throw Error("target exists");
+   stage="database registry";
+   const registry=db.getSiblingDB("admin").runCommand({listDatabases:1,nameOnly:true});
+   if(Number(registry.ok)!==1||!Array.isArray(registry.databases)||registry.databases.some(d=>d.name===target))throw Error("target exists or registry unavailable");
    print("OK: isolated destination absent");return;
   }
   const sha=b=>crypto.createHash("sha256").update(b).digest("hex");

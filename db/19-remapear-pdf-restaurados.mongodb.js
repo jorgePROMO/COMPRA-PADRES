@@ -5,7 +5,7 @@
   const fs=require("node:fs"),src=process.env.COMPRA_PADRES_BACKUP_SOURCE,dst=process.env.COMPRA_PADRES_BACKUP_TARGET;
   const pattern=/^compra_padres_g2_[0-9a-f]{20}$/;
   const real=src==="compra_padres"&&process.env.COMPRA_PADRES_BACKUP_REAL==="EXPORT_REAL_REFERENCE_SNAPSHOT";
-  if((!pattern.test(src??"")&&!real)||(real?!/^compra_padres_recuperacion_[0-9a-f]{20}$/.test(dst??""):!pattern.test(dst??""))||src===dst)throw Error("guard");
+  if((!pattern.test(src??"")&&!real)||(real?!/^compra_padres_rec_[0-9a-f]{20}$/.test(dst??""):!pattern.test(dst??""))||src===dst)throw Error("guard");
   const sourcePrefix=real?"real/":"g2/",targetPrefix=real?"recovery/":"g2/";
   const m=JSON.parse(fs.readFileSync(process.env.COMPRA_PADRES_RESTORE_MANIFEST,"utf8")),r=JSON.parse(fs.readFileSync(process.env.COMPRA_PADRES_BLOB_REPORT,"utf8"));
   if(m.version!==1||m.database!==src||r.version!==1||r.source!==src||r.target!==dst||m.originals.length>256||r.results.length!==m.originals.length)throw Error("report");

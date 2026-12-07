@@ -9,7 +9,7 @@ function privateUrl(value,pathname){
 }
 function prepare(m,target,read){
  const real=m.database==="compra_padres"&&process.env.COMPRA_PADRES_BACKUP_REAL==="EXPORT_REAL_REFERENCE_SNAPSHOT";
- assert.ok(m.version===1&&(pattern.test(m.database)||real)&&(real?/^compra_padres_recuperacion_[0-9a-f]{20}$/.test(target):pattern.test(target))&&m.database!==target);
+ assert.ok(m.version===1&&(pattern.test(m.database)||real)&&(real?/^compra_padres_rec_[0-9a-f]{20}$/.test(target):pattern.test(target))&&m.database!==target);
  assert.ok(Array.isArray(m.originals)&&m.originals.length<=256&&m.collections.find(x=>x.name==="tickets").count===m.originals.length);
  assert.equal(new Set(m.originals.map(x=>x.sha256)).size,m.originals.length);
  assert.equal(new Set(m.originals.map(x=>x.id)).size,m.originals.length);
