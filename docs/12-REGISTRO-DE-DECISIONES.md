@@ -138,3 +138,5 @@ Aprobación expresa del responsable: «Autorizo la opción A. Mantén el coste d
 | D-091 | APROBADA | 2026-12-07: respaldo manual semanal y antes de cambios importantes, conservar cuatro semanales y tres mensuales, AES-256-GCM, dos ubicaciones independientes, prueba de restauración trimestral, sin nuevos servicios. |
 
 | D-092 | APROBADA | 2026-12-07: responsable autoriza incorporación de los siete tickets reales de Mercadona y preparación de base definitiva. No autoriza producción ni fases posteriores. |
+
+| D-093 | APROBADA | 2026-12-07: alta conjunta del primer bloque de catálogo revisado y sus observaciones históricas, tras superar pruebas; conservar excepciones pendientes. No autoriza producción. |
