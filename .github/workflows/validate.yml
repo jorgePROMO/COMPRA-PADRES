@@ -42,6 +42,11 @@ jobs:
         run: node scripts/g2-joint-backup.cjs selftest
       - name: Verify private PDF recovery utility with simulated Blob
         run: node scripts/g2-restore-private-pdfs.cjs selftest
+      - name: Verify final remote fixture without network
+        run: |
+          cp tests/fixtures/pdf.cjs scripts/fixture-pdf.cjs
+          node --check scripts/g2-remote-final.cjs
+          node scripts/g2-remote-final.cjs selftest
       - name: Run actual synthetic PDF extraction
         run: npm run test:pdf
 
