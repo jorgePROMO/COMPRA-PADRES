@@ -506,3 +506,6 @@ Registro activo de avances. Historial técnico completo de v0.1–v0.41 conserva
 
 ## Preparación de ensayos remotos finales (2026-12-07)
 2026-12-07: inicio cierre de controles remotos restantes. Atlas lectura confirma catálogo de tres referencias ficticias (sin BOTE/FRUTA), avisos anteriores resueltos, dos pendientes y cinco tickets. Se prepara script local operador para rechazo de una credencial runtime aleatoria inválida (solo código de autenticación), conexión TLS administrativa positiva, alta/revocación de dos sesiones temporales, operaciones reales HTTPS de dos PDF completamente sintéticos, conciliación por unidad/kg y piezas, carrera de precio e incremento, idempotencia, histórico y conservación de pendientes. Genera dos compras ficticias y dos PDF en preview; puede generar avisos push de prueba a dispositivos activos. No se ha ejecutado ni creado sesiones, no toca base restaurada, no ingesta real ni producción. CI y ejecución responsable pendientes.
+
+## Guardia de aislamiento del ensayo remoto (2026-12-07)
+2026-12-07: guardia adicional exige exactamente dos dispositivos activos en origen para impedir ensayar sobre restauración en cuarentena; conserva etiqueta del fallo original tras revocar sesiones. No se han ejecutado ensayos ni cambiado datos.

@@ -47,6 +47,7 @@ async function main(){
   const c=n=>db.collection(n);
   check("TLS administrative connection works",Number((await db.command({ping:1})).ok)===1);
   check("fictitious schema and ingestion disabled",(await db.listCollections().toArray()).length===13&&(await c("configuracion").findOne({clave:"ingesta_habilitada"}))?.valor===false);
+  check("two active devices in source, not a quarantined copy",await c("dispositivos").countDocuments({estado:"ACTIVO"})===2);
   check("no previous BOTE or FRUTA fixture",await c("productos").countDocuments({nombre_ticket:{$in:["BOTE FICTICIO","FRUTA FICTICIA"]}})===0);
   const prior=await c("compras").findOne({estado:"ABIERTA"});
   check("known preview fixture only",prior&&await c("lista_activa").countDocuments({compra_id:prior.compra_id})===2&&await c("lista_activa").countDocuments({compra_id:prior.compra_id,cantidad_recogida:{$gt:0}})===0);
@@ -117,8 +118,9 @@ async function main(){
   check("original pending quantities and destinations preserved",same(lines(await state(a)),baseline));
   check("both real tickets persisted and linked",await c("tickets").countDocuments({ticket_id:{$in:[first.id,second.id]},estado_subida:"GUARDADO",estado_lectura:"VALIDADO",estado_vinculacion:"VINCULADO"})===2);
  }finally{
-  if(ids.length){stage="revoke temporary sessions";const db=client.db(database);await db.collection("dispositivos").updateMany({dispositivo_id:{$in:ids},estado:{$in:["ACTIVO","PENDIENTE"]}},{$set:{estado:"REVOCADO",revocado_en:new Date()},$unset:{alta_hash:"",alta_expira_en:"",sesion_hash:"",suscripcion_cifrada:""},$inc:{version:new Int32(1)}});assert.equal(await db.collection("dispositivos").countDocuments({dispositivo_id:{$in:ids},estado:{$ne:"REVOCADO"}}),0);console.log("Temporary sessions revoked:",ids.length);}
-  await client.close();
+  const previousStage=stage;
+  try{if(ids.length){stage="revoke temporary sessions";const db=client.db(database);await db.collection("dispositivos").updateMany({dispositivo_id:{$in:ids},estado:{$in:["ACTIVO","PENDIENTE"]}},{$set:{estado:"REVOCADO",revocado_en:new Date()},$unset:{alta_hash:"",alta_expira_en:"",sesion_hash:"",suscripcion_cifrada:""},$inc:{version:new Int32(1)}});assert.equal(await db.collection("dispositivos").countDocuments({dispositivo_id:{$in:ids},estado:{$ne:"REVOCADO"}}),0);console.log("Temporary sessions revoked:",ids.length);}
+  stage=previousStage;}finally{await client.close();}
  }
  for(const cookie of cookies){await request("/api/compra?route=state",cookie,undefined,401);}
  check("both revoked HTTPS sessions denied",cookies.length===2);
