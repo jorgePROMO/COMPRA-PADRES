@@ -1,6 +1,6 @@
-# 17 — Propuesta de mantenimiento y cierre G2 (pendiente de aprobación)
+# 17 — Mantenimiento aprobado y cierre G2 pendiente
 
-## Respaldo
+## Respaldo (D-091 aprobada 2026-12-07)
 Una copia conjunta semanal y antes de cambios de esquema/importaciones importantes, conservar últimas cuatro semanales y una mensual de tres meses. Mantener dos copias cifradas en soportes independientes bajo control del responsable, contraseña separada, no GitHub ni PDF sin cifrar en sincronización. Verificar cada copia y restauración aislada trimestral. Pausar escrituras y cron durante exportación; comprobar manifiestos antes/después, usar utilidades G2-16. Si la verificación falla, no sobrescribir la última copia válida. Limpiar temporales claros solo tras validar, sin prometer borrado seguro. Objetivos candidatos: pérdida máxima siete días entre respaldos, recuperación manual; no SLA comprobado. No contratar almacenamiento ni automatizar exportaciones sin aprobar método y costes. Procedimiento ya ensayado solo con datos ficticios.
 
 ## Recordatorio diario
@@ -20,3 +20,6 @@ Decisión sobre uso facturable, prueba remota del recordatorio diario, política
 
 ## Ruta diaria remota superada (2026-12-07)
 2026-12-07: operador ejecuta GET diario en preview: sin secreto 401, secreto inválido 401, secreto correcto sent=1, repetición mismo día sent=0; confirma recepción física. Lectura Atlas independiente: exactamente una fila reminder_2026-12-07, TICKET_PENDIENTE ENVIADO intento 1, destinatario activo con preferencias habilitadas; dos dispositivos activos, compra abierta v3 intacta e ingesta desactivada. Ruta diaria remota y deduplicación de repetición acreditadas; no acredita disparo autónomo por cron, ni entrega exactamente una vez ante pérdida de confirmación. Programación Vercel pendiente de autorización de producción. Último commit documental sin despliegue. No repetir envío. Próximo cerrar política respaldo y matriz de aceptación G2, resolver pendientes de seguridad/costes antes de ingesta real.
+
+## Política aprobada y auditoría de cierre (2026-12-07)
+2026-12-07: responsable aprueba explícitamente la política de respaldo semanal, 4 copias semanales, 3 mensuales, AES-256-GCM, dos ubicaciones independientes, prueba trimestral, sin nuevos servicios (D-091). D-090 registra aceptación Pro y presupuesto individual 5 USD, global 10 intacto. Auditoría: 15/17 criterios acreditados en pruebas, G2-13 requiere repetir esquema real tras operaciones comparando manifiestos; G2-17 requiere comprobar fallo de conexión, capacidad y dependencias. Herramienta de respaldo ensayada admite 1–8 PDF y 1000 documentos por colección: insuficiente a largo plazo; ampliar y probar antes de producción. No se autoriza ingesta real, ni despliegue, ni cierre de G2. Primer intento de guardar cambios en bloque excedió límite del conector, main intacta.

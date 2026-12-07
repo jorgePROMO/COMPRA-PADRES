@@ -133,3 +133,6 @@ Aprobación expresa del responsable: «Autorizo la opción A. Mantén el coste d
 | D-088 | DETALLE TÉCNICO EJECUTADO | 2026-12-06: excepción de protección Vercel solo en pruebas.micompra.casa para conseguir acceso PWA estable, comprobación 17/17 sin sesión, sistema propio de autorización intacto. Sin desactivar protección global ni publicar datos reales. |
 
 | D-089 | APROBADA | 2026-12-06: responsable autoriza tarifa WAF mostrada 0,50 USD/millón de peticiones permitidas, bloqueadas gratis. Regla exclusiva API pruebas.micompra.casa 120/60s/IP, 429. No autoriza otros servicios ni producción. |
+
+| D-090 | APROBADA | 2026-12-07: mantener Vercel Pro, presupuesto proyecto 5 USD con avisos y pausa de producción al 100%, global 10 USD intacto; bloquear builds automáticos de main. No autoriza otros servicios ni producción. |
+| D-091 | APROBADA | 2026-12-07: respaldo manual semanal y antes de cambios importantes, conservar cuatro semanales y tres mensuales, AES-256-GCM, dos ubicaciones independientes, prueba de restauración trimestral, sin nuevos servicios. |
