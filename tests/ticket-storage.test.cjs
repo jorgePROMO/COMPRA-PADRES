@@ -1,0 +1,40 @@
+"use strict";
+const assert=require("node:assert/strict");
+const {createHash}=require("node:crypto");
+const S=require("../lib/ticket-storage.cjs");
+const real="compra_padres",g2="compra_padres_g2_0123456789abcdef0123",storeId="FixtureStore1234";
+const token="vercel_blob_rw_"+storeId+"_fixture-not-a-secret";
+const env={VERCEL_ENV:"production",MONGODB_DB:real,APP_ORIGIN:"https://micompra.casa",CP_REAL_RUNTIME:"PREPARED_REAL_RUNTIME",CP_REAL_MONGODB_URI:"mongodb+srv://compra_padres_vercel_real:fixture@fixture.mongodb.net/?authSource=admin",CP_REAL_BLOB_STORE_ID:storeId,CP_REAL_BLOB_TOKEN:token};
+const db=(id=storeId,state="IMPORTADA")=>({databaseName:real,collection:n=>({findOne:async({clave})=>({valor:clave==="almacen_referencias_id"?id:state})})});
+const pdf=Buffer.from("%PDF-1.7\nSynthetic fixture\n%%EOF"),sha=createHash("sha256").update(pdf).digest("hex"),pathname="real/"+real+"/"+sha+".pdf",url="https://"+storeId.toLowerCase()+".private.blob.vercel-storage.com/"+pathname;
+const response=(bytes=pdf,blob={pathname,url})=>({statusCode:200,blob,stream:new ReadableStream({start(c){c.enqueue(bytes);c.close();}})});
+const rejects=(f,status)=>assert.rejects(f,e=>e.status===status);
+(async()=>{
+ const ctx=await S.scope(db(),true,env);assert.equal(ctx.mode,"real");assert.equal(S.pathFor(ctx,sha),pathname);
+ const test=await S.scope({databaseName:g2},false,{});assert.equal(S.pathFor(test,sha),"g2/"+g2+"/"+sha+".pdf");
+ await rejects(()=>S.scope(db("WrongStore"),true,env),503);
+ await rejects(()=>S.scope(db(storeId,"PENDIENTE"),true,env),503);
+ await rejects(()=>S.scope(db(),true,{...env,CP_REAL_BLOB_TOKEN:"wrong"}),503);
+ await rejects(()=>S.scope(db(),true,{...env,VERCEL_ENV:"preview"}),503);
+ await rejects(()=>S.scope(db(),true,{...env,BLOB_READ_WRITE_TOKEN:token}),503);
+ await rejects(()=>S.scope({databaseName:g2},false,env),503);
+ await rejects(()=>S.scope({databaseName:"compra_padres_rec_0123456789abcdef0123"},false,{}),409);
+ assert.throws(()=>S.pathFor(ctx,"../x"),e=>e.status===409);
+ for(const wrong of [url.replace(storeId.toLowerCase(),"other"),url+"?token=fixture",url.replace("https:","http:"),url.replace("/real/","/g2/"),url+"#x",url.replace(".private.",".public.")]){
+   assert.throws(()=>S.privateUrl({pathname,url:wrong},pathname,ctx),e=>e.status===503);
+ }
+ assert.deepEqual(await S.verifyRead(response(),pathname,ctx,sha),pdf);
+ await rejects(()=>S.verifyRead(response(Buffer.from("%PDF-corrupt")),pathname,ctx,sha),409);
+ await rejects(()=>S.verifyRead(response(Buffer.alloc(4*1024*1024+1)),pathname,ctx,sha),409);
+ let writes=0,reads=0,pauses=0,exists=false;
+ const put=async(p,b,o)=>{writes++;assert.equal(p,pathname);assert.deepEqual(b,pdf);assert.equal(o.token,token);assert.equal(o.allowOverwrite,false);assert.equal(o.access,"private");exists=true;return {pathname,url};};
+ const get=async(p,o)=>{reads++;assert.equal(p,pathname);assert.equal(o.token,token);assert.equal(o.useCache,false);return exists&&reads>2?response():null;};
+ const pause=async()=>{pauses++;};
+ assert.equal(await S.ensureRealOriginal(ctx,sha,pdf,put,get,pause),pathname);
+ assert.equal(writes,1);assert.equal(reads,3);assert.equal(pauses,1);
+ assert.equal(await S.ensureRealOriginal(ctx,sha,pdf,async()=>assert.fail("no overwrite"),get,pause),pathname);
+ await rejects(()=>S.ensureRealOriginal(ctx,sha,pdf,async()=>assert.fail("no overwrite corrupt object"),async()=>response(Buffer.from("%PDF-corrupt")),pause),409);
+ let attempted=0;await assert.rejects(()=>S.ensureRealOriginal(ctx,sha,pdf,async()=>{attempted++;throw Error("ambiguous response");},async()=>null,pause),/ambiguous response/);assert.equal(attempted,1);
+ let transient=0;assert.equal(await S.ensureRealOriginal(ctx,sha,pdf,async()=>assert.fail("no overwrite"),async()=>{if(transient++===0)throw Object.assign(Error("fixture"),{statusCode:503});return response();},pause),pathname);
+ console.log("OK real ticket storage: isolated scope, token/store/path validation, bounded reads, immutable reuse, ambiguous PUT and corrupted PDF checks");
+})().catch(e=>{console.error(e);process.exitCode=1;});
