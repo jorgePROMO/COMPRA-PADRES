@@ -124,6 +124,10 @@ jobs:
           docker exec cp-g2 mongorestore --host 127.0.0.1:27017 --archive=/tmp/ref-extracted.gz --gzip --nsFrom='compra_padres.*' --nsTo='compra_padres_rec_11111111111111111111.*' --stopOnError
           docker exec -e COMPRA_PADRES_BACKUP_REAL=EXPORT_REAL_REFERENCE_SNAPSHOT -e COMPRA_PADRES_BACKUP_SOURCE=compra_padres -e COMPRA_PADRES_BACKUP_TARGET=compra_padres_rec_11111111111111111111 -e COMPRA_PADRES_RESTORE_MANIFEST=/tmp/ref-extracted.json -e COMPRA_PADRES_RESTORE_MODE=compare cp-g2 mongosh --quiet --file /schema/18-verificar-respaldo-restaurado.mongodb.js
           echo "INITIAL SNAPSHOT encrypted package and isolated database recovery verified"
+      - name: Verify approved initial catalog batch on disposable reference database
+        env:
+          CP_LOCAL_G2: 'true'
+        run: node tests/initial-catalog.test.cjs
       - name: Dump and restore full fictitious database
         shell: bash
         run: |
