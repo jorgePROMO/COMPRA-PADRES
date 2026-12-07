@@ -10,7 +10,7 @@ Fecha: 2026-12-07. Fase 2. No autoriza producción, nuevos servicios, cambios de
 - Se conserva el bloqueo de despliegue automático de main.
  
 ## Trabajo propuesto, en orden
-1. Cotejar respaldo poscatálogo con Drive y recuperar evidencia de verificación criptográfica local, sin repetir exportación si no es necesario.
+1. COMPLETADO: respaldo poscatálogo cotejado con Drive y verificación criptográfica local confirmada. Conservar insumos privados hasta restauración aislada del nuevo paquete. No repetir exportación.
 2. Centralizar política de contexto en función comprobable sin conectar servicios. Default cerrado. Separar local/preview ficticio de producción; exigir combinación exacta de entorno, namespace, origen y activación expresa. Denegar configuraciones incompletas, mixtas, recuperación y bases ajenas antes de conectar. No cambiar variables reales en esta etapa.
 3. Diseñar usuario mínimo definitivo por colección a partir de db/16-matriz-rol-minimo.json; no usar atlasAdmin, no permitir otros namespaces. Revisar alta inicial y gestión fuera del runtime. Separar activación de servicio e ingesta.
 4. Unificar generación y comprobación de ruta de PDF por contexto, conservar rutas existentes reales, verificar configuración de almacén de referencia y credencial específica, HTTPS, hostname exacto y ruta sin componentes extra, huella y tamaño. Mantener lectura autorizada, sin aceptar rutas/URLs del cliente; no sobrescribir objetos reales. Prever reanudación de subida y duplicados con lecturas acotadas y verificación. Mantener prueba anónima exclusivamente en fixtures/diagnósticos autorizados.
@@ -37,4 +37,4 @@ Fecha: 2026-12-07. Fase 2. No autoriza producción, nuevos servicios, cambios de
 | Compras, catálogo, precios e históricos | Pruebas previas conservadas; no alteración de datos reales |
  
 ## Criterio de cierre
-Código, pruebas y evidencia de CI verificadas; respaldo poscatálogo confirmado; configuración definitiva preparada de forma segura sin secretos en GitHub. Separar verificación de fixtures de prueba del entorno real. Activación, alta familiar, cron y pruebas reales que requieran escrituras quedan sujetas a autorización expresa. Esta propuesta no sustituye decisiones aprobadas.
+Código, pruebas y evidencia de CI verificadas; respaldo poscatálogo confirmado (cotejo e integridad ya verificados, restauración aislada pendiente); configuración definitiva preparada de forma segura sin secretos en GitHub. Separar verificación de fixtures de prueba del entorno real. Activación, alta familiar, cron y pruebas reales que requieran escrituras quedan sujetas a autorización expresa. Esta propuesta no sustituye decisiones aprobadas.

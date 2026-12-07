@@ -611,3 +611,6 @@ Plan de incorporación separado: doc 19. Sin uso de originales antes de G2.
 
 ## Corrección de cabecera README (2026-12-07)
 Lectura posterior del commit e8d352c detectó que la línea de estado del README aún describía el punto anterior; se corrige para reflejar G2 superada e importación inicial y catálogo verificados, sin activar producción. No hay cambios de código ni de datos.
+
+## Respaldo poscatálogo cifrado y cotejado (2026-12-07)
+El responsable aporta salida completa de PowerShell: exportación sin errores, manifiestos anterior/posterior coincidentes, preflight correcto y dos verificaciones de integridad SHA-256 y autenticación AES-GCM del paquete. Los recuentos coinciden con la lectura independiente de Atlas de esta sesión. La huella SHA-256 local coincide exactamente con la metadata del archivo privado en Drive; dos copias independientes confirmadas, respaldo inicial conservado. No publicar huellas reales, rutas personales ni contenido privado. Este paquete poscatálogo no se ha restaurado aisladamente todavía; conservar insumos locales privados hasta restauración verificada, no confundir integridad con recuperación. Próximo: adaptación del runtime definitivo y pruebas ficticias según doc 20, sin conexión real, cambios de credenciales, despliegue, cron, activación ni avance de fase.

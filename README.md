@@ -2,7 +2,7 @@
 
 Aplicación familiar para gestionar la lista de la compra de Mercadona, con catálogo personalizado, equivalencias, estimaciones e histórico.
 
-**Estado:** aplicación v0.8.12 validada en preview con datos ficticios. Fase 1 cerrada; fase 2 en curso, G2 superada 17/17. Importación inicial y primer lote de catálogo real verificados en base aislada. Ingesta y producción desactivadas. Respaldo poscatálogo pendiente de cotejo local; adaptación del runtime definitivo pendiente. Las notas históricas inferiores se subordinan a la cabecera de continuidad.
+**Estado:** aplicación v0.8.12 validada en preview con datos ficticios. Fase 1 cerrada; fase 2 en curso, G2 superada 17/17. Importación inicial y primer lote de catálogo real verificados en base aislada. Ingesta y producción desactivadas. Respaldo poscatálogo cifrado y cotejado con Drive; restauración aislada del nuevo paquete y adaptación del runtime definitivo pendientes. Las notas históricas inferiores se subordinan a la cabecera de continuidad.
 
 ## Objetivo
 Una lista persistente compartida entre dos móviles, sin login cotidiano, destinos CASA/ABUELA, PENDIENTES/EN EL CARRO, importes estimados, avisos de precio y nuevos productos, habituales, tickets e histórico. PWA instalable y notificaciones configurables. Sin agentes IA en ejecución ni compras/pagos online.
@@ -21,7 +21,7 @@ Una lista persistente compartida entre dos móviles, sin login cotidiano, destin
 ## Continuidad
 Leer [AGENTS.md](AGENTS.md), [estado actual](continuidad/ESTADO-ACTUAL.md), [sesiones](continuidad/REGISTRO-DE-SESIONES.md) y [mensaje de reanudación](continuidad/MENSAJE-REANUDACION.md). El historial técnico previo está en rama `archivo-arquitectura-anterior-v0.41`; no es guía de implementación vigente.
 
-Siguiente: cerrar cotejo del respaldo poscatálogo y preparar adaptación segura del runtime con pruebas ficticias según [doc 20](docs/20-ADAPTACION-RUNTIME-DEFINITIVO.md). No activar producción ni avanzar fases sin autorización.
+Siguiente: preparar adaptación segura del runtime con pruebas ficticias según [doc 20](docs/20-ADAPTACION-RUNTIME-DEFINITIVO.md). No activar producción ni avanzar fases sin autorización.
 
 ## Historial de implementación (D-082)
 
