@@ -1,7 +1,7 @@
 (() => {
-  // Technical schema candidate. Isolated fictitious databases ONLY.
+  // Technical schema. Real initialization only via explicit guarded operator workflow.
   const name = process.env.COMPRA_PADRES_SCHEMA_DB;
-  if (!/^compra_padres_g2_[0-9a-f]{20}$/.test(name ?? "")) throw new Error("Fictitious database required");
+  if (!/^compra_padres_g2_[0-9a-f]{20}$/.test(name ?? "") && !(name==="compra_padres"&&process.env.COMPRA_PADRES_INIT_REAL==="INITIALIZE_EMPTY_REAL_ONLY")) throw new Error("Explicit isolated database or guarded real initialization required");
   const database = db.getSiblingDB(name);
   const id = { bsonType: "string", minLength: 1, maxLength: 128 };
   const hash = { bsonType: "string", pattern: "^[0-9a-f]{64}$" };

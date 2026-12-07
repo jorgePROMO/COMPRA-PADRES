@@ -90,6 +90,16 @@ jobs:
           npm audit --omit=dev --audit-level=high
           npm ls zod --all
           node --input-type=module -e 'import {get,put} from "@vercel/blob"; if(typeof get!=="function"||typeof put!=="function") process.exit(1); console.log("Private Blob SDK imports OK")'
+      - name: Initialize disconnected real-name namespace in disposable local replica
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker exec -e COMPRA_PADRES_SCHEMA_DB=compra_padres -e COMPRA_PADRES_INIT_REAL=INITIALIZE_EMPTY_REAL_ONLY -e COMPRA_PADRES_SCHEMA_DIR=/schema cp-g2 mongosh --quiet --file /schema/20-inicializar-definitiva.mongodb.js
+          if docker exec -e COMPRA_PADRES_SCHEMA_DB=compra_padres -e COMPRA_PADRES_INIT_REAL=INITIALIZE_EMPTY_REAL_ONLY -e COMPRA_PADRES_SCHEMA_DIR=/schema cp-g2 mongosh --quiet --file /schema/20-inicializar-definitiva.mongodb.js; then echo "Unsafe reinitialization"; exit 1; fi
+      - name: Validate initial reference importer on disposable replica and fake storage
+        env:
+          CP_LOCAL_G2: 'true'
+        run: node tests/initial-reference-import.test.cjs
       - name: Dump and restore full fictitious database
         shell: bash
         run: |
