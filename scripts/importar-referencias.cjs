@@ -35,19 +35,65 @@ function fromFolder(dir){
 function privateUrl(value,pathname,storeId){
  const u=new URL(value);assert.ok(u.protocol==="https:"&&u.hostname===storeId.toLowerCase()+".private.blob.vercel-storage.com"&&!u.username&&!u.password&&!u.port&&!u.search&&!u.hash&&u.pathname==="/"+pathname);return u.href;
 }
-async function storeAll(rows,sdk,request,token,storeId){
+// Retry reads only. Never retry PUT blindly, never accept a wrong object or HTTP 200 without auth.
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+function httpStatus(e){
+ const n=e?.statusCode??e?.status??e?.response?.status;
+ return Number.isInteger(n)&&n>=100&&n<=599?n:null;
+}
+function transient(e){
+ return [408,429,500,502,503,504].includes(httpStatus(e))||
+ ["TimeoutError","AbortError","BlobServiceNotAvailable","BlobServiceRateLimited"].includes(e?.name)||
+ ["ECONNRESET","ETIMEDOUT","EAI_AGAIN","UND_ERR_CONNECT_TIMEOUT","UND_ERR_SOCKET","UND_ERR_HEADERS_TIMEOUT"].includes(e?.cause?.code??e?.code);
+}
+function safeError(e){
+ const name=["AssertionError","TypeError","Error","TimeoutError","AbortError","BlobAccessError","BlobNotFoundError","BlobServiceNotAvailable","BlobServiceRateLimited","BlobError"].includes(e?.name)?e.name:"OtherError";
+ const status=httpStatus(e);
+ const code=e?.cause?.code??e?.code;
+ const network=["ECONNRESET","ETIMEDOUT","EAI_AGAIN","UND_ERR_CONNECT_TIMEOUT","UND_ERR_SOCKET","UND_ERR_HEADERS_TIMEOUT"].includes(code)?code:null;
+ return name+(status?" HTTP "+status:"")+(network?" "+network:"");
+}
+async function retryRead(label,fn,shouldRetry,pause){
+ for(let attempt=1;attempt<=4;attempt++){
+  stage=label+" attempt "+attempt+"/4";
+  try{
+   const result=await fn();
+   if(!shouldRetry(result)||attempt===4)return result;
+  }catch(e){if(!transient(e)||attempt===4)throw e;}
+  console.log("RETRY READ:",label,"attempt",attempt+1,"/4");
+  await pause(500*2**(attempt-1));
+ }
+}
+async function storeAll(rows,sdk,request,token,storeId,pause=wait){
  for(const [i,r] of rows.entries()){
-  stage="verify private storage "+(i+1);
-  let o=await sdk.get(r.pathname,{access:"private",token});
-  if(!o){const p=await sdk.put(r.pathname,r.bytes,{access:"private",token,addRandomSuffix:false,allowOverwrite:false,contentType:"application/pdf"});assert.equal(p.pathname,r.pathname);privateUrl(p.url,r.pathname,storeId);o=await sdk.get(r.pathname,{access:"private",token});}
+  const label="PDF "+(i+1);
+  const read=()=>sdk.get(r.pathname,{access:"private",token,useCache:false});
+  let o=await retryRead(label+" lookup existing",read,()=>false,pause);
+  if(!o){
+   stage=label+" upload once (no overwrite)";
+   const p=await sdk.put(r.pathname,r.bytes,{access:"private",token,addRandomSuffix:false,allowOverwrite:false,contentType:"application/pdf"});
+   stage=label+" validate upload response";
+   assert.equal(p.pathname,r.pathname);privateUrl(p.url,r.pathname,storeId);
+   console.log(label+": uploaded; verifying");
+   o=await retryRead(label+" read after upload",read,x=>!x,pause);
+  }else console.log(label+": existing object; verifying without overwrite");
+  stage=label+" validate authenticated response";
   assert.ok(o&&o.statusCode===200&&o.stream&&o.blob?.pathname===r.pathname);
+  stage=label+" validate private hostname and path";
   const url=privateUrl(o.blob.url,r.pathname,storeId),chunks=[];let size=0;
+  stage=label+" read authenticated bytes";
   try{for await(const chunk of o.stream){size+=chunk.byteLength;assert.ok(size<=MAX);chunks.push(Buffer.from(chunk));}}finally{if(!o.stream.locked&&typeof o.stream.cancel==="function")await o.stream.cancel().catch(()=>{});}
+  stage=label+" compare original bytes";
   assert.deepEqual(Buffer.concat(chunks,size),r.bytes);
-  const a=await request(url,{method:"GET",credentials:"omit",redirect:"manual",cache:"no-store",signal:AbortSignal.timeout(6000)});
-  if(a.body)await a.body.cancel().catch(()=>{});
-  assert.ok([401,403].includes(a.status));
-  console.log("OK PRIVATE PDF",i+1,"SHA-256 verified; anonymous HTTP",a.status);
+  const status=await retryRead(label+" anonymous access probe",async()=>{
+   const a=await request(url,{method:"GET",credentials:"omit",redirect:"manual",cache:"no-store",signal:AbortSignal.timeout(15000)});
+   if(a.body)await a.body.cancel().catch(()=>{});
+   return a.status;
+  },v=>[408,429,500,502,503,504].includes(v),pause);
+  stage=label+" require anonymous HTTP 401/403";
+  console.log(label+": anonymous HTTP",status);
+  assert.ok([401,403].includes(status));
+  console.log("OK PRIVATE PDF",i+1,"SHA-256 verified; anonymous HTTP",status);
  }
 }
 function documents(rows){
@@ -135,5 +181,5 @@ async function main(){
   stage="atomic initial reference import";await commit(client,db,rows,storeId);
  }finally{await client.close();}
 }
-if(require.main===module)main().catch(()=>{console.error("IMPORT STOPPED AT: "+stage+". No complete import claimed. Preserve originals; retry only after reviewing state.");process.exitCode=1;});
+if(require.main===module)main().catch(e=>{console.error("IMPORT STOPPED AT: "+stage+"; "+safeError(e)+". No complete import claimed. Preserve originals; retry only after reviewing state.");process.exitCode=1;});
 module.exports={prepare,documents,storeAll,guard,commit,verify};

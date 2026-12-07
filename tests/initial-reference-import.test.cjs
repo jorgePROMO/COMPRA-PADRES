@@ -12,6 +12,18 @@ if(process.env.GITHUB_ACTIONS!=="true"||process.env.CP_LOCAL_G2!=="true")throw E
  try{await client.connect();const db=client.db("compra_padres");assert.equal(await I.guard(db,undefined,id),"PREPARADA");
   await assert.rejects(I.storeAll(rows,sdk,async()=>({status:200}),"fixture",id));assert.equal(await db.collection("tickets").countDocuments({}),0);
   await I.storeAll(rows,sdk,async()=>({status:403}),"fixture",id);await I.storeAll(rows,sdk,async()=>({status:403}),"fixture",id);assert.equal(puts,7);
+  // A fresh object can be temporarily unreadable; only reads are repeated, never PUT.
+  const row=rows[0];let written=false,writeCount=0,readCount=0;
+  const delayed={get:async(p,o)=>{assert.equal(o.useCache,false);readCount++;if(!written||readCount===2)return null;return sdk.get(p);},put:async(p,b,o)=>{assert.equal(o.allowOverwrite,false);written=true;writeCount++;return {pathname:p,url:url(p)};}};
+  let probes=0;
+  await I.storeAll([row],delayed,async()=>({status:++probes===1?503:403}),"fixture",id,async()=>{});
+  assert.equal(writeCount,1);assert.equal(readCount,3);assert.equal(probes,2);
+  let deniedProbes=0;
+  await assert.rejects(I.storeAll([row],sdk,async()=>{deniedProbes++;return {status:200};},"fixture",id,async()=>{}));
+  assert.equal(deniedProbes,1);assert.equal(puts,7);
+  const corrupt={get:async p=>({statusCode:200,blob:{pathname:p,url:url(p)},stream:new ReadableStream({start(c){c.enqueue(Buffer.from("wrong"));c.close();}})})};
+  await assert.rejects(I.storeAll([row],corrupt,async()=>{throw Error("unexpected anonymous probe");},"fixture",id,async()=>{}));
+  console.log("PRIVATE STORAGE RESUME: bounded read retry, no repeated PUT, corrupt data and anonymous 200 rejected");
   await I.commit(client,db,rows,id);await I.commit(client,db,rows,id);await assert.rejects(I.guard(db,undefined,"anotherstore"));
   assert.equal(await db.collection("tickets").countDocuments({}),7);assert.equal(await db.collection("detalle_tickets").countDocuments({}),14);
   assert.equal(await db.collection("avisos").countDocuments({}),2);assert.equal(await db.collection("historico_precios").countDocuments({}),0);
