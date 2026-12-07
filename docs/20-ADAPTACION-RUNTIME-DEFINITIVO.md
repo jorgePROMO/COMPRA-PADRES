@@ -1,0 +1,40 @@
+# 20 — Preparación del runtime definitivo (propuesta técnica)
+Fecha: 2026-12-07. Fase 2. No autoriza producción, nuevos servicios, cambios de red, credenciales ni ingesta.
+ 
+## Punto de partida verificado
+- D-092 y D-093 ejecutadas; G2 superada con datos ficticios. Base real importada y aislada; ingesta_habilitada false.
+- lib/db.cjs admite solo namespace G2 y TLS. No existe aún ruta operativa real.
+- lib/tickets.cjs construye rutas g2, usa bandera de subida de pruebas y comprueba sufijo privado; importador real usa prefijo real y exige hostname exacto del almacén.
+- lib/push.cjs habilita con bandera de pruebas; cronAuthorized comprueba secreto, pero la ruta diaria no tiene guardia explícita por contexto. No hay cron en vercel.json.
+- lib/auth.cjs exige origen exacto en POST y cookie segura; role-audit y auditOriginals restringidos a preview.
+- Se conserva el bloqueo de despliegue automático de main.
+ 
+## Trabajo propuesto, en orden
+1. Cotejar respaldo poscatálogo con Drive y recuperar evidencia de verificación criptográfica local, sin repetir exportación si no es necesario.
+2. Centralizar política de contexto en función comprobable sin conectar servicios. Default cerrado. Separar local/preview ficticio de producción; exigir combinación exacta de entorno, namespace, origen y activación expresa. Denegar configuraciones incompletas, mixtas, recuperación y bases ajenas antes de conectar. No cambiar variables reales en esta etapa.
+3. Diseñar usuario mínimo definitivo por colección a partir de db/16-matriz-rol-minimo.json; no usar atlasAdmin, no permitir otros namespaces. Revisar alta inicial y gestión fuera del runtime. Separar activación de servicio e ingesta.
+4. Unificar generación y comprobación de ruta de PDF por contexto, conservar rutas existentes reales, verificar configuración de almacén de referencia y credencial específica, HTTPS, hostname exacto y ruta sin componentes extra, huella y tamaño. Mantener lectura autorizada, sin aceptar rutas/URLs del cliente; no sobrescribir objetos reales. Prever reanudación de subida y duplicados con lecturas acotadas y verificación. Mantener prueba anónima exclusivamente en fixtures/diagnósticos autorizados.
+5. Separar claves, preferencias, cola y envío push por contexto. Sin notificaciones reales en pruebas; denegar cron en contexto ficticio y en real no activado, preservar pruebas explícitas de recordatorio exclusivamente en preview. No programar cron ni crear dispositivos reales.
+6. Pruebas locales/CI y fixtures aislados; revisar no regresión de compras, catálogo, histórico, originales, avisos y push. No repetir preview ni desplegar sin necesidad. Revisar configuración y permisos antes de solicitar autorización explícita de puesta en producción.
+ 
+## Matriz mínima de regresión propuesta
+| Caso | Resultado exigido |
+|---|---|
+| Contexto ausente, desconocido o bandera real ausente | Denegación previa a acceso externo |
+| Preview con namespace real o recuperación | Denegado, sin conexión |
+| Producción con namespace ficticio, origen incorrecto o flags de prueba | Denegado |
+| Configuración real válida pero no activada | Denegado |
+| Configuración ficticia válida | Comportamiento previo conservado |
+| Token/almacén/ruta de PDF cruzados entre contextos | Denegado antes de devolver bytes o escribir en almacén incorrecto |
+| PDF alterado, URL incorrecta, lectura anónima | Rechazo o prueba negativa según contexto |
+| Reintento de PDF idéntico o factura duplicada | Sin sobrescritura ajena ni duplicación |
+| Sin cookie válida, origen erróneo o sesión revocada | Sin acceso privado ni escrituras |
+| Rutas de auditoría G2 en producción | Denegadas |
+| Push desactivado o contexto cruzado | Sin envío |
+| Cron sin autorización o contexto inadecuado | Sin trabajo ni envío |
+| Rol restringido: acceso ajeno, DDL, cambio de configuración | Denegados |
+| Ingesta desactivada | Sin subida de tickets nuevos |
+| Compras, catálogo, precios e históricos | Pruebas previas conservadas; no alteración de datos reales |
+ 
+## Criterio de cierre
+Código, pruebas y evidencia de CI verificadas; respaldo poscatálogo confirmado; configuración definitiva preparada de forma segura sin secretos en GitHub. Separar verificación de fixtures de prueba del entorno real. Activación, alta familiar, cron y pruebas reales que requieran escrituras quedan sujetas a autorización expresa. Esta propuesta no sustituye decisiones aprobadas.

@@ -8,8 +8,8 @@ Aplicación familiar para gestionar la lista de la compra de Mercadona, con cat�
 Una lista persistente compartida entre dos móviles, sin login cotidiano, destinos CASA/ABUELA, PENDIENTES/EN EL CARRO, importes estimados, avisos de precio y nuevos productos, habituales, tickets e histórico. PWA instalable y notificaciones configurables. Sin agentes IA en ejecución ni compras/pagos online.
 
 ## Infraestructura
-- MongoDB Atlas Free: datos estructurados y transacciones, esquema pendiente de crear y validar.
-- Vercel: futura PWA y API privada; originales separados, Vercel Blob privado candidato sujeto a cuotas y verificación.
+- MongoDB Atlas Free: esquema de trece colecciones validado; base real aislada con importación inicial y catálogo autorizado.
+- Vercel Pro: PWA y API validadas en preview; almacenes Blob privados separados, producción desactivada.
 - GitHub: documentación y código sin secretos ni datos familiares. Coste objetivo 0 €, no contratar servicios ni dominio sin autorización.
 
 ## Documentación vigente
@@ -21,9 +21,11 @@ Una lista persistente compartida entre dos móviles, sin login cotidiano, destin
 ## Continuidad
 Leer [AGENTS.md](AGENTS.md), [estado actual](continuidad/ESTADO-ACTUAL.md), [sesiones](continuidad/REGISTRO-DE-SESIONES.md) y [mensaje de reanudación](continuidad/MENSAJE-REANUDACION.md). El historial técnico previo está en rama `archivo-arquitectura-anterior-v0.41`; no es guía de implementación vigente.
 
-Siguiente: prueba de PWA en iPhone y alta de prueba, sincronización, Blob y push, completar G2 con datos ficticios; solo después importar siete tickets privados. No avanzar fases ni contratar automáticamente.
+Siguiente: cerrar cotejo del respaldo poscatálogo y preparar adaptación segura del runtime con pruebas ficticias según [doc 20](docs/20-ADAPTACION-RUNTIME-DEFINITIVO.md). No activar producción ni avanzar fases sin autorización.
 
-## Aplicación (D-082)
+## Historial de implementación (D-082)
+
+Las anotaciones siguientes son históricas, no tareas vigentes. Consultar continuidad para el estado actual.
 Código real en construcción: API Vercel `api/compra.js`, dominio y MongoDB en `lib/`, `npm test` para dominio. Configuración de prueba requiere `MONGODB_URI`, `MONGODB_DB` (solo namespace ficticio) y `APP_ORIGIN` HTTPS; no publicar valores. Pendiente interfaz, módulos restantes, instalación de dependencias y pruebas Atlas/Vercel. No desplegar ni usar datos reales aún.
 
 Interfaz móvil real en `public/`, API en `api/compra.js`, configuración Vercel en `vercel.json`. La lista depende exclusivamente de MongoDB vía API: no se almacenan compras en el navegador. `npm run build` comprueba sintaxis; `npm test` comprueba dominio. Falta prueba integrada, configuración secreta y alta de dispositivos de prueba. Tickets, resolución de avisos y push aún no implementados; no desplegado.
