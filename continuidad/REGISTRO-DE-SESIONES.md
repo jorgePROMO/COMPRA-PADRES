@@ -529,3 +529,6 @@ Registro activo de avances. Historial técnico completo de v0.1–v0.41 conserva
 
 ## Refuerzo de G2-13/17 y respaldo (2026-12-07)
 2026-12-07: se amplían las utilidades de respaldo ficticio a 0–256 PDF, 10000 documentos/colección y límite agregado 48 MiB; remapeo por lotes de 16 exclusivamente en destino aislado; formato V1 conservado. Se añaden tests cifrados de 0 y 12 PDF, reinicialización real comparando manifiestos, error de conexión simulado en handler real con 503/no-store y ausencia de cambios, y auditoría npm runtime. CI pendiente. No herramienta de producción ilimitada, no despliegue ni ingesta real.
+
+## Auditoría de dependencias bloqueante (2026-12-07)
+2026-12-07: CI 47800524661 validation SUCCESS (incluye paquete cifrado ampliado), g2-local-replica supera 55/55 handlers y manifiestos idénticos antes/después de reinicialización (G2-13 acreditado); cuatro controles de indisponibilidad simulada de conexión 503/no-store/estado intacto correctos. npm audit bloquea el job por GHSA-mrhx-c7xc-m3w5, Zod <4.6.6 vía @vercel/blob 2.9.0 -> @vercel/oidc -> @vercel/cli-config -> zod. No ejecutar npm audit fix --force que propone bajar Blob a 2.4.0. Candidato: override exacto zod 4.6.7, comprobar árbol npm audit, carga real de SDK y repetir CI íntegro. No afirmar corregida en preview hasta desplegar y verificar versión revisada. Sin ingesta ni producción.

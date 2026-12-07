@@ -85,8 +85,11 @@ jobs:
           docker exec -e COMPRA_PADRES_BACKUP_SOURCE=compra_padres_g2_0123456789abcdef0123 -e COMPRA_PADRES_BACKUP_MANIFEST=/tmp/init-after.json cp-g2 mongosh --quiet --file /schema/17-manifiesto-respaldo.mongodb.js
           docker exec cp-g2 cmp /tmp/init-before.json /tmp/init-after.json
           echo "G2-13 exact initialization repeat verified"
-      - name: Audit production dependency tree
-        run: npm audit --omit=dev --audit-level=high
+      - name: Audit production dependency tree and load private Blob SDK
+        run: |
+          npm audit --omit=dev --audit-level=high
+          npm ls zod --all
+          node --input-type=module -e 'import {get,put} from "@vercel/blob"; if(typeof get!=="function"||typeof put!=="function") process.exit(1); console.log("Private Blob SDK imports OK")'
       - name: Dump and restore full fictitious database
         shell: bash
         run: |
