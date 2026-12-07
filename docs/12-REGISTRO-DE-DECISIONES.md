@@ -136,3 +136,5 @@ Aprobación expresa del responsable: «Autorizo la opción A. Mantén el coste d
 
 | D-090 | APROBADA | 2026-12-07: mantener Vercel Pro, presupuesto proyecto 5 USD con avisos y pausa de producción al 100%, global 10 USD intacto; bloquear builds automáticos de main. No autoriza otros servicios ni producción. |
 | D-091 | APROBADA | 2026-12-07: respaldo manual semanal y antes de cambios importantes, conservar cuatro semanales y tres mensuales, AES-256-GCM, dos ubicaciones independientes, prueba de restauración trimestral, sin nuevos servicios. |
+
+| D-092 | APROBADA | 2026-12-07: responsable autoriza incorporación de los siete tickets reales de Mercadona y preparación de base definitiva. No autoriza producción ni fases posteriores. |
