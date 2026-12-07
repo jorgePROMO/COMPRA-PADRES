@@ -497,3 +497,6 @@ Registro activo de avances. Historial técnico completo de v0.1–v0.41 conserva
 
 ## Herramienta local Blob verificada (2026-12-07)
 2026-12-07: responsable confirma instalación local SDK Blob 2.9.0 mediante npm.cmd (npm.ps1 bloqueado por política de Windows, no se cambió la política), 31 paquetes y 6/6 controles simulados de recuperación privada. Token existente localizado por responsable sin compartir valor. Próximo ejecutar recuperación efectiva de cinco PDF desde directorio extraído hacia namespace restaurado, usando entrada privada stdin; no sobrescribir origen. Aún no se ha subido ni remapeado ningún PDF.
+
+## Recuperación real de PDF privados verificada (2026-12-07)
+2026-12-07: responsable aporta salida positiva de recuperación efectiva desde los PDF extraídos de la copia cifrada: 5/5 objetos privados en namespace destino, lectura exacta SHA-256 y HTTP 403 anónimo para los cinco, informe local generado. No se ha compartido token ni PDF. Referencias en Atlas aún pendientes de remapeo; ejecutar db/19-remapear-pdf-restaurados.mongodb.js únicamente sobre destino en cuarentena, con informe local y manifiesto autenticado. No activar destino ni alterar origen. G2-16 todavía pendiente de verificación final.
