@@ -40,6 +40,8 @@ jobs:
         run: npm test
       - name: Verify encrypted backup package utility
         run: node scripts/g2-joint-backup.cjs selftest
+      - name: Verify private PDF recovery utility with simulated Blob
+        run: node scripts/g2-restore-private-pdfs.cjs selftest
       - name: Run actual synthetic PDF extraction
         run: npm run test:pdf
 
