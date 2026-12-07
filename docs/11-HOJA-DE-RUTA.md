@@ -34,11 +34,11 @@
 
 ## Fase 2 — Base de datos (EN CURSO, reinicio técnico v0.42)
 - [x] Aprobar cambio a MongoDB Atlas Free y limpiar documentación activa.
-- [ ] Crear cuenta, proyecto y clúster Free M0 en región europea disponible; verificar cuota y ausencia de contratación.
-- [ ] Crear colecciones, validadores, índices, usuario restringido y configuración con ingesta deshabilitada.
-- [ ] Validar conexión segura, transacciones, idempotencia, cierre, concurrencia, permisos y recuperación con datos ficticios (G2).
-- [ ] Validar almacenamiento privado de originales y respaldo/restauración.
-- [ ] Ingestar siete tickets de referencia tras G2 y verificar importes/catálogo.
+- [x] Crear cuenta, proyecto y clúster Free M0 en región europea disponible; verificar cuota y ausencia de contratación.
+- [x] Crear colecciones, validadores, índices, usuario restringido y configuración con ingesta deshabilitada (entorno ficticio).
+- [x] Validar conexión segura, transacciones, idempotencia, cierre, concurrencia, permisos y recuperación con datos ficticios (G2 superada 2026-12-07).
+- [x] Validar almacenamiento privado de originales y respaldo/restauración con datos ficticios.
+- [ ] Preparar namespace real separado, importador y respaldo, obtener autorización expresa y entonces ingestar siete tickets de referencia y verificar importes/catálogo.
 
 ## Fase 3 — Diseño (PENDIENTE)
 Prototipo móvil, validar con usuarios, fijar diseño y reglas de interacción.
@@ -53,3 +53,6 @@ La secuencia puede ajustarse previa aprobación. No iniciar las fases 2–5 por 
 
 ## Orden de trabajo actualizado D-082 (2026-12-04)
 Desarrollo real desde ahora en main, validación integrada sobre la aplicación con datos ficticios. Primero lista/catálogo/destinos/carro/presupuesto/cierre, después tickets/avisos/histórico completo/push. Reutilizar infraestructura existente. No exigir completar pruebas aisladas antes de escribir UI; G2 sigue condición para datos reales, G5 para puesta en marcha. Despliegue de prueba cuando exista versión funcional, no prototipo desechable.
+
+## Cierre técnico G2 (2026-12-07)
+2026-12-07: responsable confirma descarga y apertura correcta del PDF original ficticio tras parche de Zod. Verificación independiente: dpl_7Hv4xQ42tv8UNzqnbJdtQEaTGR8G READY preview commit 0faf8f6593ee3c997c9c2965a577782f9505dc08, alias correcto; variables visibles solo Preview, cero Production visibles; Atlas Cluster0 FREE IDLE AWS EU_WEST_3, 7.757.824 bytes asignados sumando bases visibles, nueve namespaces no sistema exclusivamente ficticios, siete tickets GUARDADO/VALIDADO, compra abierta v3, ingesta false, recordatorio diario ENVIADO intento 1. CI completo 216/216 y npm audit cero. CIERRE TÉCNICO G2: 17/17 acreditados para entorno ficticio, con limitaciones documentadas: caída simulada no real, no prueba de carga máxima, excepción IPv4 global autorizada D-081, no garantía entrega exactamente una vez ante pérdida ACK, presupuesto no techo absoluto. No confundir cierre G2 con autorización de fase posterior ni producción. No leer/importar originales hasta autorización expresa de incorporación real en Fase 2; preparar namespace real separado, credenciales mínimas, guardias de importación, respaldo adaptado, validar con fixtures, sin push ni vinculación automática. Fase 2 permanece abierta por ingesta inicial. Cron autónomo pendiente producción; conservar datos ficticios, no borrar recursos ni contratar servicios.
