@@ -11,15 +11,15 @@
     "test:pdf": "node tests/pdf-integration.test.cjs"
   },
   "dependencies": {
-    "mongodb": "6.22.0",
-    "pdfjs-dist": "6.5.438",
+    "@napi-rs/canvas": "0.1.100",
     "@vercel/blob": "2.9.0",
-    "web-push": "3.6.7",
-    "@napi-rs/canvas": "0.1.100"
+    "mongodb": "7.10.0",
+    "pdfjs-dist": "6.5.438",
+    "web-push": "3.6.7"
   },
   "devDependencies": {
-    "sharp": "0.35.6",
-    "jsdom": "26.1.0"
+    "jsdom": "26.1.0",
+    "sharp": "0.35.6"
   },
   "overrides": {
     "zod": "4.6.7"
