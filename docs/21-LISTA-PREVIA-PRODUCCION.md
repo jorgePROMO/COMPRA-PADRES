@@ -23,3 +23,6 @@ Inventariar exclusivamente carpetas locales de trabajo de respaldo y recuperaci�
 
 ## Resultado
 Auditoría de solo lectura completada. No se ha implementado el bloque anteriormente rechazado, creado credenciales, cambiado datos, configurado servicios, desplegado ni autorizado producción. La lista anterior es una propuesta para completar el trabajo, no evidencia de pruebas aún pendientes.
+
+## Limpieza local poscatálogo completada (2026-12-09)
+Responsable autorizó expresamente la eliminación de 13 temporales de las dos carpetas de trabajo del respaldo y su recuperación poscatálogo. Salida de PowerShell confirma eliminación 13/13: dos archivos gzip, tres manifiestos JSON, siete PDF extraídos y un script de verificación. Huella SHA-256 del paquete cifrado comprobada antes y después, sin cambios. No se actuó sobre originales de entrada, copias independientes, GitHub, Vercel ni bases de datos; se conservan ambos paquetes cifrados y las bases aisladas. Es borrado convencional, no forense. Este resultado solo acredita las dos carpetas autorizadas, no un inventario completo de temporales anteriores. No publicar nombres privados ni huellas. Pendientes: contexto push definitivo, ensayo de rol mínimo y bloqueo de escritura previamente documentado; producción no autorizada.
