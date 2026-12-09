@@ -2,7 +2,7 @@
 
 Aplicación familiar para gestionar la lista de la compra de Mercadona, con catálogo personalizado, equivalencias, estimaciones e histórico.
 
-**Estado:** aplicación v0.8.12 validada en preview con datos ficticios. Fase 1 cerrada; fase 2 en curso, G2 superada 17/17. Importación inicial y primer lote de catálogo real verificados en base aislada. Ingesta y producción desactivadas. Respaldo poscatálogo cifrado y cotejado con Drive; restauración aislada del nuevo paquete pendiente. Aislamiento y almacenamiento del runtime preparados y validados en CI; contexto push real y ensayo de rol definitivo pendientes. Las notas históricas inferiores se subordinan a la cabecera de continuidad.
+**Estado:** aplicación v0.8.12 validada en preview con datos ficticios. Fase 1 cerrada; fase 2 en curso, G2 superada 17/17. Importación inicial y primer lote de catálogo real verificados en base aislada. Ingesta y producción desactivadas. Respaldo poscatálogo cifrado y cotejado con Drive; restauración aislada de BSON y PDF locales verificada el 2026-12-09; no reconstrucción de Blob remoto. Aislamiento y almacenamiento del runtime preparados y validados en CI; contexto push real y ensayo de rol definitivo pendientes. Las notas históricas inferiores se subordinan a la cabecera de continuidad.
 
 ## Objetivo
 Una lista persistente compartida entre dos móviles, sin login cotidiano, destinos CASA/ABUELA, PENDIENTES/EN EL CARRO, importes estimados, avisos de precio y nuevos productos, habituales, tickets e histórico. PWA instalable y notificaciones configurables. Sin agentes IA en ejecución ni compras/pagos online.
