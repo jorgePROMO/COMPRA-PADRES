@@ -10,6 +10,7 @@ on:
       - 'lib/**'
       - 'public/**'
       - 'tests/**'
+      - 'g2-http/**'
       - 'package.json'
       - 'package-lock.json'
       - 'vercel.json'
@@ -33,9 +34,12 @@ jobs:
           node-version: '22'
           package-manager-cache: false
       - name: Install pinned dependencies
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
       - name: Check syntax
-        run: npm run build
+        run: |
+          npm run build
+          node --check g2-http/prueba-http.cjs
+          node -e 'const a=require("./package.json").dependencies.mongodb,b=require("./g2-http/package.json").dependencies.mongodb; if(a!==b) throw new Error("MongoDB driver version mismatch"); console.log("Auxiliary driver version matches")'
       - name: Run unit tests
         run: npm test
       - name: Verify encrypted backup package utility
@@ -62,7 +66,7 @@ jobs:
           node-version: '22'
           package-manager-cache: false
       - name: Install pinned dependencies
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
       - name: Start disposable replica and apply actual schema
         shell: bash
         run: |
