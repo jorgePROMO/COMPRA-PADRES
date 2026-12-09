@@ -9,7 +9,7 @@ const w=dom.window;
 const state={purchaseId:"test",version:1,totals:{CASA:0,ABUELA:0,pending:0,cart:0,unknown:0},lines:[],alertCount:0};
 w.fetch=async url=>{
   const route=new URL(url,w.location.href).searchParams.get("route");
-  return {ok:true,status:200,json:async()=>route==="state"?state:{products:[]}};
+  return {ok:true,status:200,json:async()=>route==="state"?state:route==="habitual"?{products:[{id:"milk",name:"Leche ficticia",price:"1.25",modes:["UD"]}]}:route==="search"&&new URL(url,w.location.href).searchParams.get("q")==="Leche"?{products:[{id:"milk",name:"Leche ficticia",price:"1.25",base:"EUR_UD",modes:["UD"]}]}:{products:[]}};
 };
 (async()=>{
   try{
@@ -23,9 +23,24 @@ w.fetch=async url=>{
       assert.equal(w.document.querySelector("#destinations").textContent,"CASAABUELA");
     };
     verify("CASA");
+    const views=()=>[...w.document.querySelectorAll("#views > button")];
+    assert.deepEqual(views().map(b=>b.getAttribute("aria-pressed")),["true","false"]);
+    views()[1].click();assert.deepEqual(views().map(b=>b.getAttribute("aria-pressed")),["false","true"]);
+    views()[0].click();assert.deepEqual(views().map(b=>b.getAttribute("aria-pressed")),["true","false"]);
     buttons()[1].click();verify("ABUELA");
     // Open a free-name product dialog; its destination must match the selector.
     const search=w.document.querySelector("#search");
+    w.HTMLDialogElement.prototype.showModal=function(){this.open=true;};
+    w.HTMLDialogElement.prototype.close=function(){this.open=false;};
+    for(let i=0;i<30&&!w.document.querySelector("#habitual button");i++)await new Promise(r=>setTimeout(r,5));
+    const habitual=w.document.querySelector("#habitual button");assert.ok(habitual);assert.equal(habitual.getAttribute("aria-label"),"Añadir Leche ficticia");
+    habitual.click();assert.match(w.document.querySelector("#dialog").textContent,/Destino: ABUELA/);
+    assert.equal(w.document.querySelector("#dialog").getAttribute("aria-labelledby"),"dialog-title");
+    assert.equal(w.document.querySelector("#dialog-title").textContent,"Añadir Leche ficticia");
+    w.document.querySelector("#dialog").close();
+    search.value="Leche";search.dispatchEvent(new w.Event("input"));await new Promise(r=>setTimeout(r,350));
+    const result=w.document.querySelector("#results button");assert.ok(result);assert.equal(result.getAttribute("aria-label"),"Añadir Leche ficticia");
+    result.click();assert.match(w.document.querySelector("#dialog").textContent,/Destino: ABUELA/);w.document.querySelector("#dialog").close();
     search.value="Producto ficticio";
     search.dispatchEvent(new w.Event("input"));
     await new Promise(r=>setTimeout(r,350));
@@ -36,6 +51,6 @@ w.fetch=async url=>{
     assert.match(w.document.querySelector("#dialog").textContent,/Destino: ABUELA/);
     w.document.querySelector("#dialog").close();
     buttons()[0].click();verify("CASA");
-    console.log("OK UI: destination buttons, selected state, free-name destination");
+    console.log("OK UI: destinations, view selection, accessible product buttons and dialog title");
   }finally{w.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

@@ -38,6 +38,7 @@ function controls(){
   for(const b of document.querySelectorAll("[data-mutation]"))b.disabled=blocked();
 }
 function act(text,on,cls=""){const b=button(text,on,cls,blocked());b.dataset.mutation="1";return b;}
+function productAddButton(p){const b=act("+",()=>addDialog(p),"iconbtn");b.setAttribute("aria-label","Añadir "+p.name);return b;}
 class ApiError extends Error{constructor(status,message,retryAfter=0){super(message);this.status=status;this.retryAfter=retryAfter;}}
 function rateDelay(res){const raw=res.headers?.get?.("retry-after");if(!raw)return 60000;const seconds=Number(raw);const delay=Number.isFinite(seconds)?seconds*1000:Date.parse(raw)-Date.now();return Math.max(10000,Math.min(600000,Number.isFinite(delay)?delay:60000));}
 function refreshBackoff(e){refreshFailures++;const exponential=Math.min(120000,10000*2**Math.min(refreshFailures-1,4));nextRefreshAt=Date.now()+Math.max(exponential,e.status===429?(e.retryAfter||60000):0);}
@@ -115,7 +116,7 @@ function paintShop(){
   const active=state.lines.filter(l=>Number(l.pending)>0||Number(l.cart)>0),completed=active.filter(l=>Number(l.pending)===0&&Number(l.cart)>0).length;
   $("budget").replaceChildren(panel(msg(t.unknown?"Presupuesto estimado parcial":"Presupuesto estimado"),el("div",{class:"amount"},cash(t.CASA+t.ABUELA)),el("div",{class:"summary"},["CASA","ABUELA"].map(d=>el("div",{class:"mini"},d,el("strong",{},cash(t[d]))))),el("div",{class:"row between muted"},el("span",{},"Pendiente: "+cash(t.pending)),el("span",{},"En el carro: "+cash(t.cart))),t.unknown?el("div",{class:"notice"},"Hay productos sin precio o peso conocido."):null,active.length?el("div",{class:"progress-text"},el("progress",{max:active.length,value:completed}),msg(completed+" de "+active.length+" líneas completas")):null));
   $("destinations").replaceChildren(...["CASA","ABUELA"].map(d=>{const b=button(d,()=>{dest=d;paintShop();},dest===d?"on":"");b.setAttribute("aria-pressed",String(dest===d));return b;}));
-  $("views").replaceChildren(button("PENDIENTES",()=>{view="pending";paintShop();},view==="pending"?"on":""),button("EN EL CARRO",()=>{view="cart";paintShop();},view==="cart"?"on":""));
+  $("views").replaceChildren(...[["pending","PENDIENTES"],["cart","EN EL CARRO"]].map(([value,label])=>{const b=button(label,()=>{view=value;paintShop();},view===value?"on":"");b.setAttribute("aria-pressed",String(view===value));return b;}));
   const groups=new Map();
   for(const l of state.lines.filter(l=>Number(l[view])>0)){
     const key=l.referenceId+"|"+l.mode;
@@ -154,13 +155,13 @@ async function findProducts(raw,seq){
   try{
     const {products}=await api("search",undefined,{q});
     if(seq!==searchId||page!=="shop"||!$("results"))return;
-    target.replaceChildren(...products.map(p=>el("div",{class:"result"},el("div",{class:"info"},el("strong",{},p.name),msg(p.price===null?"Precio pendiente":money(p.price)+" · "+(baseLabel[p.base]||""))),act("+",()=>addDialog(p),"iconbtn"))),act("Añadir «"+q+"» como producto nuevo",()=>addDialog({id:null,name:q,modes:Object.keys(modes)}),"outline wide mt"));
+    target.replaceChildren(...products.map(p=>el("div",{class:"result"},el("div",{class:"info"},el("strong",{},p.name),msg(p.price===null?"Precio pendiente":money(p.price)+" · "+(baseLabel[p.base]||""))),productAddButton(p))),act("Añadir «"+q+"» como producto nuevo",()=>addDialog({id:null,name:q,modes:Object.keys(modes)}),"outline wide mt"));
   }catch(e){if(seq!==searchId)return;if(e.status===401){unauthorized();return;}target.replaceChildren(msg(errorText(e)));}
   controls();
 }
 function modal(title,...body){
   if(dialog.open)dialog.close();
-  dialog.replaceChildren(el("h2",{},title),...body.flat(Infinity).filter(child=>child!==null&&child!==undefined));dialog.showModal();
+  dialog.replaceChildren(el("h2",{id:"dialog-title"},title),...body.flat(Infinity).filter(child=>child!==null&&child!==undefined));dialog.showModal();
 }
 function field(name,value,id){
   const input=el("input",{id,type:"text",inputmode:"decimal",autocomplete:"off",value});
@@ -302,7 +303,7 @@ async function loadHabitual(){
   try{
     const {products}=await api("habitual");
     const target=$("habitual");if(!target||page!=="shop")return;
-    target.replaceChildren(...(products.length?[el("h3",{class:"sectionlabel"},"Habituales"),...products.map(p=>el("div",{class:"result"},el("div",{class:"info"},el("strong",{},p.name),msg(p.price===null?"Precio pendiente":money(p.price))),act("+",()=>addDialog(p),"iconbtn")))]:[]));
+    target.replaceChildren(...(products.length?[el("h3",{class:"sectionlabel"},"Habituales"),...products.map(p=>el("div",{class:"result"},el("div",{class:"info"},el("strong",{},p.name),msg(p.price===null?"Precio pendiente":money(p.price))),productAddButton(p)))]:[]));
     controls();
   }catch(e){if(e.status===401)unauthorized();}
 }
