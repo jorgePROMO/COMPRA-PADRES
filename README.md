@@ -21,7 +21,7 @@ Una lista persistente compartida entre dos móviles, sin login cotidiano, destin
 ## Continuidad
 Leer [AGENTS.md](AGENTS.md), [estado actual](continuidad/ESTADO-ACTUAL.md), [sesiones](continuidad/REGISTRO-DE-SESIONES.md) y [mensaje de reanudación](continuidad/MENSAJE-REANUDACION.md). El historial técnico previo está en rama `archivo-arquitectura-anterior-v0.41`; no es guía de implementación vigente.
 
-Siguiente: completar la adaptación segura del contexto push y el ensayo de rol definitivo con pruebas ficticias según [doc 20](docs/20-ADAPTACION-RUNTIME-DEFINITIVO.md). No activar producción ni avanzar fases sin autorización.
+Siguiente: completar la adaptación segura del contexto push y el ensayo de rol definitivo con pruebas ficticias según [doc 20](docs/20-ADAPTACION-RUNTIME-DEFINITIVO.md). Consultar también [lista previa a puesta en servicio](docs/21-LISTA-PREVIA-PRODUCCION.md). No activar producción ni avanzar fases sin autorización.
 
 ## Historial de implementación (D-082)
 
