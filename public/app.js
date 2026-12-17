@@ -304,10 +304,14 @@ function alertDialog(a){
   }
 }
 async function loadHabitual(){
+  const target=$("habitual");
+  if(!target)return;
   try{
     const {products}=await api("habitual");
-    const target=$("habitual");if(!target||page!=="shop")return;
-    target.replaceChildren(...(products.length?[el("h3",{class:"sectionlabel"},"Habituales"),...products.map(p=>el("div",{class:"result"},el("div",{class:"info"},el("strong",{},p.name),msg(p.price===null?"Precio pendiente":money(p.price))),productAddButton(p)))]:[]));
+    if(page!=="shop"||$("habitual")!==target)return;
+    const rows=products.map(p=>el("div",{class:"result"},el("div",{class:"info"},el("strong",{},p.name),msg(p.price===null?"Precio pendiente":money(p.price))),productAddButton(p)));
+    const accordion=el("details",{class:"habitual-list"},el("summary",{},"Habituales ("+products.length+")"),el("div",{class:"habitual-items"},rows));
+    target.replaceChildren(...(products.length?[accordion]:[]));
     controls();
   }catch(e){if(e.status===401)unauthorized();}
 }

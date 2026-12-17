@@ -32,12 +32,19 @@ w.fetch=async url=>{
     const search=w.document.querySelector("#search");
     w.HTMLDialogElement.prototype.showModal=function(){this.open=true;};
     w.HTMLDialogElement.prototype.close=function(){this.open=false;};
-    for(let i=0;i<30&&!w.document.querySelector("#habitual button");i++)await new Promise(r=>setTimeout(r,5));
+    for(let i=0;i<30&&!w.document.querySelector("#habitual summary");i++)await new Promise(r=>setTimeout(r,5));
+    const frequent=w.document.querySelector("#habitual details"),summary=frequent?.querySelector("summary");
+    assert.ok(summary);assert.equal(summary.textContent,"Habituales (1)");assert.equal(frequent.open,false);
+    summary.click();assert.equal(frequent.open,true);
     const habitual=w.document.querySelector("#habitual button");assert.ok(habitual);assert.equal(habitual.getAttribute("aria-label"),"Añadir Leche ficticia");
     habitual.click();assert.match(w.document.querySelector("#dialog").textContent,/Destino: ABUELA/);
     assert.equal(w.document.querySelector("#dialog").getAttribute("aria-labelledby"),"dialog-title");
     assert.equal(w.document.querySelector("#dialog-title").textContent,"Añadir Leche ficticia");
     w.document.querySelector("#dialog").close();
+    // Changing the destination repaints the shopping list, not the frequent-products accordion.
+    buttons()[0].click();verify("CASA");assert.equal(frequent.open,true);
+    buttons()[1].click();verify("ABUELA");assert.equal(frequent.open,true);
+    summary.click();assert.equal(frequent.open,false);
     search.value="Leche";search.dispatchEvent(new w.Event("input"));await new Promise(r=>setTimeout(r,350));
     const result=w.document.querySelector("#results button");assert.ok(result);assert.equal(result.getAttribute("aria-label"),"Añadir Leche ficticia");
     result.click();assert.match(w.document.querySelector("#dialog").textContent,/Destino: ABUELA/);w.document.querySelector("#dialog").close();
@@ -51,6 +58,6 @@ w.fetch=async url=>{
     assert.match(w.document.querySelector("#dialog").textContent,/Destino: ABUELA/);
     w.document.querySelector("#dialog").close();
     buttons()[0].click();verify("CASA");
-    console.log("OK UI: destinations, view selection, accessible product buttons and dialog title");
+    console.log("OK UI: collapsed frequent products, destination selection, independent search and accessible product buttons");
   }finally{w.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
