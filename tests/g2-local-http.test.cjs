@@ -115,7 +115,14 @@ async function main(){
   const expired=token(),expiredCookie="__Host-cp_session="+expired;
   await db.collection("dispositivos").insertOne({dispositivo_id:"ci_session_expired",estado:"ACTIVO",creado_en:new Date(Date.now()-(A.SESSION_SECONDS+60)*1000),version:new Int32(1),preferencias_push:prefs,sesion_hash:hash(expired)});
   check("expired active session cannot read or write",(await call("state",{cookie:expiredCookie})).status===401&&(await mutation(expiredCookie,op(next.purchaseId,"add",{productId:null,name:"EXPIRED FICTICIO",destination:"CASA",mode:"UD",quantity:"1"}))).status===401);
-  check("expired session cannot fetch push settings or tickets",(await call("x",{cookie:expiredCookie,endpoint:"push"})).status===401&&(await call("x",{cookie:expiredCookie,endpoint:"ticket"})).status===401);
+  // The expired-session assertion must reach authentication in a valid Preview context.
+  // Only for this GET: the injected DB remains the isolated replica and push stays disabled.
+  const pushEnv=require("./fixtures/push-runtime-env.cjs").previewRuntimeEnv(name);
+  const previous=Object.fromEntries(Object.keys(pushEnv).map(k=>[k,process.env[k]]));
+  let expiredPush;
+  try{Object.assign(process.env,pushEnv);expiredPush=await call("x",{cookie:expiredCookie,endpoint:"push"});}
+  finally{for(const [k,v] of Object.entries(previous)){if(v===undefined)delete process.env[k];else process.env[k]=v;}}
+  check("expired session cannot fetch push settings or tickets",expiredPush.status===401&&(await call("x",{cookie:expiredCookie,endpoint:"ticket"})).status===401);
   check("expired session leaves purchase unchanged",(await state(cb)).version===next.version);
   // Deterministic stale-snapshot race: read the valid session inside a transaction,
   // commit revocation outside it, then try the guarded write from the old snapshot.

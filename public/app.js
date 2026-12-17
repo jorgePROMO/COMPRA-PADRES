@@ -159,10 +159,14 @@ async function findProducts(raw,seq){
   }catch(e){if(seq!==searchId)return;if(e.status===401){unauthorized();return;}target.replaceChildren(msg(errorText(e)));}
   controls();
 }
-function modal(title,...body){
+function openModal(title,body,closeAtTop=false){
   if(dialog.open)dialog.close();
-  dialog.replaceChildren(el("h2",{id:"dialog-title"},title),...body.flat(Infinity).filter(child=>child!==null&&child!==undefined));dialog.showModal();
+  const heading=el("h2",{id:"dialog-title"},title);
+  const header=closeAtTop?el("div",{class:"ticket-dialog-heading"},heading,button("Cerrar",()=>dialog.close(),"outline")):heading;
+  dialog.replaceChildren(header,...body.flat(Infinity).filter(child=>child!==null&&child!==undefined));dialog.showModal();
 }
+function modal(title,...body){openModal(title,body);}
+function closableModal(title,...body){openModal(title,body,true);}
 function field(name,value,id){
   const input=el("input",{id,type:"text",inputmode:"decimal",autocomplete:"off",value});
   return {input,nodes:[el("label",{for:id},name),input]};
@@ -409,7 +413,7 @@ async function ticketsPage(){
       catch(e){if(e.status===401)unauthorized();else feedback.textContent=errorText(e);}
       finally{busy=false;controls();await refresh();}
     },"primary wide mt");
-    main.replaceChildren(el("h2",{},"Subir ticket"),panel(msg("El PDF se conserva en privado. Después de leerlo podrás elegir la compra a la que corresponde."),data.enabled?el("div",{class:"notice"},"Entorno de pruebas: utiliza únicamente tickets ficticios."):el("div",{class:"notice"},"La carga aún no está activada."),data.enabled?el("label",{for:"receipt-file"},"Seleccionar PDF"):null,data.enabled?file:null,data.enabled?submit:null,feedback),el("h3",{class:"sectionlabel"},"Tickets guardados"),...(data.tickets.length?data.tickets.map(t=>panel(el("div",{class:"row between"},el("strong",{},t.date?new Date(t.date).toLocaleDateString("es-ES"):"Sin fecha"),el("strong",{},money(t.total))),msg(t.status+" · "+(t.purchaseId?"Vinculado":"Sin vincular")),button("Ver ticket",()=>ticketDetail(t.id),"outline wide mt"))):[empty("Aún no hay tickets guardados.")]));
+    main.replaceChildren(el("h2",{},"Subir ticket"),panel(msg("El PDF se conserva en privado. Después de leerlo podrás elegir la compra a la que corresponde."),data.enabled?el("div",{class:"notice"},data.testMode===false?"Selecciona el ticket PDF digital de Mercadona (hasta 4 MB). No necesitas haber hecho la lista en la app.":"Entorno de pruebas: utiliza únicamente tickets ficticios."):el("div",{class:"notice"},"La carga aún no está activada."),data.enabled?el("label",{for:"receipt-file"},"Seleccionar PDF"):null,data.enabled?file:null,data.enabled?submit:null,feedback),el("h3",{class:"sectionlabel"},"Tickets guardados"),...(data.tickets.length?data.tickets.map(t=>panel(el("div",{class:"row between"},el("strong",{},t.date?new Date(t.date).toLocaleDateString("es-ES"):"Sin fecha"),el("strong",{},money(t.total))),msg(t.status+" · "+(t.purchaseId?"Vinculado":"Sin vincular")),button("Ver ticket",()=>ticketDetail(t.id),"outline wide mt"))):[empty("Aún no hay tickets guardados.")]));
     controls();
   }catch(e){if(e.status===401)unauthorized();else if(page==="ticket")main.replaceChildren(panel(msg(errorText(e)),button("Reintentar",ticketsPage)));}
 }
@@ -438,7 +442,7 @@ async function ticketDetail(id){
     const t=data.ticket;
     const pick=choices("link-purchase",data.purchases.length?[["","Selecciona la compra"],...data.purchases.map(p=>[p.id,new Date(p.date).toLocaleDateString("es-ES")+" · "+money(p.estimated)+(p.partial?" (parcial)":"")])]:[["","No hay compras sin ticket"]]);
     const link=t.status==="VALIDADO"&&!t.purchaseId?panel(el("label",{for:"link-purchase"},"¿A qué compra corresponde?"),pick,act("Vincular ticket",()=>{if(!pick.value){toast("Selecciona una compra");return;}mutate({action:"linkTicket",purchaseId:state.purchaseId,ticketId:t.id,ticketVersion:t.version,closedPurchaseId:pick.value});},"primary wide mt"),msg("Se asignarán solo importes con coincidencia fiable de producto, cantidad y destino. El resto quedará sin asignar.")):null;
-    modal("Detalle de ticket",el("p",{},"Total: "+money(t.total)),msg("Suma leída: "+money(t.calculated)+" · "+t.status),t.reason?el("div",{class:"notice"},t.reason):null,...data.items.map(l=>ticketLineReview(data,l)),link,t.upload==="GUARDADO"?el("a",{class:"download-original outline wide mt",href:"/api/ticket?"+new URLSearchParams({route:"original",id:t.id}),download:"ticket-original.pdf"},"Descargar PDF original"):null,button("Cerrar",()=>dialog.close(),"wide mt"));
+    closableModal("Detalle de ticket",el("p",{},"Total: "+money(t.total)),msg("Suma leída: "+money(t.calculated)+" · "+t.status),t.reason?el("div",{class:"notice"},t.reason):null,...data.items.map(l=>ticketLineReview(data,l)),link,t.upload==="GUARDADO"?el("a",{class:"download-original outline wide mt",href:"/api/ticket?"+new URLSearchParams({route:"original",id:t.id}),download:"ticket-original.pdf"},"Descargar PDF original"):null,button("Cerrar",()=>dialog.close(),"wide mt"));
   }catch(e){if(e.status===401)unauthorized();else toast(errorText(e));}
 }
 

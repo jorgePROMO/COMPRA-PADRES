@@ -34,15 +34,15 @@ async function main(){
   assert.equal(await q.countDocuments({}),0);
   assert.equal(await d.countDocuments({}),0);
   assert.equal(await c.countDocuments({estado:"CERRADA"}),0);
-  Object.assign(process.env,{PUSH_TEST_ENABLED:"true",VAPID_PUBLIC_KEY:"fixture",VAPID_PRIVATE_KEY:"fixture",VAPID_SUBJECT:"https://example.com",PUSH_ENCRYPTION_KEY:randomBytes(32).toString("base64url"),VERCEL_ENV:"preview",MONGODB_DB:db.databaseName});
+  Object.assign(process.env,require("./fixtures/push-runtime-env.cjs").previewRuntimeEnv(db.databaseName),{PUSH_TEST_ENABLED:"true",VAPID_PUBLIC_KEY:"fixture",VAPID_PRIVATE_KEY:"fixture",VAPID_SUBJECT:"https://example.com",PUSH_ENCRYPTION_KEY:randomBytes(32).toString("base64url")});
   webPush.sendNotification=async(sub,body,options)=>{calls.push({device:sub.endpoint.split("/").pop(),body:JSON.parse(body),options});if(providerError)throw providerError;return {statusCode:201};};
   const req=await device("ci_push_a");
   await device("ci_push_b",{...all,ticket_pendiente:false});
   await device("ci_push_c",{...all,general:false});
   await device("ci_push_expired",all,366*86400000);
   await c.insertOne({compra_id:"ci_recent",estado:"CERRADA",version:new Int32(1),ticket_id:null,fecha_cierre:new Date()});
-  await Push.daily(db);check("no daily reminder before 24h",await q.countDocuments({})===0);
-  await c.updateOne({compra_id:"ci_recent"},{$set:{fecha_cierre:new Date(Date.now()-25*3600000)}});
+  await Push.daily(db);check("no daily reminder for purchase closed today",await q.countDocuments({})===0);
+  await c.updateOne({compra_id:"ci_recent"},{$set:{fecha_cierre:new Date(P.madridPreviousDayWindow(new Date()).end.getTime()-1)}});
   await Promise.all([Push.daily(db),Push.daily(db),Push.daily(db)]);
   check("concurrent daily scheduling deduplicates and honors preferences",await q.countDocuments({evento_id:event()})===1&&!!await row(event()));
   const counts=await Promise.all([Push.drain(db,1,{eventId:event()}),Push.drain(db,1,{eventId:event()})]);
