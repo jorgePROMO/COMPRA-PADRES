@@ -11,7 +11,7 @@ module.exports=async(req,res)=>{
     const route=new URL(req.url,"http://internal").searchParams.get("route");
     if(route==="daily"){
       if(req.method!=="GET"||!Push.cronAuthorized(req))fail(401,"No autorizado");
-      const {db}=await database();await Push.daily(db);return send(200,{sent:await Push.drain(db,6)});
+      const {db}=await database();return send(200,{sent:await Push.runDailyReminder(db)});
     }
     if(req.method==="POST")A.checkOrigin(req);
     A.requireCookie(req);
