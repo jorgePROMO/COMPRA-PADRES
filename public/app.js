@@ -281,11 +281,34 @@ async function alerts(){
     for(const [type,title] of sections){
       const rows=alerts.filter(a=>a.type===type);if(!rows.length)continue;
       cards.push(el("h3",{class:"sectionlabel"},title));
-      for(const a of rows)cards.push(panel(el("h3",{},a.name),a.literal&&a.literal!==a.name?msg(a.literal):null,a.type==="CAMBIO_PRECIO"?el("p",{},money(a.old)+" → "+money(a.next)+" "+(baseLabel[a.base]||"")):msg(a.next===null?"Precio por confirmar":money(a.next)),a.date?msg(new Date(a.date).toLocaleDateString("es-ES")):null,a.status==="REVISAR"?el("div",{class:"notice"},a.reason||"Identificación pendiente de revisión"):act(a.type==="CAMBIO_PRECIO"?"Aceptar precio":a.type==="ALTA_PRODUCTO"?"Aceptar producto":"Confirmar equivalencia",()=>alertDialog(a),"primary wide mt")));
+      for(const a of rows)cards.push(panel(el("h3",{},a.name),a.literal&&a.literal!==a.name?msg(a.literal):null,a.type==="CAMBIO_PRECIO"?el("p",{},money(a.old)+" → "+money(a.next)+" "+(baseLabel[a.base]||"")):msg(a.next===null?"Precio por confirmar":money(a.next)),a.date?msg(new Date(a.date).toLocaleDateString("es-ES")):null,a.status==="REVISAR"?[el("div",{class:"notice"},a.reason||"Identificación pendiente de revisión"),a.type==="ALTA_PRODUCTO"?button("Revisar producto",()=>reviewAlertDialog(a),"outline wide mt"):null]:act(a.type==="CAMBIO_PRECIO"?"Aceptar precio":a.type==="ALTA_PRODUCTO"?"Aceptar producto":"Confirmar equivalencia",()=>alertDialog(a),"primary wide mt")));
     }
     main.replaceChildren(el("h2",{},"Avisos"),...(cards.length?cards:[empty("No tienes avisos pendientes.")]));
     controls();
   }catch(e){if(e.status===401)unauthorized();else if(page==="alerts")main.replaceChildren(panel(msg(errorText(e)),button("Reintentar",alerts)));}
+}
+async function reviewAlertDialog(a){
+  try{
+    const data=await api("reviewAlert",undefined,{id:a.id});
+    if(page!=="alerts")return;
+    const rows=data.observations.map(o=>panel(el("strong",{},money(o.amount)),msg((o.date?new Date(o.date).toLocaleDateString("es-ES")+" · ":"")+(o.quantity?quantity(o.quantity,"UD"):o.weight?quantity(o.weight,"KG"):"Cantidad sin confirmar"))));
+    if(!data.canConfirm){closableModal("Revisar "+a.name,msg(data.reason||"No se pueden agrupar estas observaciones."),...rows,button("Revisar más adelante",()=>dialog.close(),"wide mt"));return;}
+    const name=el("input",{id:"review-name",value:data.name,maxlength:"100"});
+    const base=choices("review-base",[["","Selecciona el tipo de precio"],["EUR_PAQUETE_ESTIMADO","Bandeja o paquete de importe variable"],["DESCONOCIDA","Precio por determinar"]]);
+    const confirm=el("input",{id:"review-confirm",type:"checkbox"});
+    const estimate=data.estimate?msg("Estimación por paquete: "+money(data.estimate.price)+" · "+data.estimate.units+" paquetes de la muestra más reciente. No es un precio fijo ni por kg."):null;
+    const save=()=>{
+      if(!confirm.checked||!base.value){toast("Confirma el mismo producto y selecciona su tipo de precio.");return;}
+      if(!name.value.trim()){toast("Introduce un nombre para la lista.");return;}
+      mutate({action:"reviewAlert",purchaseId:state.purchaseId,alertId:a.id,alertVersion:data.version,evidence:data.evidence,name:name.value.trim(),base:base.value,confirmed:true});
+    };
+    closableModal("Revisar "+a.name,msg("Comprueba si estos importes corresponden al mismo producto."),...rows,estimate,
+      el("label",{for:"review-name"},"Nombre para la lista"),name,el("label",{for:"review-base"},"Tipo de precio"),base,
+      el("label",{class:"batch-check"},confirm,el("span",{},"Confirmo que todas las observaciones corresponden al mismo producto.")),
+      button("Son productos distintos",()=>closableModal("Referencias distintas",msg("El ticket usa el mismo nombre para productos diferentes. No los agruparemos ni estimaremos un precio. Conserva el aviso hasta poder identificar cada referencia de forma fiable."),button("Volver a la revisión",()=>reviewAlertDialog(a),"outline wide mt"),button("Revisar más adelante",()=>dialog.close(),"wide mt")),"outline wide mt"),
+      button("Revisar más adelante",()=>dialog.close(),"outline wide mt"),act("Guardar producto",save,"primary wide mt"));
+    controls();
+  }catch(e){if(e.status===401)unauthorized();else toast(errorText(e));}
 }
 function batchPriceDialog(prices){
   if(blocked())return;

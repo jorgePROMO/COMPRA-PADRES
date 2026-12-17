@@ -669,3 +669,7 @@ El responsable validó los permisos mínimos de ambos usuarios restringidos y re
 
 ## Habituales plegables (2026-12-17)
 Por petición del responsable se sustituye el listado siempre abierto por un desplegable nativo cerrado por defecto, con contador, foco visible, teclado y botones de alta conservados. La búsqueda general permanece independiente y los refrescos de la lista no reconstruyen el desplegable. Caché estática v14. Se amplía la prueba DOM de destinos/búsqueda; pendiente validación de la revisión y despliegue. Sin cambios en datos reales, API, secretos ni permisos.
+
+
+## Revisión de altas ambiguas (2026-12-17)
+La mejora de habituales se verificó con prueba DOM y se publicó; main actualizado. Se añade consulta autenticada de observaciones pendientes del mismo literal y resolución transaccional con confirmación explícita, versión y huella de evidencia. Solo observaciones validadas, no promocionales y sin peso acreditado; precio estimado por la muestra vigente de paquetes o alta sin precio. Con referencias distintas o existentes se conserva el aviso, sin inferir identidad ni tarifa/kg. Los nuevos importes o bases discrepantes pasan a revisión, no a aceptación directa. Se conservan importes originales y se evita duplicar históricos; no se asigna destino por inferencia. Pruebas sintéticas preparadas, pendientes de ejecución con dependencias reales y despliegue. Ningún cambio de datos reales por esta preparación.

@@ -46,6 +46,7 @@ module.exports=async(req,res)=>{
     if(route==="history")return send(200,{purchases:await S.history(db)});
     if(route==="historyDetail")return send(200,{items:await S.historyDetail(db,url.searchParams.get("id"))});
     if(route==="alerts")return send(200,{alerts:await Catalog.list(db)});
+    if(route==="reviewAlert")return send(200,await Catalog.reviewDetail(db,url.searchParams.get("id")));
     if(route==="habitual")return send(200,{products:await Catalog.habitual(db)});
     fail(404,"Ruta no encontrada");
   }catch(e){if(e instanceof Problem)return send(e.status,{error:e.message});if(Number(e.code)===11000)return send(409,{error:"Operación concurrente. Reintenta la misma operación."});console.error("API error",e.name,e.code??"");return send(503,{error:"No se ha podido confirmar la operación. Reintenta cuando haya conexión."});}

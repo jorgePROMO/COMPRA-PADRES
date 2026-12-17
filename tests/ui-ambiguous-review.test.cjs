@@ -1,0 +1,32 @@
+"use strict";
+const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),{JSDOM}=require("jsdom");
+const root=path.resolve(__dirname,".."),dom=new JSDOM(fs.readFileSync(path.join(root,"public/index.html"),"utf8"),{url:"https://preview.example.test/",runScripts:"outside-only"});
+const w=dom.window,d=w.document;
+w.HTMLDialogElement.prototype.showModal=function(){this.open=true;};
+w.HTMLDialogElement.prototype.close=function(){this.open=false;};
+const state={purchaseId:"test",version:1,totals:{CASA:0,ABUELA:0,pending:0,cart:0,unknown:0},lines:[],alertCount:1};
+const a={id:"alert",name:"Bandeja ficticia",literal:"BANDEJA FICTICIA",type:"ALTA_PRODUCTO",status:"REVISAR",next:null,version:1,reason:"Referencias o importes ambiguos"};
+const data={version:1,literal:a.literal,name:a.name,evidence:"evidence",canConfirm:true,estimate:{units:2,price:"6.19"},observations:[{date:"2026-11-27T11:00:00Z",quantity:"1",amount:"5.83"},{date:"2026-11-27T11:00:00Z",quantity:"1",amount:"6.54"}]};
+const writes=[];
+w.fetch=async (url,options)=>{
+  const route=new URL(url,w.location.href).searchParams.get("route");
+  if(route==="mutate")writes.push(JSON.parse(options.body));
+  const result=route==="state"?state:route==="alerts"?{alerts:writes.length?[]:[a]}:route==="reviewAlert"?data:route==="mutate"?{ok:true}:{products:[]};
+  return {ok:true,status:200,json:async()=>result};
+};
+const wait=async f=>{for(let i=0;i<100;i++){if(f())return;await new Promise(r=>setTimeout(r,5));}assert.fail("UI timed out");};
+const find=(where,text)=>[...d.querySelectorAll(where+" button")].find(b=>b.textContent===text);
+(async()=>{try{
+ w.eval(fs.readFileSync(path.join(root,"public/app.js"),"utf8"));await wait(()=>!d.querySelector("#nav").hidden);
+ d.querySelector("#alerts").click();await wait(()=>find("#main","Revisar producto"));
+ find("#main","Revisar producto").click();await wait(()=>d.querySelector("#dialog").open);
+ assert.match(d.querySelector("#dialog").textContent,/6,19/);assert.match(d.querySelector("#dialog").textContent,/5,83/);assert.match(d.querySelector("#dialog").textContent,/6,54/);
+ find("#dialog","Guardar producto").click();assert.equal(writes.length,0);
+ find("#dialog","Son productos distintos").click();assert.match(d.querySelector("#dialog").textContent,/No los agruparemos/);
+ find("#dialog","Revisar más adelante").click();assert.equal(writes.length,0);
+ find("#main","Revisar producto").click();await wait(()=>d.querySelector("#review-base"));
+ d.querySelector("#review-base").value="EUR_PAQUETE_ESTIMADO";d.querySelector("#review-confirm").checked=true;
+ find("#dialog","Guardar producto").click();await wait(()=>writes.length===1 && d.querySelector("#main").textContent.includes("No tienes avisos pendientes.") && d.querySelector("#retry").hidden);
+ assert.equal(writes[0].action,"reviewAlert");assert.equal(writes[0].evidence,"evidence");assert.equal(writes[0].confirmed,true);assert.equal(writes[0].base,"EUR_PAQUETE_ESTIMADO");
+ console.log("OK UI: all receipt observations, explicit confirmation and no automatic grouping of different products");
+}finally{w.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
